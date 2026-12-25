@@ -848,6 +848,25 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     html[data-theme="vhs"] .markdown-section h1::after {
       content: none !important;
     }
+    html[data-theme="vhs"] .markdown-section h1 a,
+    html[data-theme="vhs"] .markdown-section h1 a.anchor,
+    html[data-theme="vhs"] .markdown-section h1 a span {
+      color: #121f78 !important;
+      background: transparent !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
+    html[data-theme="vhs"] .markdown-section h2 a,
+    html[data-theme="vhs"] .markdown-section h2 a span,
+    html[data-theme="vhs"] .markdown-section h3 a,
+    html[data-theme="vhs"] .markdown-section h3 a span,
+    html[data-theme="vhs"] .markdown-section h4 a,
+    html[data-theme="vhs"] .markdown-section h4 a span {
+      color: #ffffff !important;
+      background: transparent !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
     html[data-theme="vhs"] .markdown-section h2,
     html[data-theme="vhs"] .markdown-section h3,
     html[data-theme="vhs"] .markdown-section h4 {
