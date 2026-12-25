@@ -2,9 +2,11 @@
 
 Copy a command from the table and paste it in chat. Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
 
-Hover the little `?` next to a command to see where it comes from (EssentialsX, GSit, a datapack, etc).
+Hover the little `?` next to a command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing on this page needs op.
 
 ## 🏠 Homes and teleports
+
+**Who can use these:** everyone. No role needed.
 
 | Command | What it does |
 |---|---|
@@ -21,6 +23,8 @@ Hover the little `?` next to a command to see where it comes from (EssentialsX, 
 
 ## 💬 Chat
 
+**Who can use these:** everyone. No role needed.
+
 | Command | What it does |
 |---|---|
 | `/msg <player> <message>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Send a private message |
@@ -32,6 +36,8 @@ Hover the little `?` next to a command to see where it comes from (EssentialsX, 
 | `/help` <span class="src-tip" data-tip="From EssentialsX">?</span> | Show the command list |
 
 ## 🎉 Fun
+
+**Who can use these:** everyone. No role needed. Use the explosive ones kindly, no blowing up people's builds!
 
 | Command | What it does |
 |---|---|
@@ -52,7 +58,7 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 ## 🧙 Trusted role
 
-These only work if `nicamoroh` has given you the **trusted** role. Ask if you need it.
+**Who can use these:** only players with the **trusted** role. If a command here says you don't have permission, ask `nicamoroh` to give you the role with `/lp user <your name> parent add trusted`.
 
 | Command | What it does |
 |---|---|
@@ -68,7 +74,9 @@ The vanilla `/teleport`, `/time` and `/weather` commands work for trusted player
 
 ## 🎯 Target selectors
 
-These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name, and they work in any command that takes a player or entity.
+**Who can use these:** everyone. No role needed.
+
+These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name, and they work in any command that takes a player or entity (as long as you're allowed to run that command).
 
 | Selector | Picks |
 |---|---|
@@ -90,6 +98,8 @@ Examples:
 
 ## 🎨 Skins
 
+**Who can use these:** everyone. No role needed.
+
 | Command | What it does |
 |---|---|
 | `/skin` <span class="src-tip" data-tip="From SkinsRestorer">?</span> | Change your own skin |
@@ -99,6 +109,8 @@ Examples:
 You can also change your skin the normal way on [minecraft.net](https://www.minecraft.net) or in the launcher. SkinsRestorer just lets you do it from in game.
 
 ## 👀 HUD, armor and other extras
+
+**Who can use these:** everyone. No role needed.
 
 | Command | What it does |
 |---|---|

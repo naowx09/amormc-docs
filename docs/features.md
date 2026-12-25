@@ -27,7 +27,7 @@ The Waystones resource pack is already included in the client pack, so yours wil
 
 ## 🧙 Roles
 
-There's one extra role, **trusted**. Ask `nicamoroh` if you want it. It gives `/fly`, teleport commands and time/weather commands. Full list on the [Commands](commands.md) page.
+There's one extra role, **trusted**. Ask `nicamoroh` if you want it. It gives `/fly`, teleport commands and time/weather commands. Everything else on the Commands page is open to everyone, trust me. Full list on the [Commands](commands.md) page.
 
 ## 🧩 Server plugins
 
