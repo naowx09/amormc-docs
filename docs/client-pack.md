@@ -37,4 +37,4 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 | Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
 | Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
 
-Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md#client-pack-contents).
+Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md#client-pack-contents). When we update the pack, the new file shows up on the releases page.

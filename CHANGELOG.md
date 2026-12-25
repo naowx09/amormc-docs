@@ -1,0 +1,19 @@
+# AmorMC Changelog
+
+This file is for us, it's not part of the docs site.
+
+## 26 Dec 2026
+
+- Added the Coordinates HUD datapack (Vanilla Tweaks 1.2.20, MC 26.4). Your XYZ and the time show above your health bar again.
+- Docs have a flat retro look now, with two themes: Win95 Blue (default) and Classic Mac. The theme picker is at the bottom of the sidebar.
+- Rewrote the docs in normal casual language and got rid of all the em dashes.
+- Cut the site down to 4 pages: Home, Client Pack, Features & Reference, Admin Runbook. The changelog is no longer on the site.
+
+## 25 Dec 2026
+
+- Fresh start. New Paper 26.4.1 server on fresh Debian 13 on the SSD. Old AMP server archived on D:.
+- Plugins: EssentialsX + Chat + Spawn, GSit, AxGraves, HarvestMaster, Sleep, BlueMap, LuckPerms, Vault, Simple Voice Chat, Emotecraft, EnhancedPets, PatPat.
+- Datapacks: Durability Ping, Nether Portal Coords, Painting Picker, More Mob Heads, Player Head Drops, All Mob Heads, Haul, KawaMood's Waystones + Waystones in Villages, Skinful, Vanilla Refresh, Spawn Animations, Dynamic Lights.
+- Public address: `feetnation.playit.ooo`. Voice chat goes over UDP 15553.
+- Client pack v1.0.0: 40 Fabric mods, 3 shader packs, 15 resource packs, configs and the server already added.
+- Added the green guy server icon, docs site, admin runbook and daily backups at 04:00 (keeps 7).

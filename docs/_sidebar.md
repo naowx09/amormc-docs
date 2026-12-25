@@ -1,5 +1,4 @@
 - [Home](README.md)
 - [Client Pack](client-pack.md)
 - [Features & Reference](features.md)
-- [Changelog](changelog.md)
 - [Admin Runbook](admin.md)

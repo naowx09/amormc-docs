@@ -137,7 +137,7 @@ tail -n 100 /home/amormc/minecraft/logs/latest.log
 4. Drop the `.jar` into `/home/amormc/minecraft/plugins/` using WinSCP or the `M:` drive. Don't rename the jar.
 5. Start it again with `mc start`, then watch `mc log`. You want to see `[YourPlugin] Enabling YourPlugin vX.Y` with no errors. Words like `Error`, `Exception`, `UnsupportedClassVersion` or `InvalidPluginException` mean wrong version or a missing dependency. Remove the jar and restart.
 6. Set it up by editing the files in `plugins/<PluginName>/`. Then run `mc restart`.
-7. Test in game. Then write the plugin, version and what it does into [Features & Reference](features.md), and add a line to the [Changelog](changelog.md).
+7. Test in game. Then write the plugin, version and what it does into [Features & Reference](features.md), and add a short note to `CHANGELOG.md` in the repo root.
 
 **Updating a plugin:** back up, `mc stop`, upload the new jar, delete the old jar (two versions of the same plugin will fight), `mc start`, check `mc log`, test. If it breaks, put the old jar back. If the config got messed up, pull the old config from your backup.
 
@@ -219,7 +219,7 @@ Always look at the archive first with `tar -tzf backups/<file> | head` before ex
   git push
   ```
   GitHub Pages updates in about a minute. If the markdown looks old, GitHub's cache takes a few minutes.
-- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and the changelog. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
+- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and in `CHANGELOG.md` at the repo root. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
 - Keep the versions in the docs in sync with what's actually installed.
 
 ## playit.gg and the domain

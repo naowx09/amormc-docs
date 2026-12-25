@@ -12,6 +12,7 @@ Here's what you can do in game, plus the full lists of plugins, datapacks and cl
 | Waystones | Find one in a village and interact with it to activate it. Then you can teleport between any waystones you've found. New ones show up in new chunks. |
 | Crops | Right-click fully grown crops to harvest and replant them. |
 | Sleep | Sleep in a bed to skip the night. |
+| Coords on screen | The Coordinates HUD datapack shows your XYZ and the time on the action bar, right above your health bar. |
 | Pets | EnhancedPets adds extra pet stuff. You can also right-click creatures to pet them. |
 | Voice chat | Press `V`. You need the mod for this, it's in the pack. You can hear people about 48 blocks away, and group chats work too. |
 | Emotes | Press `J`. You need the mod, and only other modded players will see your emote. |
@@ -40,7 +41,7 @@ Still waiting for 26.4 builds: CoreProtect (rollback and grief logging), TimberZ
 
 ## Datapacks
 
-Durability Ping 1.1.20, Nether Portal Coords 1.1.19, Painting Picker 1.1.6, More Mob Heads 2.21.0, Player Head Drops 1.1.19, All Mob Heads V12.3, Haul 2.0.1, KawaMood's Waystones V3.6.2 plus Waystones in Villages 3.0.1, Skinful 2.1, Vanilla Refresh 1.4.33, Spawn Animations 1.11.7, Dynamic Lights 1.4.7.
+Coordinates HUD 1.2.20, Durability Ping 1.1.20, Nether Portal Coords 1.1.19, Painting Picker 1.1.6, More Mob Heads 2.21.0, Player Head Drops 1.1.19, All Mob Heads V12.3, Haul 2.0.1, KawaMood's Waystones V3.6.2 plus Waystones in Villages 3.0.1, Skinful 2.1, Vanilla Refresh 1.4.33, Spawn Animations 1.11.7, Dynamic Lights 1.4.7.
 
 ## Client pack contents
 
