@@ -16,6 +16,7 @@ This file is for us, it's not part of the docs site.
 - Docs: added a Useful resources section on Features & Reference from the old Notion (Map, Building, Commands, Aesthetics). Updated the BlueMap link to the Tailscale Funnel URL, dropped the HuskHomes commands link (not installed), and replaced the old UUID converter link because it timed out with minecraftuuid.com.
 - Docs: removed Docsify's clickable heading anchors. Headings are plain text now, and their IDs are still there so `?id=` section links still scroll.
 - Docs: added a third theme, **VHS Blue**: flat VCR blue screen, white pixel text (VT323 body, Silkscreen headings), light gray title and highlight bars, white outline boxes. Available in the theme picker on the docs and the admin runbook.
+- Docs: VHS Blue tweaks: added a subtle CRT scanline overlay across the page and switched the blue from `#000db5` to a calmer, deeper `#121f78`.
 - Created the `trusted` role in LuckPerms (fly, teleport, time, weather). Give it to someone with `/lp user <name> parent add trusted`. Documented on the Features page and in the admin runbook.
 - BlueMap now has a permanent public link: https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel). The link is on the docs Home page and Features page. The Cloudflare quick tunnel was removed.
 - Removed the LAN address and LAN map link from the public Home page.

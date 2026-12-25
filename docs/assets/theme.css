@@ -804,7 +804,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
        ========================================================= */
     html[data-theme="vhs"],
     html[data-theme="vhs"] body {
-      background: #000db5 !important;
+      background: #121f78 !important;
     }
     html[data-theme="vhs"] body {
       font-family: 'VT323', 'Courier New', monospace;
@@ -815,13 +815,13 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] ::selection {
       background: #dcdcdc;
-      color: #000db5;
+      color: #121f78;
     }
     html[data-theme="vhs"] .progress .bar {
       background: #ffffff !important;
     }
     html[data-theme="vhs"] .markdown-section {
-      background: #000db5;
+      background: #121f78;
       border: 2px solid #ffffff;
       box-shadow: none;
       color: #ffffff;
@@ -837,7 +837,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       letter-spacing: .02em;
       text-transform: uppercase;
       text-align: center;
-      color: #000db5 !important;
+      color: #121f78 !important;
       background: #dcdcdc !important;
       margin: 24px 0 26px;
       padding: 12px 18px;
@@ -890,7 +890,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] .markdown-section a:hover {
       background: #dcdcdc;
-      color: #000db5;
+      color: #121f78;
       text-decoration: none;
     }
     html[data-theme="vhs"] .markdown-section hr {
@@ -927,7 +927,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       line-height: 1.2;
     }
     html[data-theme="vhs"] .markdown-section pre {
-      background: #000890 !important;
+      background: #0b1456 !important;
       border: 2px solid #ffffff;
       box-shadow: none;
       padding: 12px 15px;
@@ -948,7 +948,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] .markdown-section table th {
       background: #dcdcdc !important;
-      color: #000db5 !important;
+      color: #121f78 !important;
       border: 2px solid #ffffff !important;
       box-shadow: none;
       font-family: 'Silkscreen', 'VT323', monospace;
@@ -959,55 +959,55 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       padding: 8px 12px;
     }
     html[data-theme="vhs"] .markdown-section table td {
-      background: #000db5 !important;
+      background: #121f78 !important;
       color: #ffffff;
       border: 1px solid #ffffff !important;
       padding: 7px 12px;
     }
     html[data-theme="vhs"] .markdown-section table tr:nth-child(2n) td {
-      background: #000a9c !important;
+      background: #0d1760 !important;
     }
     html[data-theme="vhs"] .markdown-section table tr:hover td {
       background: #dcdcdc !important;
-      color: #000db5 !important;
+      color: #121f78 !important;
     }
     html[data-theme="vhs"] .markdown-section table tr:hover td code {
-      color: #000db5;
-      border-color: #000db5;
+      color: #121f78;
+      border-color: #121f78;
     }
     html[data-theme="vhs"] .markdown-section table tr:hover td a {
-      color: #000db5;
+      color: #121f78;
     }
     html[data-theme="vhs"] .markdown-section table tr:hover td .copy-btn {
-      color: #000db5;
+      color: #121f78;
       opacity: .85;
     }
 
     /* VCR blue sidebar with light gray highlight bars */
     html[data-theme="vhs"] .sidebar {
-      background: #000db5 !important;
+      background: #121f78 !important;
       border-right: 2px solid #ffffff;
       box-shadow: none;
     }
     html[data-theme="vhs"] .sidebar .app-name-link {
       background: #dcdcdc;
-      color: #000db5 !important;
+      color: #121f78 !important;
       border: 2px solid #ffffff;
       box-shadow: none;
     }
     html[data-theme="vhs"] .sidebar .app-name-link::after {
-      color: #000db5;
+      color: #121f78;
       font-family: 'Silkscreen', 'VT323', monospace;
       font-weight: 700;
       font-size: 1.22rem;
       letter-spacing: .02em;
     }
     html[data-theme="vhs"] .sidebar .app-name-link img {
-      border: 2px solid #000db5;
+      border: 2px solid #121f78;
       filter: none;
     }
     html[data-theme="vhs"] .sidebar .search input {
-      background: #000db5 !important;
+      background: #121f78 !important;
       border: 2px solid #ffffff !important;
       box-shadow: none !important;
       color: #ffffff !important;
@@ -1020,7 +1020,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       opacity: .75;
     }
     html[data-theme="vhs"] .sidebar .search .results-panel {
-      background: #000db5;
+      background: #121f78;
       color: #ffffff;
       border: 2px solid #ffffff;
       box-shadow: none;
@@ -1031,7 +1031,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       font-size: .85rem;
     }
     html[data-theme="vhs"] .sidebar .search .results-panel .search-keyword {
-      color: #000db5;
+      color: #121f78;
       background: #dcdcdc;
       border-bottom: none;
     }
@@ -1054,12 +1054,12 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       border: 2px solid transparent;
     }
     html[data-theme="vhs"] .sidebar ul li a:hover {
-      color: #000db5 !important;
+      color: #121f78 !important;
       background: #dcdcdc;
       border: 2px solid #dcdcdc;
     }
     html[data-theme="vhs"] .sidebar ul li.active > a {
-      color: #000db5 !important;
+      color: #121f78 !important;
       font-weight: 400;
       background: #dcdcdc !important;
       border: 2px solid #ffffff;
@@ -1070,10 +1070,10 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       font-size: 1.05rem;
     }
     html[data-theme="vhs"] .sidebar ul ul li.active > a {
-      color: #000db5 !important;
+      color: #121f78 !important;
     }
     html[data-theme="vhs"] .sidebar .sidebar-toggle {
-      background: #000db5 !important;
+      background: #121f78 !important;
       border-top: 2px solid #ffffff;
       border-right: 2px solid #ffffff;
     }
@@ -1098,7 +1098,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] .theme-picker select {
       background: #dcdcdc;
-      color: #000db5;
+      color: #121f78;
       border: 2px solid #ffffff;
       box-shadow: none;
       font-family: 'VT323', 'Courier New', monospace;
@@ -1107,7 +1107,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       padding: 6px 8px;
     }
     html[data-theme="vhs"] .theme-picker select option {
-      background: #000db5;
+      background: #121f78;
       color: #ffffff;
     }
 
@@ -1117,7 +1117,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] .markdown-section a.page-btn {
       background: #dcdcdc;
-      color: #000db5 !important;
+      color: #121f78 !important;
       border: 2px solid #ffffff;
       box-shadow: none;
       font-family: 'Silkscreen', 'VT323', monospace;
@@ -1131,18 +1131,18 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     }
     html[data-theme="vhs"] .markdown-section a.page-btn:hover {
       background: #ffffff;
-      color: #000db5 !important;
+      color: #121f78 !important;
     }
 
     /* Command tooltips and copy buttons */
     html[data-theme="vhs"] .markdown-section code.cmd-tip:hover {
       background: #dcdcdc;
-      color: #000db5;
+      color: #121f78;
       border-color: #dcdcdc;
     }
     html[data-theme="vhs"] .markdown-section code.cmd-tip:hover::after {
       background: #dcdcdc;
-      color: #000db5;
+      color: #121f78;
       border: 2px solid #ffffff;
       box-shadow: none;
       font-family: 'VT323', 'Courier New', monospace;
@@ -1191,4 +1191,16 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       html[data-theme="vhs"] .markdown-section table td {
         padding: 6px 8px;
       }
+    }
+
+    /* CRT scanline overlay (VHS theme only) */
+    html[data-theme="vhs"]::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='4'%20height='3'%3E%3Crect%20width='4'%20height='1'%20fill='%23000000'%20fill-opacity='.18'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 4px 3px;
     }
