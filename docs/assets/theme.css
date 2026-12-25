@@ -751,69 +751,50 @@ html[data-theme="mac"] .markdown-section code.cmd-tip:hover::after {
 
 /* ---------- Copy buttons ---------- */
 .markdown-section .copy-btn {
-  position: relative;
-  display: inline-block;
-  width: 23px;
-  height: 23px;
-  margin: 0 0 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 3px;
   padding: 0;
   vertical-align: middle;
-  background: var(--lightgray);
-  border: 1px solid var(--ink);
+  background: transparent;
+  border: 0;
   border-radius: 0;
-  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+  box-shadow: none;
+  color: var(--ink);
+  opacity: .4;
   cursor: pointer;
+  transition: opacity .15s ease, color .15s ease;
 }
 .markdown-section .copy-btn:hover {
-  background: #ffffff;
+  opacity: 1;
+  color: var(--blue);
 }
 .markdown-section .copy-btn:active {
-  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #ffffff;
+  opacity: .7;
 }
-.markdown-section .copy-btn::before,
-.markdown-section .copy-btn::after {
-  content: "";
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-  border-radius: 0;
+.markdown-section .copy-btn svg {
+  display: block;
+  pointer-events: none;
 }
-.markdown-section .copy-btn::before {
-  top: 4px;
-  left: 4px;
-}
-.markdown-section .copy-btn::after {
-  top: 8px;
-  left: 8px;
+.markdown-section .copy-btn .check-icon {
+  display: none;
 }
 .markdown-section .copy-btn.copied {
-  background: var(--blue);
+  opacity: 1;
+  color: #1a7f37;
 }
-.markdown-section .copy-btn.copied::before,
-.markdown-section .copy-btn.copied::after {
-  background: transparent;
-  border-color: #ffffff;
+.markdown-section .copy-btn.copied .copy-icon {
+  display: none;
 }
-html[data-theme="mac"] .markdown-section .copy-btn {
-  background: #ffffff;
-  border: 1px solid #000000;
-  box-shadow: none;
+.markdown-section .copy-btn.copied .check-icon {
+  display: inline-flex;
 }
 html[data-theme="mac"] .markdown-section .copy-btn:hover {
-  background: #000000;
-}
-html[data-theme="mac"] .markdown-section .copy-btn:hover::before,
-html[data-theme="mac"] .markdown-section .copy-btn:hover::after {
-  background: #000000;
-  border-color: #ffffff;
+  color: #000000;
 }
 html[data-theme="mac"] .markdown-section .copy-btn.copied {
-  background: #000000;
-}
-html[data-theme="mac"] .markdown-section .copy-btn.copied::before,
-html[data-theme="mac"] .markdown-section .copy-btn.copied::after {
-  background: transparent;
-  border-color: #ffffff;
+  color: #000000;
 }
