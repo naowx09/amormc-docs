@@ -2,7 +2,7 @@
 
 Copy a command from the table and paste it in chat. Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
 
-Hover the little `?` next to a command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing on this page needs op.
+Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing on this page needs op.
 
 ## 🏠 Homes and teleports
 
@@ -10,16 +10,16 @@ Hover the little `?` next to a command to see where it comes from (EssentialsX, 
 
 | Command | What it does |
 |---|---|
-| `/sethome [name]` <span class="src-tip" data-tip="From EssentialsX">?</span> | Save where you're standing as your home |
-| `/home [name]` <span class="src-tip" data-tip="From EssentialsX">?</span> | Teleport to your home |
-| `/delhome [name]` <span class="src-tip" data-tip="From EssentialsX">?</span> | Delete one of your homes |
-| `/renamehome <old> <new>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Rename one of your homes |
-| `/spawn` <span class="src-tip" data-tip="From EssentialsX">?</span> | Teleport to world spawn |
-| `/back` <span class="src-tip" data-tip="From EssentialsX">?</span> | Go back to where you were before your last teleport or death |
-| `/tpa <player>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Ask to teleport to another player |
-| `/tpahere <player>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Ask another player to teleport to you |
-| `/tpaccept` <span class="src-tip" data-tip="From EssentialsX">?</span> | Accept a teleport request |
-| `/tpdeny` <span class="src-tip" data-tip="From EssentialsX">?</span> | Decline a teleport request |
+| <code class="cmd-tip" data-tip="From EssentialsX">/sethome [name]</code> | Save where you're standing as your home |
+| <code class="cmd-tip" data-tip="From EssentialsX">/home [name]</code> | Teleport to your home |
+| <code class="cmd-tip" data-tip="From EssentialsX">/delhome [name]</code> | Delete one of your homes |
+| <code class="cmd-tip" data-tip="From EssentialsX">/renamehome &lt;old&gt; &lt;new&gt;</code> | Rename one of your homes |
+| <code class="cmd-tip" data-tip="From EssentialsX">/spawn</code> | Teleport to world spawn |
+| <code class="cmd-tip" data-tip="From EssentialsX">/back</code> | Go back to where you were before your last teleport or death |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tpa &lt;player&gt;</code> | Ask to teleport to another player |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tpahere &lt;player&gt;</code> | Ask another player to teleport to you |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tpaccept</code> | Accept a teleport request |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tpdeny</code> | Decline a teleport request |
 
 ## 💬 Chat
 
@@ -27,13 +27,13 @@ Hover the little `?` next to a command to see where it comes from (EssentialsX, 
 
 | Command | What it does |
 |---|---|
-| `/msg <player> <message>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Send a private message |
-| `/r <message>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Reply to the last private message |
-| `/me <action>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Do an action in chat, like `/me waves` |
-| `/afk` <span class="src-tip" data-tip="From EssentialsX">?</span> | Mark yourself as away |
-| `/list` <span class="src-tip" data-tip="From EssentialsX">?</span> | See who's online |
-| `/ignore <player>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Ignore someone |
-| `/help` <span class="src-tip" data-tip="From EssentialsX">?</span> | Show the command list |
+| <code class="cmd-tip" data-tip="From EssentialsX">/msg &lt;player&gt; &lt;message&gt;</code> | Send a private message |
+| <code class="cmd-tip" data-tip="From EssentialsX">/r &lt;message&gt;</code> | Reply to the last private message |
+| <code class="cmd-tip" data-tip="From EssentialsX">/me &lt;action&gt;</code> | Do an action in chat, like `/me waves` |
+| <code class="cmd-tip" data-tip="From EssentialsX">/afk</code> | Mark yourself as away |
+| <code class="cmd-tip" data-tip="From EssentialsX">/list</code> | See who's online |
+| <code class="cmd-tip" data-tip="From EssentialsX">/ignore &lt;player&gt;</code> | Ignore someone |
+| <code class="cmd-tip" data-tip="From EssentialsX">/help</code> | Show the command list |
 
 ## 🎉 Fun
 
@@ -41,18 +41,18 @@ Hover the little `?` next to a command to see where it comes from (EssentialsX, 
 
 | Command | What it does |
 |---|---|
-| `/sit` <span class="src-tip" data-tip="From GSit">?</span> | Sit down where you are |
-| `/lay` <span class="src-tip" data-tip="From GSit">?</span> | Lie down |
-| `/crawl` <span class="src-tip" data-tip="From GSit">?</span> | Crawl on the ground |
-| `/bellyflop` <span class="src-tip" data-tip="From GSit">?</span> | Belly flop onto a block |
-| `/spin` <span class="src-tip" data-tip="From GSit">?</span> | Spin around! |
-| `/hat` <span class="src-tip" data-tip="From EssentialsX">?</span> | Put the item in your hand on your head |
-| `/fireball` <span class="src-tip" data-tip="From EssentialsX">?</span> | Throw a fireball |
-| `/lightning` <span class="src-tip" data-tip="From EssentialsX">?</span> | Call lightning where you're looking |
-| `/burn <player> <seconds>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Set a player on fire for a bit |
-| `/kittycannon` <span class="src-tip" data-tip="From EssentialsX">?</span> | Launch an exploding kitten |
-| `/beezooka` <span class="src-tip" data-tip="From EssentialsX">?</span> | Shoot an exploding bee |
-| `/patpat` <span class="src-tip" data-tip="From PatPat">?</span> | Pet a mob or player |
+| <code class="cmd-tip" data-tip="From GSit">/sit</code> | Sit down where you are |
+| <code class="cmd-tip" data-tip="From GSit">/lay</code> | Lie down |
+| <code class="cmd-tip" data-tip="From GSit">/crawl</code> | Crawl on the ground |
+| <code class="cmd-tip" data-tip="From GSit">/bellyflop</code> | Belly flop onto a block |
+| <code class="cmd-tip" data-tip="From GSit">/spin</code> | Spin around! |
+| <code class="cmd-tip" data-tip="From EssentialsX">/hat</code> | Put the item in your hand on your head |
+| <code class="cmd-tip" data-tip="From EssentialsX">/fireball</code> | Throw a fireball |
+| <code class="cmd-tip" data-tip="From EssentialsX">/lightning</code> | Call lightning where you're looking |
+| <code class="cmd-tip" data-tip="From EssentialsX">/burn &lt;player&gt; &lt;seconds&gt;</code> | Set a player on fire for a bit |
+| <code class="cmd-tip" data-tip="From EssentialsX">/kittycannon</code> | Launch an exploding kitten |
+| <code class="cmd-tip" data-tip="From EssentialsX">/beezooka</code> | Shoot an exploding bee |
+| <code class="cmd-tip" data-tip="From PatPat">/patpat</code> | Pet a mob or player |
 
 To stand up from sitting, laying or crawling, press sneak or run the command again.
 
@@ -62,13 +62,13 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 | Command | What it does |
 |---|---|
-| `/fly` <span class="src-tip" data-tip="From EssentialsX">?</span> | Turn flying on or off |
-| `/tp <player>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Teleport to a player |
-| `/tphere <player>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Bring a player to you |
-| `/tppos <x> <y> <z>` <span class="src-tip" data-tip="From EssentialsX">?</span> | Teleport to coordinates |
-| `/tpall` <span class="src-tip" data-tip="From EssentialsX">?</span> | Teleport everyone to you |
-| `/time set day` <span class="src-tip" data-tip="From EssentialsX">?</span> | Set time to day. Also `night`, `noon`, `midnight`, or a number from 0 to 24000 (0 is sunrise, 13000 is sunset) |
-| `/weather clear` <span class="src-tip" data-tip="From EssentialsX">?</span> | Make it sunny. Also `rain` and `thunder` |
+| <code class="cmd-tip" data-tip="From EssentialsX">/fly</code> | Turn flying on or off |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tp &lt;player&gt;</code> | Teleport to a player |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tphere &lt;player&gt;</code> | Bring a player to you |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tppos &lt;x&gt; &lt;y&gt; &lt;z&gt;</code> | Teleport to coordinates |
+| <code class="cmd-tip" data-tip="From EssentialsX">/tpall</code> | Teleport everyone to you |
+| <code class="cmd-tip" data-tip="From EssentialsX">/time set day</code> | Set time to day. Also `night`, `noon`, `midnight`, or a number from 0 to 24000 (0 is sunrise, 13000 is sunset) |
+| <code class="cmd-tip" data-tip="From EssentialsX">/weather clear</code> | Make it sunny. Also `rain` and `thunder` |
 
 The vanilla `/teleport`, `/time` and `/weather` commands work for trusted players too.
 
@@ -102,9 +102,9 @@ Examples:
 
 | Command | What it does |
 |---|---|
-| `/skin` <span class="src-tip" data-tip="From SkinsRestorer">?</span> | Change your own skin |
-| `/skins` <span class="src-tip" data-tip="From SkinsRestorer">?</span> | Open the skins GUI |
-| `/skin url <url>` <span class="src-tip" data-tip="From SkinsRestorer">?</span> | Change your skin from a URL |
+| <code class="cmd-tip" data-tip="From SkinsRestorer">/skin</code> | Change your own skin |
+| <code class="cmd-tip" data-tip="From SkinsRestorer">/skins</code> | Open the skins GUI |
+| <code class="cmd-tip" data-tip="From SkinsRestorer">/skin url &lt;url&gt;</code> | Change your skin from a URL |
 
 You can also change your skin the normal way on [minecraft.net](https://www.minecraft.net) or in the launcher. SkinsRestorer just lets you do it from in game.
 
@@ -114,13 +114,13 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 | Command | What it does |
 |---|---|
-| `/trigger ch_toggle` <span class="src-tip" data-tip="From the Coordinates HUD datapack">?</span> | Turn the coordinates HUD on or off |
-| `/trigger ch_help` <span class="src-tip" data-tip="From the Coordinates HUD datapack">?</span> | Open the coordinates HUD options |
-| `/trigger duraPing` <span class="src-tip" data-tip="From the Durability Ping datapack">?</span> | Open the durability warning settings |
-| `/trigger hide_armor` <span class="src-tip" data-tip="From the Skinful datapack">?</span> | Hide your armor visually |
-| `/trigger unhide_armor` <span class="src-tip" data-tip="From the Skinful datapack">?</span> | Show your armor again |
-| `/trigger change_visual_armor` <span class="src-tip" data-tip="From the Skinful datapack">?</span> | Pick how each armor piece looks |
-| `/pets` <span class="src-tip" data-tip="From EnhancedPets">?</span> | Open the EnhancedPets GUI |
+| <code class="cmd-tip" data-tip="From the Coordinates HUD datapack">/trigger ch_toggle</code> | Turn the coordinates HUD on or off |
+| <code class="cmd-tip" data-tip="From the Coordinates HUD datapack">/trigger ch_help</code> | Open the coordinates HUD options |
+| <code class="cmd-tip" data-tip="From the Durability Ping datapack">/trigger duraPing</code> | Open the durability warning settings |
+| <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger hide_armor</code> | Hide your armor visually |
+| <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger unhide_armor</code> | Show your armor again |
+| <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger change_visual_armor</code> | Pick how each armor piece looks |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI |
 
 ## 🧭 Other things you can do
 

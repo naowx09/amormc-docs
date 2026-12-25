@@ -710,32 +710,21 @@ html[data-theme="mac"] .markdown-section a.page-btn:hover {
     background-color: #000000 !important;
   }
 }
-
-/* ---------- Command source tooltips ---------- */
-.src-tip {
+/* ---------- Command hover tooltips ---------- */
+.markdown-section code.cmd-tip {
   position: relative;
-  display: inline-block;
-  margin-left: 5px;
-  width: 18px;
-  height: 18px;
-  line-height: 16px;
-  text-align: center;
-  vertical-align: middle;
-  border: 1px solid var(--ink);
-  background: var(--lightgray);
-  color: var(--ink);
-  font-family: 'Inter', sans-serif;
-  font-size: .74rem;
-  font-weight: 700;
   cursor: help;
-  user-select: none;
 }
-.src-tip:hover::after {
+.markdown-section code.cmd-tip:hover {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+.markdown-section code.cmd-tip:hover::after {
   content: attr(data-tip);
   position: absolute;
-  left: 50%;
+  left: 0;
   bottom: calc(100% + 7px);
-  transform: translateX(-50%);
   white-space: nowrap;
   padding: 3px 9px;
   background: var(--tooltip);
@@ -745,15 +734,15 @@ html[data-theme="mac"] .markdown-section a.page-btn:hover {
   font-family: 'Inter', sans-serif;
   font-size: .8rem;
   font-weight: 600;
+  line-height: 1.4;
   z-index: 60;
   pointer-events: none;
 }
-html[data-theme="mac"] .src-tip {
-  background: #ffffff;
-  border: 1px solid #000000;
-  color: #000000;
+html[data-theme="mac"] .markdown-section code.cmd-tip:hover {
+  background: #000000;
+  color: #ffffff;
 }
-html[data-theme="mac"] .src-tip:hover::after {
+html[data-theme="mac"] .markdown-section code.cmd-tip:hover::after {
   background: #000000;
   color: #ffffff;
   border: 1px solid #000000;
