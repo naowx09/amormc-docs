@@ -31,7 +31,7 @@ Prism can grab the right Java for you. Go to **Settings → Java** and make sure
 
 1. Download **`AmorMC-Client-Pack-1.0.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
-3. Give it a name (like `AmorMC`), click **OK** and wait for it to download everything. The mods come from Modrinth, so it needs internet.
+3. Give it a name (like `AmorMC`) and click **OK**. The pack already contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 40 mods from Modrinth for you, so this step needs internet. Wait for it to finish.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
 
 ## 5. ❓ Join the server
