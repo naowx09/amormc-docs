@@ -1,36 +1,24 @@
 # Features & Reference
 
-Here's what you can do in game, plus the full lists of plugins, datapacks and client mods so you can check what version we're on.
+Here's what's on the server besides vanilla survival, plus the versions of everything we run. Looking for commands? They're all on the [Commands](commands.md) page.
 
-## In game
+## What's on the server
 
-| Thing | How it works |
-|---|---|
-| Homes and teleports | `/sethome [name]`, `/home [name]`, `/delhome`, `/tpa <player>`, `/tpahere <player>`, `/tpaccept`, `/spawn`, `/back`, `/afk` |
-| Sitting | `/sit`, `/lay`, `/crawl` |
-| Death graves | When you die your stuff goes into a grave. Go back and break it to get everything out. |
-| Waystones | Find one in a village and interact with it to activate it. Then you can teleport between any waystones you've found. New ones show up in new chunks. |
-| Crops | Right-click fully grown crops to harvest and replant them. |
-| Sleep | Sleep in a bed to skip the night. |
-| Coords on screen | The Coordinates HUD datapack shows your XYZ and the time on the action bar, right above your health bar. Run `/trigger ch_toggle` to turn it on or off, and `/trigger ch_help` for the options. |
-| Pets | EnhancedPets adds extra pet stuff. You can also right-click creatures to pet them. |
-| Voice chat | Press `V`. You need the mod for this, it's in the pack. You can hear people about 48 blocks away, and group chats work too. |
-| Emotes | Press `J`. You need the mod, and only other modded players will see your emote. |
-
-There are also some datapack extras: a durability warning at 10% (`/trigger duraPing`), nether portal coords in chat, painting picker (use a stonecutter on a painting), extra mob and player heads, Haul for moving stuff in bulk, Skinful to hide armor, spawn animations and dynamic lights.
-
-And the modpack adds Xaero's map, Jade, AppleSkin, Zoomify, shader packs and a bunch of visual and sound mods. Full list is below.
+- **Waystones:** find one in a village, interact with it to activate it, then teleport between waystones you've found. New ones appear in new chunks.
+- **Graves:** when you die, your items stay in a grave where you died. Go back and break it to get them.
+- **Crops:** right-click fully grown crops to harvest and replant.
+- **Sleep:** sleep in a bed to skip the night.
+- **Coords on screen:** the Coordinates HUD datapack shows your XYZ and the time above your health bar. `/trigger ch_toggle` turns it on or off.
+- **Durability warning:** you get a ping when a tool gets down to 10% durability. `/trigger duraPing` changes it.
+- **Pets:** EnhancedPets adds extra pet features, and you can right-click creatures to pet them.
+- **Voice chat:** proximity voice chat with Simple Voice Chat. You need the mod (it's in the pack). Press `V`.
+- **Emotes:** Emotecraft dances and emotes. You need the mod. Press `J`.
+- **Other datapack bits:** nether portal coords in chat, painting picker with a stonecutter, extra mob and player heads, dynamic lights, spawn animations, Haul for moving items in bulk, Skinful to hide armor, Vanilla Refresh tweaks.
+- **Modpack extras:** Xaero's map, Jade, AppleSkin, Zoomify, shader packs and visual/sound mods.
 
 ## Roles
 
-There's one extra role so far, **trusted**. Ask `nicamoroh` if you want it added to your name. It lets you:
-
-- Fly: `/fly`
-- Teleport: `/tp`, `/tphere`, `/tppos` (the vanilla `/teleport` command works too)
-- Change the time: `/time set day`, `/time add ...`
-- Change the weather: `/weather clear`, `/weather rain`
-
-Everyone still has the normal commands (homes, `/tpa`, `/spawn`, `/back`, `/sit` and so on). More roles can be made later if we need them.
+There's one extra role, **trusted**. Ask `nicamoroh` if you want it. It gives `/fly`, teleport commands and time/weather commands. Full list on the [Commands](commands.md#trusted-role) page.
 
 ## Server plugins
 
@@ -41,14 +29,14 @@ Everyone still has the normal commands (homes, `/tpa`, `/spawn`, `/back`, `/sit`
 | AxGraves | 1.34.0 | Death graves |
 | HarvestMaster | 1.0.7 | Right-click harvest and replant |
 | Sleep | 4.5.2 | Skip the night by sleeping |
-| BlueMap | 5.31-paper | Live web map at [amor-server.tail1bfdb8.ts.net](https://amor-server.tail1bfdb8.ts.net/) |
-| LuckPerms + Vault | 5.5.95 / 1.7.3 | Permissions and economy bridge |
+| BlueMap | 5.31-paper | Web map at https://amor-server.tail1bfdb8.ts.net/ |
+| LuckPerms + Vault | 5.5.95 / 1.7.3 | Roles and permissions |
 | Simple Voice Chat | 2.6.28 | Server side of voice chat (UDP 15553) |
 | Emotecraft | 3.6.0-b182 | Server side of emotes |
 | EnhancedPets | 1.4.1 | Pets |
 | PatPat | 1.0.1 | Petting creatures |
 
-Still waiting for 26.4 builds: CoreProtect (rollback and grief logging), TimberZ (tree felling) and spark (profiler). We'll add them when they update.
+Waiting for 26.4 builds: CoreProtect, TimberZ and spark. We'll add them when they update.
 
 ## Datapacks
 

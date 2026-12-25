@@ -624,3 +624,20 @@
         display: none;
       }
     }
+
+/* ---------- Sidebar section labels ---------- */
+.nav-label {
+  margin: 16px 10px 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  font-family: 'Pixelify Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+html[data-theme="mac"] .nav-label {
+  color: #000000;
+  border-bottom: 1px solid #000000;
+}

@@ -4,6 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 26 Dec 2026
 
+- Added a Commands page with copy-paste tables. Sidebar is now flat (no auto sub-headings) and grouped into Play (Start Here, Client Pack, Commands) and Server (Features & Reference).
 - Created the `trusted` role in LuckPerms (fly, teleport, time, weather). Give it to someone with `/lp user <name> parent add trusted`. Documented on the Features page and in the admin runbook.
 - BlueMap now has a permanent public link: https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel). The link is on the docs Home page and Features page. The Cloudflare quick tunnel was removed.
 - Removed the LAN address and LAN map link from the public Home page.

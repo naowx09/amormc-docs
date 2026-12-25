@@ -1,28 +1,28 @@
-# AmorMC
+# Start Here
 
-Hey, welcome! This is the docs page for AmorMC, a small survival server for friends. It runs Minecraft Java 26.4.1 on Paper. You can join with a normal vanilla client, or grab our modpack if you want shaders, voice chat, emotes and some visual mods.
+Hey, welcome to AmorMC. It's a small survival server for friends, running Minecraft Java 26.4.1 on Paper. You can join with a normal vanilla client. If you want shaders, voice chat and emotes, grab our client pack too.
 
-## How to join
+## 1. Join the server
 
 | What | Details |
 |---|---|
 | Server address | `feetnation.playit.ooo` (or `feetnation.playit.ooo:57284`) |
 | Web map | https://amor-server.tail1bfdb8.ts.net/ |
-| Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) · [how to install](client-pack.md) |
+| Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) |
 
-1. Install Minecraft Java 26.4.1. The normal launcher is fine, or import the Client Pack into Prism Launcher.
-2. Ask `nicamoroh` to whitelist your Minecraft username. Only whitelisted people can join, and you need to own Minecraft Java.
-3. Add the server address above, join, and you're in. The world is brand new, so go have a look around.
+1. Install Minecraft Java 26.4.1. The normal launcher is fine, or use our [Client Pack](client-pack.md) in Prism Launcher.
+2. Ask `nicamoroh` to whitelist your Minecraft username. It's whitelist only, and you need to own Minecraft Java.
+3. Add the server address in Multiplayer, join, and you're in. The world is new, so go explore.
+
+## 2. Learn the commands
+
+Homes, teleporting, sitting, coords on screen and more are all on the [Commands](commands.md) page. The trusted-only commands like `/fly` and `/time set day` are there too.
 
 ## Rules
 
 - Be nice. No griefing, stealing, or PvP unless everyone involved is okay with it.
 - No cheats, x-ray or duping. Map mods, shaders and performance mods are fine.
-- Keep the address private. If a friend wants in, ask `nicamoroh` to add them.
+- Keep the address to yourself. If a friend wants in, ask `nicamoroh` to add them.
 - If something breaks or you lose your stuff, message `nicamoroh` and say what happened.
 
-## What's on the server
-
-We kept things pretty light: homes and `/tpa`, `/sit`, graves, waystones, pets, voice chat, emotes, extra mob heads, dynamic lights, coordinates on screen and a few more small things. The full list is on the [Features & Reference](features.md) page, and the server info and versions are there too.
-
-That's about it. Have fun!
+Want to know what plugins, datapacks and mods we run? It's all on the [Features & Reference](features.md) page. Have fun!
