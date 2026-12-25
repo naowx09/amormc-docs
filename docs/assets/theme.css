@@ -683,3 +683,30 @@ html[data-theme="mac"] .markdown-section a.page-btn:hover {
 @media screen and (max-width: 768px) {
   .markdown-section a.page-btn.next { margin-left: 0; }
 }
+
+/* ---------- Sidebar toggle (hamburger) ---------- */
+/* Desktop: the sidebar is always visible, so hide the bottom bar entirely. */
+@media screen and (min-width: 769px) {
+  .sidebar-toggle {
+    display: none !important;
+  }
+}
+/* Mobile: keep the toggle, just match the flat theme colours. */
+@media screen and (max-width: 768px) {
+  .sidebar-toggle {
+    background: var(--desktop) !important;
+    border-top: 1px solid var(--ink);
+    border-right: 2px solid var(--ink);
+  }
+  .sidebar-toggle span {
+    background-color: var(--ink) !important;
+  }
+  html[data-theme="mac"] .sidebar-toggle {
+    background: #f0f0ea !important;
+    border-top: 2px solid #000000;
+    border-right: 2px solid #000000;
+  }
+  html[data-theme="mac"] .sidebar-toggle span {
+    background-color: #000000 !important;
+  }
+}
