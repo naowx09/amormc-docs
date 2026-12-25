@@ -54,7 +54,7 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 ## ✨ Shaders and resource packs
 
 - **Shaders:** go to **Options → Video Settings → Shader Packs**, pick **Complementary Reimagined**, **Complementary Unbound** or **BSL**, then hit Apply.
-- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In **Options → Resource Packs**, things higher up override things below. Keep Bare Bones near the top.
+- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In **Options → Resource Packs**, things higher up override things below. Bare Bones stays at the bottom as the base textures, with the add-ons stacked above it.
 
 ## 🔧 If something looks off
 

@@ -60,7 +60,23 @@ Complementary Reimagined r5.10.1, Complementary Unbound r5.10.1, BSL v10.1.10.
 
 ### Resource packs (15)
 
-Bare Bones 26.3, Bare Bones Better Leaves 1.5, Fresh Animations 1.11.3, Fresh Animations Extensions 1.10.3, AL's Piglins Revamped + FA 2.0, Fresh Flowers & Plants 1.5.1, Fresh Food 1.3.9, Fresh Music Discs 1.5, Fresh Ores & Ingots 1.5, Fresh Paintings 1.2.5, Animated Items 1.7.1, Nautilus 3D 26.4, Enchantment Outlines 2.0.1, Motschen's Better Leaves 9.6, Waystones RP 2.11.
+These are in load order, top to bottom, same as the in-game Resource Packs screen. Packs higher up override the ones below them.
+
+1. Animated Items 1.7.1
+2. Waystones RP 2.11
+3. Nautilus 3D 26.4
+4. Fresh Paintings 1.2.5
+5. Fresh Ores & Ingots 1.5
+6. Fresh Music Discs 1.5
+7. Fresh Food 1.3.9
+8. Fresh Flowers & Plants 1.5.1
+9. Enchantment Outlines 2.0.1
+10. Bare Bones Better Leaves 1.5
+11. Motschen's Better Leaves 9.6
+12. AL's Piglins Revamped + FA 2.0
+13. Fresh Animations Extensions 1.10.3
+14. Fresh Animations 1.11.3
+15. Bare Bones 26.3
 
 ### Mods (40)
 
