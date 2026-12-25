@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="win95">
+<head>
+  <meta charset="UTF-8">
+  <title>AmorMC Admin Runbook</title>
+  <meta name="description" content="Private admin runbook for the AmorMC Minecraft server.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/server-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <style>
+    .sidebar .app-name-link::after {
+      content: 'AmorMC Ops';
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    (function () {
+      var themes = [
+        { id: 'win95', name: 'Win95 Blue' },
+        { id: 'mac', name: 'Classic Mac' }
+      ];
+      function applyTheme(id) {
+        if (!themes.some(function (t) { return t.id === id; })) { id = 'win95'; }
+        document.documentElement.setAttribute('data-theme', id);
+        try { localStorage.setItem('amormc-theme', id); } catch (e) {}
+        var sel = document.getElementById('theme-select');
+        if (sel) { sel.value = id; }
+      }
+      try {
+        var saved = localStorage.getItem('amormc-theme');
+        if (saved) { document.documentElement.setAttribute('data-theme', saved); }
+      } catch (e) {}
+      window.$docsify = {
+        name: 'AmorMC Ops',
+        logo: '../assets/server-icon.png',
+        loadSidebar: true,
+        subMaxLevel: 0,
+        search: { placeholder: 'Search the runbook...' },
+        homepage: 'README.md',
+        plugins: [
+          function (hook) {
+            hook.doneEach(function () {
+              var nav = document.querySelector('.sidebar-nav');
+              if (!nav) { return; }
+              if (!document.getElementById('theme-picker')) {
+                var wrap = document.createElement('div');
+                wrap.id = 'theme-picker';
+                wrap.className = 'theme-picker';
+                var label = document.createElement('label');
+                label.setAttribute('for', 'theme-select');
+                label.textContent = 'Theme';
+                var select = document.createElement('select');
+                select.id = 'theme-select';
+                select.setAttribute('aria-label', 'Theme');
+                themes.forEach(function (t) {
+                  var opt = document.createElement('option');
+                  opt.value = t.id;
+                  opt.textContent = t.name;
+                  select.appendChild(opt);
+                });
+                select.addEventListener('change', function (e) { applyTheme(e.target.value); });
+                wrap.appendChild(label);
+                wrap.appendChild(select);
+                nav.appendChild(wrap);
+              }
+              var current = document.documentElement.getAttribute('data-theme') || 'win95';
+              document.getElementById('theme-select').value = current;
+            });
+          }
+        ]
+      };
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+</body>
+</html>

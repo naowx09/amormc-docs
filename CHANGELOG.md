@@ -4,6 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 26 Dec 2026
 
+- Moved the Admin Runbook to its own unlisted page at `/admin/`. It's no longer linked from the public docs.
 - Added the Coordinates HUD datapack (Vanilla Tweaks 1.2.20, MC 26.4). Your XYZ and the time show above your health bar again.
 - Docs have a flat retro look now, with two themes: Win95 Blue (default) and Classic Mac. The theme picker is at the bottom of the sidebar.
 - Rewrote the docs in normal casual language and got rid of all the em dashes.

@@ -24,6 +24,6 @@ Hey, welcome! This is the docs page for AmorMC, a small survival server for frie
 
 ## What's on the server
 
-We kept things pretty light: homes and `/tpa`, `/sit`, graves, waystones, pets, voice chat, emotes, extra mob heads, dynamic lights and a few more small things. The full list is on the [Features & Reference](features.md) page, and the server info and versions are there too.
+We kept things pretty light: homes and `/tpa`, `/sit`, graves, waystones, pets, voice chat, emotes, extra mob heads, dynamic lights, coordinates on screen and a few more small things. The full list is on the [Features & Reference](features.md) page, and the server info and versions are there too.
 
 That's about it. Have fun!

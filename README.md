@@ -13,10 +13,15 @@ Docs site for the AmorMC Minecraft server. It's built with Docsify and hosted on
 | `docs/README.md` | Home. Join info, rules, links. |
 | `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ. |
 | `docs/features.md` | Features & Reference. Commands, plugins, datapacks, client pack contents. |
-| `docs/admin.md` | Admin Runbook |
-| `docs/_sidebar.md` | Sidebar links |
-| `docs/index.html` | Docsify config and the retro themes |
+| `docs/admin/README.md` | Admin Runbook. Separate page at `/admin/`, not linked from the main docs. |
+| `docs/admin/index.html` | Docsify config for the admin page |
+| `docs/admin/_sidebar.md` | Sidebar for the admin page |
+| `docs/_sidebar.md` | Sidebar links for the public docs |
+| `docs/index.html` | Docsify config for the public docs |
+| `docs/assets/theme.css` | Shared retro themes |
 | `docs/assets/server-icon.png` | Site icon |
+
+The admin page is unlisted, not locked. Anyone who guesses `/admin/` or looks at the repo can read it. Don't put secrets in it.
 
 `CHANGELOG.md` at the repo root is for us only. It's not served on the docs site.
 

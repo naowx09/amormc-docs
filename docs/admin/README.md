@@ -2,6 +2,8 @@
 
 Everything you need to run the server and fix it when it acts up. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
 
+This is the separate admin page. It isn't linked from the public docs. Open it directly at `https://naowx09.github.io/amormc-docs/admin/`.
+
 ## The basics
 
 | Thing | Value |
@@ -137,7 +139,7 @@ tail -n 100 /home/amormc/minecraft/logs/latest.log
 4. Drop the `.jar` into `/home/amormc/minecraft/plugins/` using WinSCP or the `M:` drive. Don't rename the jar.
 5. Start it again with `mc start`, then watch `mc log`. You want to see `[YourPlugin] Enabling YourPlugin vX.Y` with no errors. Words like `Error`, `Exception`, `UnsupportedClassVersion` or `InvalidPluginException` mean wrong version or a missing dependency. Remove the jar and restart.
 6. Set it up by editing the files in `plugins/<PluginName>/`. Then run `mc restart`.
-7. Test in game. Then write the plugin, version and what it does into [Features & Reference](features.md), and add a short note to `CHANGELOG.md` in the repo root.
+7. Test in game. Then write the plugin, version and what it does into the Features & Reference page (`docs/features.md`), and add a short note to `CHANGELOG.md` in the repo root.
 
 **Updating a plugin:** back up, `mc stop`, upload the new jar, delete the old jar (two versions of the same plugin will fight), `mc start`, check `mc log`, test. If it breaks, put the old jar back. If the config got messed up, pull the old config from your backup.
 
