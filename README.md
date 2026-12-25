@@ -37,6 +37,7 @@ A few rules for the docs:
 - No em dashes. Use a comma or a full stop.
 - Write like a normal person. Short and casual beats long and fancy.
 - Keep the colors flat. No gradients, no pink.
+- There are two themes in `index.html`: `win95` (default) and `mac` (black and white). The picker in the sidebar switches them and saves the choice in the browser.
 - Never commit passwords, SSH keys, `playit.toml` or other secrets.
 - When you add or change a plugin, datapack, mod or pack, update `features.md` and add a line to `changelog.md`.
 

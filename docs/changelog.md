@@ -2,6 +2,7 @@
 
 ## 26 Dec 2026
 
+- Added a Classic Mac black and white theme. There's a theme picker at the bottom of the sidebar now, and your pick is saved in the browser.
 - Docs got a new flat retro look.
 - Cut the docs down to a few pages. Home, Client Pack, Features & Reference, Changelog and Admin Runbook.
 - Rewrote the pages in normal person language.
