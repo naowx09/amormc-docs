@@ -7,7 +7,9 @@ This file is for us, it's not part of the docs site.
 - Installed SkinsRestorer 15.12.7. `/skin`, `/skins` and `/skin url` are back.
 - Gave everyone the fun commands: `/hat`, `/fireball`, `/lightning`, `/burn`, `/kittycannon`, `/beezooka` (plus GSit's `/bellyflop` and `/spin`).
 - Docs: rewrote the pages in the friendly Feet Nation tone. Added a full Prism Launcher + Microsoft account + client pack walkthrough, the waystone crafting recipe picture from the old Notion, target selectors (`@p`, `@r`, `@a`, `@e`, `@s`), skins, weather/time and fun commands.
-- Added a Commands page with copy-paste tables. Sidebar is now flat (no auto sub-headings) and grouped into Play (Start Here, Client Pack, Commands) and Server (Features & Reference).
+- Added a Commands page with copy-paste tables. Sidebar is now flat (no auto sub-headings) and grouped into Play (Start Here, Client Pack, Commands) and Server (Features & Reference). Commands have hover source tooltips, a "Who can use these" note per section, and Lucide copy buttons.
+- Docs: resource pack list on Features is now an ordered list showing load order (top overrides bottom).
+- Docs: Target selectors are now marked as op-only examples with the `minecraft:` prefix (plain `/give`, `/kill`, `/tp` go to EssentialsX and take player names). Removed `/tpall` from the trusted list because the role doesn't have `essentials.tpall`. Fixed the trusted note about `/teleport`, `/time` and `/weather`.
 - Created the `trusted` role in LuckPerms (fly, teleport, time, weather). Give it to someone with `/lp user <name> parent add trusted`. Documented on the Features page and in the admin runbook.
 - BlueMap now has a permanent public link: https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel). The link is on the docs Home page and Features page. The Cloudflare quick tunnel was removed.
 - Removed the LAN address and LAN map link from the public Home page.

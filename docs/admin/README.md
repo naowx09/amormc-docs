@@ -190,6 +190,8 @@ Common permission nodes if you make more roles:
 
 If a command says "You do not have permission", check the node with `mc cmd "lp verbose on"` then run the command in game and see what LuckPerms prints in the log. Remember to turn verbose off with `mc cmd "lp verbose off"` after.
 
+**Vanilla commands and selectors:** EssentialsX takes over `/give`, `/kill`, `/tp`, `/time` and `/weather`, and its versions expect player names (not `@p`, `@r`, `@a`, `@e`, `@s`). Ops can use the vanilla versions with the `minecraft:` prefix in chat, for example `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From console, use a player name instead of a selector, for example `mc cmd "minecraft:give Steve diamond 1"`. Trusted players only have `minecraft.command.teleport` and `minecraft.command.time` from vanilla, so `/minecraft:teleport` and `/minecraft:time` work for them, but `/minecraft:give` and `/minecraft:kill` are op-only.
+
 **Skins:** skins come from Mojang automatically because the server is in online-mode. SkinsRestorer 15.12.7 is also installed so players can change their skin in game with `/skin`, `/skins` and `/skin url <url>`.
 
 **Waystones admin commands:**

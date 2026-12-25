@@ -2,7 +2,7 @@
 
 Copy a command from the table and paste it in chat. Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
 
-Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing on this page needs op.
+Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing in the player sections needs op. The only admin stuff on this page is the example table under Target selectors.
 
 ## 🏠 Homes and teleports
 
@@ -66,17 +66,16 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 | <code class="cmd-tip" data-tip="From EssentialsX">/tp &lt;player&gt;</code> | Teleport to a player |
 | <code class="cmd-tip" data-tip="From EssentialsX">/tphere &lt;player&gt;</code> | Bring a player to you |
 | <code class="cmd-tip" data-tip="From EssentialsX">/tppos &lt;x&gt; &lt;y&gt; &lt;z&gt;</code> | Teleport to coordinates |
-| <code class="cmd-tip" data-tip="From EssentialsX">/tpall</code> | Teleport everyone to you |
 | <code class="cmd-tip" data-tip="From EssentialsX">/time set day</code> | Set time to day. Also `night`, `noon`, `midnight`, or a number from 0 to 24000 (0 is sunrise, 13000 is sunset) |
 | <code class="cmd-tip" data-tip="From EssentialsX">/weather clear</code> | Make it sunny. Also `rain` and `thunder` |
 
-The vanilla `/teleport`, `/time` and `/weather` commands work for trusted players too.
+EssentialsX also answers to `/teleport`, `/time` and `/weather`, so those names work the same way for trusted players.
 
 ## 🎯 Target selectors
 
-**Who can use these:** everyone. No role needed.
+**Who can use these:** they are not a role or permission on their own. A selector only works inside a command you are allowed to run, and on AmorMC the commands that use them are op-only. So this is mostly an admin thing. Normal players don't need them.
 
-These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name, and they work in any command that takes a player or entity (as long as you're allowed to run that command).
+These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name.
 
 | Selector | Picks |
 |---|---|
@@ -86,15 +85,16 @@ These are **vanilla Minecraft** shortcuts. You put them after a command instead 
 | `@e` | All entities in the world |
 | `@s` | Yourself |
 
-Examples:
+Plain `/give`, `/kill` and `/tp` are handled by EssentialsX, which expects player names rather than selectors. Admins need the `minecraft:` prefix for the vanilla versions.
+
+Examples (op only):
 
 | Command | What it does |
 |---|---|
-| `/give @p minecraft:diamond 1` | Give the nearest player a diamond |
-| `/give @r minecraft:apple 1` | Give a random player an apple |
-| `/say hi @a` | Say hi to everyone |
-| `/tp @s 100 64 100` | Teleport yourself to those coordinates |
-| `/kill @e[type=minecraft:creeper]` | Kill all loaded creepers (use carefully!) |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |
 
 ## 🎨 Skins
 
