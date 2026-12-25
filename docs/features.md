@@ -12,7 +12,7 @@ Here's what you can do in game, plus the full lists of plugins, datapacks and cl
 | Waystones | Find one in a village and interact with it to activate it. Then you can teleport between any waystones you've found. New ones show up in new chunks. |
 | Crops | Right-click fully grown crops to harvest and replant them. |
 | Sleep | Sleep in a bed to skip the night. |
-| Coords on screen | The Coordinates HUD datapack shows your XYZ and the time on the action bar, right above your health bar. |
+| Coords on screen | The Coordinates HUD datapack shows your XYZ and the time on the action bar, right above your health bar. Run `/trigger ch_toggle` to turn it on or off, and `/trigger ch_help` for the options. |
 | Pets | EnhancedPets adds extra pet stuff. You can also right-click creatures to pet them. |
 | Voice chat | Press `V`. You need the mod for this, it's in the pack. You can hear people about 48 blocks away, and group chats work too. |
 | Emotes | Press `J`. You need the mod, and only other modded players will see your emote. |
