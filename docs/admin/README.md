@@ -147,6 +147,49 @@ tail -n 100 /home/amormc/minecraft/logs/latest.log
 
 **Removing a plugin:** `mc stop`, delete the jar (keep or delete its config folder), `mc start`, update the docs.
 
+## Roles and permissions (LuckPerms)
+
+LuckPerms 5.5.95 is already installed and hooked up to EssentialsX through Vault. You don't need another permissions plugin.
+
+Groups right now:
+
+- `default`: everyone. EssentialsX's default permissions already let players use homes, `/tpa`, `/spawn`, `/back`, `/sit`, etc. Privileged commands like `/fly` are off by default.
+- `trusted`: made on 26 Dec for friends you trust. It has: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
+- Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
+
+Run these in chat as an op, or from SSH with `mc cmd "..."`:
+
+```bash
+mc cmd "lp user Steve parent add trusted"       # give someone the trusted role
+mc cmd "lp user Steve parent remove trusted"    # take it away
+mc cmd "lp group trusted permission set essentials.fly true"
+mc cmd "lp group trusted permission unset essentials.fly"
+mc cmd "lp creategroup moderator"               # make a new role
+mc cmd "lp group moderator parent add trusted"  # inherit another group's perms
+mc cmd "lp user Steve info"                     # see what someone has
+mc cmd "lp group trusted permission info"       # list a group's perms
+```
+
+In chat you can type the same commands without the `mc cmd "..."` wrapper, e.g. `/lp user Steve parent add trusted`.
+
+You can also run `/lp editor` in game or console. It gives you a web link to point-and-click edit groups and permissions. Check the link it prints in the log if you run it from the console.
+
+Common permission nodes if you make more roles:
+
+| Thing | Node |
+|---|---|
+| Fly | `essentials.fly` |
+| Teleport to players / coordinates | `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `minecraft.command.teleport` |
+| Time | `essentials.time`, `essentials.time.set`, `essentials.time.add`, `minecraft.command.time` |
+| Weather | `essentials.weather` |
+| Gamemode | `essentials.gamemode`, `minecraft.command.gamemode` |
+| Heal / feed | `essentials.heal`, `essentials.feed` |
+| Vanish | `essentials.vanish` |
+| God mode | `essentials.god` |
+| Kick / ban / mute | `essentials.kick`, `essentials.ban`, `essentials.unban`, `essentials.tempban`, `essentials.mute` |
+
+If a command says "You do not have permission", check the node with `mc cmd "lp verbose on"` then run the command in game and see what LuckPerms prints in the log. Remember to turn verbose off with `mc cmd "lp verbose off"` after.
+
 ## Updating Paper
 
 Do this when you have 10 quiet minutes and nobody is online.

@@ -21,6 +21,17 @@ There are also some datapack extras: a durability warning at 10% (`/trigger dura
 
 And the modpack adds Xaero's map, Jade, AppleSkin, Zoomify, shader packs and a bunch of visual and sound mods. Full list is below.
 
+## Roles
+
+There's one extra role so far, **trusted**. Ask `nicamoroh` if you want it added to your name. It lets you:
+
+- Fly: `/fly`
+- Teleport: `/tp`, `/tphere`, `/tppos` (the vanilla `/teleport` command works too)
+- Change the time: `/time set day`, `/time add ...`
+- Change the weather: `/weather clear`, `/weather rain`
+
+Everyone still has the normal commands (homes, `/tpa`, `/spawn`, `/back`, `/sit` and so on). More roles can be made later if we need them.
+
 ## Server plugins
 
 | Plugin | Version | What it does |
