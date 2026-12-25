@@ -153,7 +153,7 @@ LuckPerms 5.5.95 is already installed and hooked up to EssentialsX through Vault
 
 Groups right now:
 
-- `default`: everyone. EssentialsX's default permissions already let players use homes, `/tpa`, `/spawn`, `/back`, `/sit`, etc. Privileged commands like `/fly` are off by default. I also gave `default` the fun commands on 26 Dec: `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`.
+- `default`: everyone. EssentialsX commands are op-only unless you grant the permission, so on 26 Dec I gave `default` the player commands: `essentials.home`, `essentials.sethome`, `essentials.sethome.multiple` (3 homes from `config.yml`), `essentials.delhome`, `essentials.renamehome`, `essentials.spawn`, `essentials.back`, `essentials.back.ondeath`, `essentials.tpa`, `essentials.tpahere`, `essentials.tpaccept`, `essentials.tpdeny`, `essentials.tpacancel`, `essentials.msg`, `essentials.me`, `essentials.afk`, `essentials.list`, `essentials.ignore`, `essentials.help`, plus `patpat.pet` and `skinsrestorer.player`. I also gave `default` the fun commands: `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`. GSit's sit/lay/crawl/bellyflop/spin and EnhancedPets' `enhancedpets.use` are default true on their own. Privileged commands like `/fly`, `/give`, `/god`, `/gamemode` and `/kill` are still off for `default`.
 - `trusted`: made on 26 Dec for friends you trust. It has: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
 - Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
 
@@ -182,6 +182,7 @@ Common permission nodes if you make more roles:
 | Teleport to players / coordinates | `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `minecraft.command.teleport` |
 | Time | `essentials.time`, `essentials.time.set`, `essentials.time.add`, `minecraft.command.time` |
 | Weather | `essentials.weather` |
+| Player basics (homes, spawn, tpa, chat) | See the `default` list above |
 | Gamemode | `essentials.gamemode`, `minecraft.command.gamemode` |
 | Heal / feed | `essentials.heal`, `essentials.feed` |
 | Vanish | `essentials.vanish` |
@@ -199,9 +200,10 @@ If a command says "You do not have permission", check the node with `mc cmd "lp 
 ```bash
 mc cmd "tag <player> add pk.waystones.manager"              # give someone the waystone manager role
 mc cmd "function pk_waystones:cmd/give/waystone/andesite"   # give yourself a waystone item
+mc cmd "function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}"  # reorder the waystone menu
 ```
 
-Waystone item types: `andesite`, `sand`, `deepslate`, `nether`, `mossy`.
+Waystone item types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff`. The reorder example puts waystones 4, 2, 1 and 3 first and leaves the rest after.
 
 ## Updating Paper
 

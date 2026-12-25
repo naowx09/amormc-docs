@@ -2,11 +2,11 @@
 
 Copy a command from the table and paste it in chat. Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
 
-Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing in the player sections needs op. The only admin stuff on this page is the example table under Target selectors.
+Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing in the player sections needs op. The **Admin commands** section at the bottom is op only.
 
 ## 🏠 Homes and teleports
 
-**Who can use these:** everyone. No role needed.
+**Who can use these:** everyone. No role needed. You can set up to 3 homes.
 
 | Command | What it does |
 |---|---|
@@ -71,31 +71,6 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 EssentialsX also answers to `/teleport`, `/time` and `/weather`, so those names work the same way for trusted players.
 
-## 🎯 Target selectors
-
-**Who can use these:** they are not a role or permission on their own. A selector only works inside a command you are allowed to run, and on AmorMC the commands that use them are op-only. So this is mostly an admin thing. Normal players don't need them.
-
-These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name.
-
-| Selector | Picks |
-|---|---|
-| `@p` | The nearest player |
-| `@r` | A random player |
-| `@a` | All players |
-| `@e` | All entities in the world |
-| `@s` | Yourself |
-
-Plain `/give`, `/kill` and `/tp` are handled by EssentialsX, which expects player names rather than selectors. Admins need the `minecraft:` prefix for the vanilla versions.
-
-Examples (op only):
-
-| Command | What it does |
-|---|---|
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |
-
 ## 🎨 Skins
 
 **Who can use these:** everyone. No role needed.
@@ -133,3 +108,47 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 - **Emotes:** press `J` to open the emote wheel. You need the mod.
 - **Map:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint.
 - **Shaders:** `K` toggles them, `I` picks a shader pack.
+
+## 🛡️ Admin commands
+
+**Who can use these:** only ops. Normal players and trusted players can't run these.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/op &lt;player&gt;</code> | Make someone an op |
+| <code class="cmd-tip" data-tip="From EssentialsX">/gamemode &lt;mode&gt; [player]</code> | Change game mode: `survival`, `creative`, `adventure` or `spectator` |
+| <code class="cmd-tip" data-tip="From EssentialsX">/give &lt;player&gt; &lt;item&gt; [amount]</code> | Give a player an item, like `/give Steve minecraft:diamond 10`. EssentialsX takes a player name here; for `@s` or `@p`, use `/minecraft:give` (see below) |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/minecraft:give @s minecraft:item_frame[entity_data={id:"minecraft:item_frame",Invisible:1b}]</code> | Give yourself an invisible item frame |
+| <code class="cmd-tip" data-tip="From EssentialsX">/anvil</code> | Open an anvil |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/seed</code> | Show the seed of the world |
+| <code class="cmd-tip" data-tip="From EssentialsX">/setspawn</code> | Set the spawn point to your current location |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/setworldspawn [x y z]</code> | Set the world spawn |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/spawnpoint [targets] [pos]</code> | Set a player's spawn point |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/locate structure &lt;structure&gt;</code> | Show the coordinates of the closest structure. Also works with `/locate biome <biome>` and `/locate poi <poi>` |
+| <code class="cmd-tip" data-tip="From EssentialsX">/kill &lt;player&gt;</code> | Kill a player. For `@e` and other selectors, use `/minecraft:kill` |
+| <code class="cmd-tip" data-tip="From EssentialsX">/god</code> | Turn god mode on or off |
+| <code class="cmd-tip" data-tip="From the Vanilla Refresh datapack">/function vanilla_refresh:_settings</code> | Open the Vanilla Refresh settings |
+| <code class="cmd-tip" data-tip="From vanilla Minecraft">/tag &lt;player&gt; add pk.waystones.manager</code> | Give someone the waystone manager role |
+| <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/give/waystone/&lt;type&gt;</code> | Give yourself a waystone. Types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff` |
+| <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}</code> | Reorder the waystones in the teleport menu. Put the waystone IDs in the order you want, like `{ids:[4,2,1,3]}` puts those first and leaves the rest after |
+
+### 🎯 Target selectors
+
+These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name. They only work in vanilla commands you're allowed to run, which here means the op-only ones.
+
+| Selector | Picks |
+|---|---|
+| `@p` | The nearest player |
+| `@r` | A random player |
+| `@a` | All players |
+| `@e` | All entities in the world |
+| `@s` | Yourself |
+
+Plain `/give`, `/kill` and `/tp` are handled by EssentialsX, which expects player names rather than selectors. Ops need the `minecraft:` prefix for the vanilla versions.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
+| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |
