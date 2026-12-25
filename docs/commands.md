@@ -56,6 +56,22 @@ Hover over any command to see where it comes from (EssentialsX, GSit, a datapack
 
 To stand up from sitting, laying or crawling, press sneak or run the command again.
 
+## 🐾 Pets
+
+**Who can use these:** everyone. No role needed. EnhancedPets adds a whole GUI for your vanilla pets (wolves, cats, parrots, horses and more). Shift + double right-click one of your own pets to open its GUI, or use `/pets`. The aliases `/pet`, `/mypets` and `/ep` work too.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store your active pet |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets withdraw</code> | Open the stored pets GUI to bring one back out |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius. They guard that spot and return to it |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets unstation</code> | Release all your pets from their stations |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets target &lt;player&#124;mob&gt;</code> | Send all your pets after a player, or use `mob` to target the mob you're looking at |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets untarget</code> | Clear the target for all your pets |
+
+Most other pet stuff lives in the GUI: sit or stand, rename, favorite, pick a display icon and color, set passive / neutral / aggressive mode, heal with XP, revive a dead pet with a Nether Star, and batch actions when you have lots of pets. Station and target are mutually exclusive: setting a target clears the station, and stationing clears the target.
+
 ## 🧙 Trusted role
 
 **Who can use these:** only players with the **trusted** role. If a command here says you don't have permission, ask `nicamoroh` to give you the role with `/lp user <your name> parent add trusted`.
@@ -83,7 +99,7 @@ EssentialsX also answers to `/teleport`, `/time` and `/weather`, so those names 
 
 You can also change your skin the normal way on [minecraft.net](https://www.minecraft.net) or in the launcher. SkinsRestorer just lets you do it from in game.
 
-## 👀 HUD, armor and other extras
+## 👀 HUD and armor extras
 
 **Who can use these:** everyone. No role needed.
 
@@ -95,7 +111,6 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger hide_armor</code> | Hide your armor visually |
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger unhide_armor</code> | Show your armor again |
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger change_visual_armor</code> | Pick how each armor piece looks |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI |
 
 ## 🧭 Other things you can do
 
@@ -127,6 +142,8 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 | <code class="cmd-tip" data-tip="From vanilla Minecraft">/locate structure &lt;structure&gt;</code> | Show the coordinates of the closest structure. Also works with `/locate biome <biome>` and `/locate poi <poi>` |
 | <code class="cmd-tip" data-tip="From EssentialsX">/kill &lt;player&gt;</code> | Kill a player. For `@e` and other selectors, use `/minecraft:kill` |
 | <code class="cmd-tip" data-tip="From EssentialsX">/god</code> | Turn god mode on or off |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets reload</code> | Reload the EnhancedPets config |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/petadmin &lt;player&gt;</code> | Open another player's pet GUI |
 | <code class="cmd-tip" data-tip="From the Vanilla Refresh datapack">/function vanilla_refresh:_settings</code> | Open the Vanilla Refresh settings |
 | <code class="cmd-tip" data-tip="From vanilla Minecraft">/tag &lt;player&gt; add pk.waystones.manager</code> | Give someone the waystone manager role |
 | <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/give/waystone/&lt;type&gt;</code> | Give yourself a waystone. Types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff` |

@@ -19,7 +19,7 @@ The Waystones resource pack is already included in the client pack, so yours wil
 - **Sleep:** sleep in a bed to skip the night.
 - **Coords on screen:** the Coordinates HUD datapack shows your XYZ and the time above your health bar. `/trigger ch_toggle` turns it on or off.
 - **Durability warning:** you get a ping when a tool gets down to 10% durability. `/trigger duraPing` changes it.
-- **Pets:** EnhancedPets adds extra pet features (`/pets` opens its GUI), and you can pat creatures with PatPat.
+- **Pets:** EnhancedPets adds extra pet features. `/pets` or Shift + double right-click a pet opens its GUI, and you can pat creatures with PatPat. All the pet commands are on the [Commands](commands.md) page.
 - **Voice chat:** proximity voice chat with Simple Voice Chat. You need the mod (it's in the pack). Press `V`.
 - **Emotes:** Emotecraft dances and emotes. You need the mod. Press `J`.
 - **Other datapack bits:** nether portal coords in chat, painting picker with a stonecutter, extra mob and player heads, dynamic lights, spawn animations, Haul for moving items in bulk, Skinful to hide or change how armor looks, Vanilla Refresh tweaks.

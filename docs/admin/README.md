@@ -205,6 +205,13 @@ mc cmd "function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}"  #
 
 Waystone item types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff`. The reorder example puts waystones 4, 2, 1 and 3 first and leaves the rest after.
 
+**EnhancedPets admin commands:**
+
+- `/pets reload` reloads the EnhancedPets config (`enhancedpets.reload`, default op).
+- `/petadmin <player>` opens another player's pet GUI in game (`enhancedpets.admin`, default op).
+
+From SSH, `mc cmd "pets reload"` works too. Regular players have `enhancedpets.use` by default for `/pets` and its subcommands.
+
 ## Updating Paper
 
 Do this when you have 10 quiet minutes and nobody is online.
