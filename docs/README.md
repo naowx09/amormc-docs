@@ -4,7 +4,7 @@ A small survival server for friends on Minecraft Java **26.4.1** (Paper). Vanill
 
 ## Join
 
-| | |
+| Item | Details |
 |---|---|
 | **Server address** | `feetnation.playit.ooo` (or `feetnation.playit.ooo:57284`) |
 | **Same house** | `192.168.68.60:25565` |

@@ -16,16 +16,13 @@ Everything is plain Markdown in `docs/`:
 
 | File | Page |
 |---|---|
-| `docs/README.md` | Home |
-| `docs/join.md` | How to Join |
-| `docs/client-modpack.md` | Client Modpack download & import |
-| `docs/features.md` | Features & Commands |
-| `docs/client-mods.md` | Client Mods, Resource Packs & Shaders reference |
-| `docs/plugins.md` | Server Plugins & Datapacks reference |
+| `docs/README.md` | Home — join info, rules, links |
+| `docs/client-pack.md` | Client Pack — download, import, controls, FAQ |
+| `docs/features.md` | Features & Reference — commands, plugins, datapacks, client pack contents |
 | `docs/changelog.md` | Changelog |
 | `docs/admin.md` | Admin Runbook |
 | `docs/_sidebar.md` | Sidebar links |
-| `docs/index.html` | Docsify config / theme |
+| `docs/index.html` | Docsify config / flat retro theme |
 | `docs/assets/server-icon.png` | Site icon |
 
 Edit locally in this folder, then publish:
