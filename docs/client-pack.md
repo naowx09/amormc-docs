@@ -8,7 +8,7 @@ Prism Launcher is a free launcher that keeps your Minecraft versions, mods, reso
 
 1. Head to [prismlauncher.org](https://prismlauncher.org) and download it. The Windows installer (`.exe`) or the Portable version (just extract and run) both work. Pick whichever you like.
 2. Open it and finish the first-time setup.
-3. Stuck? The official guide is here: [Prism Launcher - Installing Prism Launcher](https://prismlauncher.org/wiki/getting-started/installing-prism/).
+3. Stuck? The official wiki is here: [Prism Launcher Wiki](https://prismlauncher.org/wiki/).
 
 Feel free to use another launcher if you already have a favourite, but our pack is made for Prism.
 
