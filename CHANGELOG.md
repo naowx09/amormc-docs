@@ -4,7 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 26 Dec 2026
 
-- BlueMap now has a public https link through a Cloudflare Quick Tunnel. Run `map-url` in SSH to get the current link. The link changes if the tunnel restarts.
+- BlueMap now has a permanent public link: https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel). The link is on the docs Home page and Features page. The Cloudflare quick tunnel was removed.
 - Removed the LAN address and LAN map link from the public Home page.
 - Moved the Admin Runbook to its own unlisted page at `/admin/`. It's no longer linked from the public docs.
 - Added the Coordinates HUD datapack (Vanilla Tweaks 1.2.20, MC 26.4). Your XYZ and the time show above your health bar again.

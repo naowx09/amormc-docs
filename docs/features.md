@@ -30,7 +30,7 @@ And the modpack adds Xaero's map, Jade, AppleSkin, Zoomify, shader packs and a b
 | AxGraves | 1.34.0 | Death graves |
 | HarvestMaster | 1.0.7 | Right-click harvest and replant |
 | Sleep | 4.5.2 | Skip the night by sleeping |
-| BlueMap | 5.31-paper | Live web map. Ask `nicamoroh` for the current link. |
+| BlueMap | 5.31-paper | Live web map at [amor-server.tail1bfdb8.ts.net](https://amor-server.tail1bfdb8.ts.net/) |
 | LuckPerms + Vault | 5.5.95 / 1.7.3 | Permissions and economy bridge |
 | Simple Voice Chat | 2.6.28 | Server side of voice chat (UDP 15553) |
 | Emotecraft | 3.6.0-b182 | Server side of emotes |

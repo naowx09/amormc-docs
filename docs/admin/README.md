@@ -14,8 +14,8 @@ This is the separate admin page. It isn't linked from the public docs. Open it d
 | Server folder | `/home/amormc/minecraft` |
 | Server software | Paper 26.4.1 build 90 (`paper.jar`), Java 25 |
 | Memory | `jvm.args` has `-Xms4G -Xmx8G` plus Aikar flags |
-| Services | `minecraft.service` (game), `playit.service` (tunnels), `cloudflared-bluemap.service` (public map link), `minecraft-backup.timer` (daily at 04:00) |
-| Map link | run `map-url` in SSH. It's a Cloudflare Quick Tunnel, so the link changes when the tunnel service restarts. |
+| Services | `minecraft.service` (game), `playit.service` (tunnels), `tailscaled.service` (Tailscale Funnel for the web map), `minecraft-backup.timer` (daily at 04:00) |
+| Map link | https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel, permanent). `map-url` also prints it. |
 | Ports | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice) |
 | Public address | `feetnation.playit.ooo` (SRV record points to port 57284). Fallback: `feetnation.playit.ooo:57284` |
 | Voice tunnel | `listened-combustion.tun.ply.gg:15553` forwards to `127.0.0.1:15553` (UDP) |
@@ -114,7 +114,7 @@ Go through these in order. Don't guess.
 | Voice chat not working | UDP 15553 blocked or wrong config | Server log should say `Successfully connected to voice chat` when the player joins. Check `systemctl status playit` shows the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be version 2.6.28. |
 | Emotes not opening | Key clash or missing library | Client needs Emotecraft and Player Animation Library. Emote key is `J` in the pack, because `B` is Xaero's new waypoint key. The server log shows an Emotecraft handshake when a modded player joins. |
 | Waystones missing or throwing errors | Command blocks off or missing the base pack | Make sure `enable-command-block=true`. Both KawaMood's Waystones and Waystones in Villages must be in `world/datapacks/`. New villages only get waystones in newly generated chunks. |
-| BlueMap not working | Download not accepted, port blocked or tunnel down | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. On the home network open `http://192.168.68.60:8100`. For the public link run `map-url` and check `systemctl status cloudflared-bluemap`. |
+| BlueMap not working | Download not accepted, port blocked or Funnel down | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. On the home network open `http://192.168.68.60:8100`. For the public link check `sudo tailscale funnel status` and `systemctl status tailscaled`. |
 | Datapack error on startup | Old or broken pack | Read the `Failed to load function ...` line, remove that zip, and update or fix it. |
 | Permission denied when editing files | File owned by root | Run `sudo chown -R amormc:amormc /home/amormc/minecraft` or just chown the file that's broken. |
 | Disk full | Backups, logs or BlueMap data | Run `df -h /` and `du -sh /home/amormc/minecraft/* | sort -h | tail`. Delete old backups or BlueMap data. Copy backups to your PC first. |
@@ -238,15 +238,16 @@ Always look at the archive first with `tar -tzf backups/<file> | head` before ex
   Then run `mc restart`. Minecraft tunnel changes don't need any server edits unless the local port changes.
 - Restart the agent with `sudo systemctl restart playit` and check the TUNNELS lines in `systemctl status playit`.
 
-### BlueMap public link (Cloudflare Quick Tunnel)
+### BlueMap public link (Tailscale Funnel)
 
-playit's free plan only allows UDP for custom tunnels, so BlueMap (a website, needs TCP) goes through Cloudflare instead.
+playit's free plan only allows UDP for custom tunnels, so BlueMap (a website, needs TCP) is shared with Tailscale Funnel instead. It gives a permanent HTTPS link.
 
-- `cloudflared` is installed at `/usr/local/bin/cloudflared`. The service `cloudflared-bluemap.service` runs `cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8100` as `amormc` and restarts itself if it dies. It is enabled on boot.
-- The link looks like `https://something.trycloudflare.com`. Run `map-url` to see the current one. The full log is `/home/amormc/bluemap-tunnel.log`.
-- The link changes every time the service or cloudflared restarts. If it stops working, run `sudo systemctl restart cloudflared-bluemap`, wait 10 seconds, then `map-url` again.
-- No Cloudflare account is used, so there's no dashboard or uptime guarantee. It's fine for sharing the map with friends, not for anything important.
-- The LAN link `http://192.168.68.60:8100` still works at home and doesn't depend on Cloudflare.
+- Tailscale is installed on the server. `tailscaled.service` is enabled on boot and logged in under the `naowx09` Tailscale account as `amor-server` (Tailscale IP `100.113.25.115`, public Funnel name `amor-server.tail1bfdb8.ts.net`).
+- Funnel runs in the background and proxies `https://amor-server.tail1bfdb8.ts.net/` to `http://127.0.0.1:8100`. The HTTPS certificate is handled by Tailscale and renews itself.
+- Check it with `sudo tailscale funnel status` or `map-url`. If the serve config ever gets reset: `sudo tailscale funnel --bg --yes 8100`. To turn it off: `sudo tailscale funnel --https=443 off`.
+- The link stays the same across restarts and reboots. It only changes if you rename the machine or delete the tailnet.
+- If the server ever needs to log into Tailscale again: `sudo tailscale up --hostname=amor-server`, open the printed link in a browser and approve.
+- The LAN link `http://192.168.68.60:8100` still works at home and doesn't need Tailscale. The old Cloudflare quick tunnel and cloudflared service were removed.
 
 ## Security
 
@@ -280,3 +281,4 @@ If the SSD or OS dies, install Debian 13 with SSH server and standard utilities,
 4. `sudo systemctl daemon-reload; sudo systemctl enable --now playit minecraft minecraft-backup.timer`
 5. Restore `~/.ssh/authorized_keys` and `/etc/sudoers.d/90-amormc-setup`. Add `amormc` to the `systemd-journal` group.
 6. Reboot to test. Minecraft should be up in about 50 seconds, BlueMap on 8100, voice on UDP 15553 and the playit tunnel online.
+7. For the public map link, install Tailscale with `curl -fsSL https://tailscale.com/install.sh | sudo sh`, run `sudo tailscale up --hostname=amor-server`, approve the login link in a browser, enable Funnel for the machine on the tailnet, then run `sudo tailscale funnel --bg --yes 8100`.
