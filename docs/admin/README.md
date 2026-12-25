@@ -14,7 +14,8 @@ This is the separate admin page. It isn't linked from the public docs. Open it d
 | Server folder | `/home/amormc/minecraft` |
 | Server software | Paper 26.4.1 build 90 (`paper.jar`), Java 25 |
 | Memory | `jvm.args` has `-Xms4G -Xmx8G` plus Aikar flags |
-| Services | `minecraft.service` (game), `playit.service` (tunnels), `minecraft-backup.timer` (daily at 04:00) |
+| Services | `minecraft.service` (game), `playit.service` (tunnels), `cloudflared-bluemap.service` (public map link), `minecraft-backup.timer` (daily at 04:00) |
+| Map link | run `map-url` in SSH. It's a Cloudflare Quick Tunnel, so the link changes when the tunnel service restarts. |
 | Ports | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice) |
 | Public address | `feetnation.playit.ooo` (SRV record points to port 57284). Fallback: `feetnation.playit.ooo:57284` |
 | Voice tunnel | `listened-combustion.tun.ply.gg:15553` forwards to `127.0.0.1:15553` (UDP) |
@@ -46,6 +47,7 @@ These are the commands you'll use most. Run them in Tabby or any SSH window.
 | `mc console` | Lets you type Minecraft console commands. Ctrl+C detaches. |
 | `mc cmd "command"` | Sends one console command. Example: `mc cmd "whitelist add Steve"` |
 | `mc backup` | Makes a backup right now |
+| `map-url` | Prints the current public BlueMap link |
 
 `mc` lives at `/usr/local/bin/mc`. The backup logic is `/home/amormc/minecraft/backup.sh`. Start, stop and restart use `sudo`, and `amormc` has passwordless sudo through `/etc/sudoers.d/90-amormc-setup`. Delete that file if you'd rather type your password, but then `mc start` and `mc stop` will ask for it.
 
@@ -112,7 +114,7 @@ Go through these in order. Don't guess.
 | Voice chat not working | UDP 15553 blocked or wrong config | Server log should say `Successfully connected to voice chat` when the player joins. Check `systemctl status playit` shows the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be version 2.6.28. |
 | Emotes not opening | Key clash or missing library | Client needs Emotecraft and Player Animation Library. Emote key is `J` in the pack, because `B` is Xaero's new waypoint key. The server log shows an Emotecraft handshake when a modded player joins. |
 | Waystones missing or throwing errors | Command blocks off or missing the base pack | Make sure `enable-command-block=true`. Both KawaMood's Waystones and Waystones in Villages must be in `world/datapacks/`. New villages only get waystones in newly generated chunks. |
-| BlueMap not working | Download not accepted or port blocked | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. Open `http://192.168.68.60:8100` from the home network. |
+| BlueMap not working | Download not accepted, port blocked or tunnel down | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. On the home network open `http://192.168.68.60:8100`. For the public link run `map-url` and check `systemctl status cloudflared-bluemap`. |
 | Datapack error on startup | Old or broken pack | Read the `Failed to load function ...` line, remove that zip, and update or fix it. |
 | Permission denied when editing files | File owned by root | Run `sudo chown -R amormc:amormc /home/amormc/minecraft` or just chown the file that's broken. |
 | Disk full | Backups, logs or BlueMap data | Run `df -h /` and `du -sh /home/amormc/minecraft/* | sort -h | tail`. Delete old backups or BlueMap data. Copy backups to your PC first. |
@@ -235,6 +237,16 @@ Always look at the archive first with `tar -tzf backups/<file> | head` before ex
   ```
   Then run `mc restart`. Minecraft tunnel changes don't need any server edits unless the local port changes.
 - Restart the agent with `sudo systemctl restart playit` and check the TUNNELS lines in `systemctl status playit`.
+
+### BlueMap public link (Cloudflare Quick Tunnel)
+
+playit's free plan only allows UDP for custom tunnels, so BlueMap (a website, needs TCP) goes through Cloudflare instead.
+
+- `cloudflared` is installed at `/usr/local/bin/cloudflared`. The service `cloudflared-bluemap.service` runs `cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8100` as `amormc` and restarts itself if it dies. It is enabled on boot.
+- The link looks like `https://something.trycloudflare.com`. Run `map-url` to see the current one. The full log is `/home/amormc/bluemap-tunnel.log`.
+- The link changes every time the service or cloudflared restarts. If it stops working, run `sudo systemctl restart cloudflared-bluemap`, wait 10 seconds, then `map-url` again.
+- No Cloudflare account is used, so there's no dashboard or uptime guarantee. It's fine for sharing the map with friends, not for anything important.
+- The LAN link `http://192.168.68.60:8100` still works at home and doesn't depend on Cloudflare.
 
 ## Security
 
