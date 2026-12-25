@@ -42,9 +42,9 @@
           if (!section) { return; }
           var codes = section.querySelectorAll('code.cmd-tip');
           for (var i = 0; i < codes.length; i++) {
-            var code = codes[i];
+            let code = codes[i];
             if (code.nextElementSibling && code.nextElementSibling.className.indexOf('copy-btn') !== -1) { continue; }
-            var btn = document.createElement('button');
+            let btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'copy-btn';
             btn.title = 'Copy command';
