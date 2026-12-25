@@ -1,8 +1,8 @@
-# Start Here
+# 🏠 Start Here
 
-Hey, welcome to AmorMC. It's a small survival server for friends, running Minecraft Java 26.4.1 on Paper. You can join with a normal vanilla client. If you want shaders, voice chat and emotes, grab our client pack too.
+Welcome to AmorMC! This is our little survival server for friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft, or grab our client pack if you want shaders, voice chat, emotes and a bunch of visual upgrades.
 
-## 1. Join the server
+## ❓ How to join the server
 
 | What | Details |
 |---|---|
@@ -10,13 +10,20 @@ Hey, welcome to AmorMC. It's a small survival server for friends, running Minecr
 | Web map | https://amor-server.tail1bfdb8.ts.net/ |
 | Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) |
 
-1. Install Minecraft Java 26.4.1. The normal launcher is fine, or use our [Client Pack](client-pack.md) in Prism Launcher.
+1. Install Minecraft Java 26.4.1. The normal launcher works, or follow [Install & Client Pack](client-pack.md) to set up Prism Launcher, link your Microsoft account and import our modpack.
 2. Ask `nicamoroh` to whitelist your Minecraft username. It's whitelist only, and you need to own Minecraft Java.
-3. Add the server address in Multiplayer, join, and you're in. The world is new, so go explore.
+3. Open **Multiplayer**, add the server address above and join. The world is brand new, so go have a look around!
 
-## 2. Learn the commands
+## 🦶 Dipping your toes
 
-Homes, teleporting, sitting, coords on screen and more are all on the [Commands](commands.md) page. The trusted-only commands like `/fly` and `/time set day` are there too.
+At first spawn you might get lost, that's normal! A few handy things to try:
+
+- Set a home with `/sethome base`, then go back with `/home base`. `/spawn` brings you back to spawn.
+- Want to find your friends? `/tpa <name>` asks to teleport to them, and `/tpaccept` accepts their request.
+- Press `T` and type `/help` for the command list, or check the [Commands](commands.md) page for everything.
+- Turn on the coordinates HUD with `/trigger ch_toggle`. Your XYZ and the time show above your health bar.
+- Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
+- Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
 
 ## Rules
 
@@ -25,4 +32,4 @@ Homes, teleporting, sitting, coords on screen and more are all on the [Commands]
 - Keep the address to yourself. If a friend wants in, ask `nicamoroh` to add them.
 - If something breaks or you lose your stuff, message `nicamoroh` and say what happened.
 
-Want to know what plugins, datapacks and mods we run? It's all on the [Features & Reference](features.md) page. Have fun!
+Want to know everything the server has? Check [Features & Reference](features.md). Have fun!

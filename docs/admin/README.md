@@ -153,7 +153,7 @@ LuckPerms 5.5.95 is already installed and hooked up to EssentialsX through Vault
 
 Groups right now:
 
-- `default`: everyone. EssentialsX's default permissions already let players use homes, `/tpa`, `/spawn`, `/back`, `/sit`, etc. Privileged commands like `/fly` are off by default.
+- `default`: everyone. EssentialsX's default permissions already let players use homes, `/tpa`, `/spawn`, `/back`, `/sit`, etc. Privileged commands like `/fly` are off by default. I also gave `default` the fun commands on 26 Dec: `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`.
 - `trusted`: made on 26 Dec for friends you trust. It has: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
 - Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
 
@@ -189,6 +189,17 @@ Common permission nodes if you make more roles:
 | Kick / ban / mute | `essentials.kick`, `essentials.ban`, `essentials.unban`, `essentials.tempban`, `essentials.mute` |
 
 If a command says "You do not have permission", check the node with `mc cmd "lp verbose on"` then run the command in game and see what LuckPerms prints in the log. Remember to turn verbose off with `mc cmd "lp verbose off"` after.
+
+**Skins:** skins come from Mojang automatically because the server is in online-mode. SkinsRestorer 15.12.7 is also installed so players can change their skin in game with `/skin`, `/skins` and `/skin url <url>`.
+
+**Waystones admin commands:**
+
+```bash
+mc cmd "tag <player> add pk.waystones.manager"              # give someone the waystone manager role
+mc cmd "function pk_waystones:cmd/give/waystone/andesite"   # give yourself a waystone item
+```
+
+Waystone item types: `andesite`, `sand`, `deepslate`, `nether`, `mossy`.
 
 ## Updating Paper
 

@@ -1,17 +1,45 @@
-# Client Pack
+# 📥 Install & Client Pack
 
-This is our ready-made Prism Launcher pack. It sets up Minecraft 26.4.1 with Fabric, 40 client mods, shader packs, resource packs and the server already in your list. It's optional though. Vanilla 26.4.1 still joins fine if you don't care about shaders or voice chat.
+This page walks you through installing Minecraft, linking your Microsoft account and importing our client pack. The pack is optional: vanilla Minecraft 26.4.1 can join too. It just adds shaders, voice chat, emotes, a map and a bunch of visual upgrades.
 
-## How to install
+## 1. Get Prism Launcher
 
-1. Grab `AmorMC-Client-Pack-1.0.0.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
-2. Open Prism Launcher, click **Add Instance**, go to the **Import** tab, pick the file and confirm. Let it download everything (the mods come from Modrinth, so it needs internet).
-3. Start the instance and open **Multiplayer**. `feetnation.playit.ooo` is already in the list.
-4. If you can't join yet, ask `nicamoroh` to whitelist your username.
+Prism Launcher is a free launcher that keeps your Minecraft versions, mods, resource packs and accounts in one place. It's what we use, and it makes life way easier.
 
-The first launch and first join can take 30 to 60 seconds while shaders compile. It's not stuck.
+1. Head to [prismlauncher.org](https://prismlauncher.org) and download it. The Windows installer (`.exe`) or the Portable version (just extract and run) both work. Pick whichever you like.
+2. Open it and finish the first-time setup.
+3. Stuck? The official guide is here: [Prism Launcher - Installing Prism Launcher](https://prismlauncher.org/wiki/getting-started/installing-prism/).
 
-## Controls
+Feel free to use another launcher if you already have a favourite, but our pack is made for Prism.
+
+## 2. 💌 Link your Microsoft account
+
+AmorMC runs in online-mode, so you need to own Minecraft Java and sign in with the Microsoft account that owns it. Offline accounts can't join.
+
+1. In Prism, click **Accounts** (top-right corner) then **Manage Accounts...**
+2. Click **Add Microsoft**.
+3. A browser window opens. Sign in with your Microsoft account and click **Allow** when it asks.
+4. Go back to Prism. You should see your Minecraft username in the list. Click it to make sure it's selected.
+
+No account yet? Grab Minecraft Java Edition from [minecraft.net](https://www.minecraft.net).
+
+## 3. ☕ Let Prism handle Java
+
+Prism can grab the right Java for you. Go to **Settings → Java** and make sure **Autodetect Java version** and **Auto-download Mojang Java** are both ON. It'll download Java 25 for Minecraft 26.4.1 all by itself. If you'd rather use your own Java, install Java 25 and point Prism to it.
+
+## 4. 📦 Import the client pack
+
+1. Download **`AmorMC-Client-Pack-1.0.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
+3. Give it a name (like `AmorMC`), click **OK** and wait for it to download everything. The mods come from Modrinth, so it needs internet.
+4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
+
+## 5. ❓ Join the server
+
+1. In game, open **Multiplayer**. `feetnation.playit.ooo` is already in the list. If it's not, click **Add Server** and enter `feetnation.playit.ooo`. Name it whatever you want.
+2. Hit **Join**. If it says you're not whitelisted, ask `nicamoroh` to add your username.
+
+## 🎮 Controls
 
 | Action | Key |
 |---|---|
@@ -23,12 +51,12 @@ The first launch and first join can take 30 to 60 seconds while shaders compile.
 
 You can change any of these in **Options → Controls → Key Binds**. Voice chat is proximity based, so you'll hear people within about 48 blocks. Group chats work too.
 
-## Shaders and resource packs
+## ✨ Shaders and resource packs
 
-- **Shaders:** go to Options → Video Settings → **Shader Packs**, pick **Complementary Reimagined**, **Complementary Unbound** or **BSL**, then hit Apply.
-- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In Options → Resource Packs, things higher up override things below. Keep Bare Bones near the top.
+- **Shaders:** go to **Options → Video Settings → Shader Packs**, pick **Complementary Reimagined**, **Complementary Unbound** or **BSL**, then hit Apply.
+- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In **Options → Resource Packs**, things higher up override things below. Keep Bare Bones near the top.
 
-## If something looks off
+## 🔧 If something looks off
 
 | Problem | What to do |
 |---|---|
@@ -37,4 +65,4 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 | Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
 | Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
 
-Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md#client-pack-contents). When we update the pack, the new file shows up on the releases page.
+Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md). When we update the pack, the new file shows up on the releases page.
