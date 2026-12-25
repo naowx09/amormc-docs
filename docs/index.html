@@ -53,16 +53,20 @@
             btn.addEventListener('click', function (ev) {
               ev.preventDefault();
               var text = code.textContent;
-              var done = function (ok) {
-                btn.classList.add('copied');
-                btn.title = ok ? 'Copied!' : 'Copy failed';
+              btn.classList.add('copied');
+              btn.title = 'Copied!';
+              var finish = function (ok) {
+                if (!ok) {
+                  btn.classList.remove('copied');
+                  btn.title = 'Copy failed';
+                }
                 window.setTimeout(function () {
                   btn.classList.remove('copied');
                   btn.title = 'Copy command';
-                }, 1200);
+                }, ok ? 1200 : 1500);
               };
               if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+                navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
               } else {
                 try {
                   var ta = document.createElement('textarea');
@@ -73,8 +77,8 @@
                   ta.select();
                   var ok = document.execCommand('copy');
                   document.body.removeChild(ta);
-                  done(ok);
-                } catch (e) { done(false); }
+                  finish(ok);
+                } catch (e) { finish(false); }
               }
             });
             code.insertAdjacentElement('afterend', btn);
