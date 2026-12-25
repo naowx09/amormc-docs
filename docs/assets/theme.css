@@ -641,3 +641,45 @@ html[data-theme="mac"] .nav-label {
   color: #000000;
   border-bottom: 1px solid #000000;
 }
+
+/* ---------- Previous / Next page buttons ---------- */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--ink);
+}
+.markdown-section a.page-btn {
+  display: inline-block;
+  padding: 9px 15px;
+  background: var(--blue);
+  color: #ffffff !important;
+  border: 1px solid var(--ink);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .35);
+  font-weight: 600;
+  font-size: .97rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+.markdown-section a.page-btn:hover {
+  background: var(--blue-dark);
+  color: #ffffff !important;
+}
+.markdown-section a.page-btn.next {
+  margin-left: auto;
+}
+html[data-theme="mac"] .markdown-section a.page-btn {
+  background: #ffffff;
+  color: #000000 !important;
+  border: 2px solid #000000;
+  box-shadow: none;
+}
+html[data-theme="mac"] .markdown-section a.page-btn:hover {
+  background: #000000;
+  color: #ffffff !important;
+}
+@media screen and (max-width: 768px) {
+  .markdown-section a.page-btn.next { margin-left: 0; }
+}

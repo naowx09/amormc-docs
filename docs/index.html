@@ -34,6 +34,48 @@
         if (saved) { document.documentElement.setAttribute('data-theme', saved); }
       } catch (e) {}
 
+      function pageNavPlugin(hook) {
+        hook.doneEach(function () {
+          var section = document.querySelector('.markdown-section');
+          if (!section) { return; }
+          var old = section.querySelector('.page-nav');
+          if (old) { old.parentNode.removeChild(old); }
+          var pages = [
+            { file: 'README.md', hash: '#/', title: 'Start Here' },
+            { file: 'client-pack.md', hash: '#/client-pack', title: 'Client Pack' },
+            { file: 'commands.md', hash: '#/commands', title: 'Commands' },
+            { file: 'features.md', hash: '#/features', title: 'Features & Reference' }
+          ];
+          var raw = location.hash.replace(/^#\/?/, '').split('?')[0];
+          try { raw = decodeURIComponent(raw); } catch (e) {}
+          raw = raw.replace(/\/+$/, '');
+          if (!raw) { raw = 'README.md'; }
+          if (!/\.md$/i.test(raw)) { raw += '.md'; }
+          var idx = -1;
+          for (var i = 0; i < pages.length; i++) {
+            if (pages[i].file.toLowerCase() === raw.toLowerCase()) { idx = i; break; }
+          }
+          if (idx < 0) { return; }
+          var nav = document.createElement('div');
+          nav.className = 'page-nav';
+          if (idx > 0) {
+            var prev = document.createElement('a');
+            prev.className = 'page-btn prev';
+            prev.href = pages[idx - 1].hash;
+            prev.textContent = '\u2190 ' + pages[idx - 1].title;
+            nav.appendChild(prev);
+          }
+          if (idx < pages.length - 1) {
+            var next = document.createElement('a');
+            next.className = 'page-btn next';
+            next.href = pages[idx + 1].hash;
+            next.textContent = pages[idx + 1].title + ' \u2192';
+            nav.appendChild(next);
+          }
+          section.appendChild(nav);
+        });
+      }
+
       window.$docsify = {
         name: 'AmorMC',
         logo: 'assets/server-icon.png',
@@ -70,7 +112,8 @@
               var current = document.documentElement.getAttribute('data-theme') || 'win95';
               document.getElementById('theme-select').value = current;
             });
-          }
+          },
+          pageNavPlugin
         ]
       };
     })();
