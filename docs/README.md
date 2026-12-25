@@ -7,8 +7,6 @@ Hey, welcome! This is the docs page for AmorMC, a small survival server for frie
 | What | Details |
 |---|---|
 | Server address | `feetnation.playit.ooo` (or `feetnation.playit.ooo:57284`) |
-| Same house address | `192.168.68.60:25565` |
-| Web map (home network only) | `http://192.168.68.60:8100` |
 | Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) · [how to install](client-pack.md) |
 
 1. Install Minecraft Java 26.4.1. The normal launcher is fine, or import the Client Pack into Prism Launcher.
