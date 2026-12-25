@@ -798,3 +798,397 @@ html[data-theme="mac"] .markdown-section .copy-btn:hover {
 html[data-theme="mac"] .markdown-section .copy-btn.copied {
   color: #000000;
 }
+
+    /* =========================================================
+       VHS / VCR BLUE
+       ========================================================= */
+    html[data-theme="vhs"],
+    html[data-theme="vhs"] body {
+      background: #000db5 !important;
+    }
+    html[data-theme="vhs"] body {
+      font-family: 'VT323', 'Courier New', monospace;
+      color: #ffffff;
+    }
+    html[data-theme="vhs"] .content {
+      background: transparent;
+    }
+    html[data-theme="vhs"] ::selection {
+      background: #dcdcdc;
+      color: #000db5;
+    }
+    html[data-theme="vhs"] .progress .bar {
+      background: #ffffff !important;
+    }
+    html[data-theme="vhs"] .markdown-section {
+      background: #000db5;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+      color: #ffffff;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 1.28rem;
+      line-height: 1.4;
+    }
+    /* VCR title box: light gray box with blue text, like the VHS/UCR menu header */
+    html[data-theme="vhs"] .markdown-section h1 {
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #000db5 !important;
+      background: #dcdcdc !important;
+      margin: 24px 0 26px;
+      padding: 12px 18px;
+      border: none;
+      box-shadow: none;
+      line-height: 1.25;
+    }
+    html[data-theme="vhs"] .markdown-section h1::after {
+      content: none !important;
+    }
+    html[data-theme="vhs"] .markdown-section h2,
+    html[data-theme="vhs"] .markdown-section h3,
+    html[data-theme="vhs"] .markdown-section h4 {
+      font-family: 'Silkscreen', 'VT323', monospace;
+      color: #ffffff;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    html[data-theme="vhs"] .markdown-section h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-top: 2.2rem;
+      margin-bottom: .8rem;
+      padding-bottom: .3rem;
+      border-bottom: 2px solid #ffffff;
+    }
+    html[data-theme="vhs"] .markdown-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 1.7rem;
+      border-bottom: none;
+    }
+    html[data-theme="vhs"] .markdown-section h4 {
+      font-size: .9rem;
+      margin-top: 1.4rem;
+    }
+    html[data-theme="vhs"] .markdown-section p,
+    html[data-theme="vhs"] .markdown-section li,
+    html[data-theme="vhs"] .markdown-section strong {
+      color: #ffffff;
+    }
+    html[data-theme="vhs"] .markdown-section strong {
+      font-weight: 700;
+    }
+    html[data-theme="vhs"] .markdown-section a {
+      color: #ffffff;
+      font-weight: 400;
+      text-decoration: underline;
+      border-bottom: none;
+    }
+    html[data-theme="vhs"] .markdown-section a:hover {
+      background: #dcdcdc;
+      color: #000db5;
+      text-decoration: none;
+    }
+    html[data-theme="vhs"] .markdown-section hr {
+      border: none;
+      border-top: 2px dashed #ffffff;
+      box-shadow: none;
+      margin: 1.9rem 0;
+    }
+    html[data-theme="vhs"] .markdown-section blockquote {
+      background: transparent;
+      border: 2px solid #ffffff;
+      border-left: 10px solid #ffffff;
+      box-shadow: none;
+      color: #ffffff;
+    }
+    html[data-theme="vhs"] .markdown-section blockquote p {
+      color: #ffffff;
+    }
+    html[data-theme="vhs"] .markdown-section li::marker {
+      color: #ffffff;
+    }
+
+    /* Code */
+    html[data-theme="vhs"] .markdown-section code {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 .32em;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: .98em;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    html[data-theme="vhs"] .markdown-section pre {
+      background: #000890 !important;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+      padding: 12px 15px;
+    }
+    html[data-theme="vhs"] .markdown-section pre > code {
+      background: transparent !important;
+      color: #ffffff !important;
+      border: none !important;
+      padding: 0 !important;
+      font-size: 1.02em;
+      line-height: 1.35;
+    }
+
+    /* Tables: VCR list view */
+    html[data-theme="vhs"] .markdown-section table {
+      border: 2px solid #ffffff;
+      background: transparent;
+    }
+    html[data-theme="vhs"] .markdown-section table th {
+      background: #dcdcdc !important;
+      color: #000db5 !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: none;
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+    }
+    html[data-theme="vhs"] .markdown-section table td {
+      background: #000db5 !important;
+      color: #ffffff;
+      border: 1px solid #ffffff !important;
+      padding: 7px 12px;
+    }
+    html[data-theme="vhs"] .markdown-section table tr:nth-child(2n) td {
+      background: #000a9c !important;
+    }
+    html[data-theme="vhs"] .markdown-section table tr:hover td {
+      background: #dcdcdc !important;
+      color: #000db5 !important;
+    }
+    html[data-theme="vhs"] .markdown-section table tr:hover td code {
+      color: #000db5;
+      border-color: #000db5;
+    }
+    html[data-theme="vhs"] .markdown-section table tr:hover td a {
+      color: #000db5;
+    }
+    html[data-theme="vhs"] .markdown-section table tr:hover td .copy-btn {
+      color: #000db5;
+      opacity: .85;
+    }
+
+    /* VCR blue sidebar with light gray highlight bars */
+    html[data-theme="vhs"] .sidebar {
+      background: #000db5 !important;
+      border-right: 2px solid #ffffff;
+      box-shadow: none;
+    }
+    html[data-theme="vhs"] .sidebar .app-name-link {
+      background: #dcdcdc;
+      color: #000db5 !important;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+    }
+    html[data-theme="vhs"] .sidebar .app-name-link::after {
+      color: #000db5;
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-weight: 700;
+      font-size: 1.22rem;
+      letter-spacing: .02em;
+    }
+    html[data-theme="vhs"] .sidebar .app-name-link img {
+      border: 2px solid #000db5;
+      filter: none;
+    }
+    html[data-theme="vhs"] .sidebar .search input {
+      background: #000db5 !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 1.12rem;
+      padding: 7px 10px;
+    }
+    html[data-theme="vhs"] .sidebar .search input::placeholder {
+      color: #ffffff;
+      opacity: .75;
+    }
+    html[data-theme="vhs"] .sidebar .search .results-panel {
+      background: #000db5;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+    }
+    html[data-theme="vhs"] .sidebar .search .results-panel h2 {
+      font-family: 'Silkscreen', 'VT323', monospace;
+      color: #ffffff !important;
+      font-size: .85rem;
+    }
+    html[data-theme="vhs"] .sidebar .search .results-panel .search-keyword {
+      color: #000db5;
+      background: #dcdcdc;
+      border-bottom: none;
+    }
+    html[data-theme="vhs"] .sidebar .search .matching-post {
+      border-bottom: 1px solid #ffffff;
+    }
+    html[data-theme="vhs"] .sidebar .search .matching-post a {
+      color: #ffffff !important;
+    }
+    html[data-theme="vhs"] .sidebar .search .matching-post p {
+      color: #ffffff !important;
+    }
+    html[data-theme="vhs"] .sidebar ul li a {
+      color: #ffffff !important;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 1.16rem;
+      font-weight: 400;
+      letter-spacing: .02em;
+      padding: 6px 10px;
+      border: 2px solid transparent;
+    }
+    html[data-theme="vhs"] .sidebar ul li a:hover {
+      color: #000db5 !important;
+      background: #dcdcdc;
+      border: 2px solid #dcdcdc;
+    }
+    html[data-theme="vhs"] .sidebar ul li.active > a {
+      color: #000db5 !important;
+      font-weight: 400;
+      background: #dcdcdc !important;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+    }
+    html[data-theme="vhs"] .sidebar ul ul a {
+      color: #ffffff !important;
+      font-size: 1.05rem;
+    }
+    html[data-theme="vhs"] .sidebar ul ul li.active > a {
+      color: #000db5 !important;
+    }
+    html[data-theme="vhs"] .sidebar .sidebar-toggle {
+      background: #000db5 !important;
+      border-top: 2px solid #ffffff;
+      border-right: 2px solid #ffffff;
+    }
+    html[data-theme="vhs"] .sidebar .sidebar-toggle span {
+      background-color: #ffffff !important;
+    }
+    html[data-theme="vhs"] .nav-label {
+      color: #ffffff;
+      border-bottom: 2px dashed #ffffff;
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-size: .72rem;
+      letter-spacing: .05em;
+    }
+    html[data-theme="vhs"] .theme-picker {
+      border-top: 2px solid #ffffff;
+    }
+    html[data-theme="vhs"] .theme-picker label {
+      color: #ffffff;
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-size: .74rem;
+      letter-spacing: .04em;
+    }
+    html[data-theme="vhs"] .theme-picker select {
+      background: #dcdcdc;
+      color: #000db5;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 1.12rem;
+      font-weight: 400;
+      padding: 6px 8px;
+    }
+    html[data-theme="vhs"] .theme-picker select option {
+      background: #000db5;
+      color: #ffffff;
+    }
+
+    /* Previous / Next buttons: like the bottom instruction bar */
+    html[data-theme="vhs"] .page-nav {
+      border-top: 2px dashed #ffffff;
+    }
+    html[data-theme="vhs"] .markdown-section a.page-btn {
+      background: #dcdcdc;
+      color: #000db5 !important;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+      font-family: 'Silkscreen', 'VT323', monospace;
+      font-size: .76rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 10px 14px;
+    }
+    html[data-theme="vhs"] .markdown-section a.page-btn:hover {
+      background: #ffffff;
+      color: #000db5 !important;
+    }
+
+    /* Command tooltips and copy buttons */
+    html[data-theme="vhs"] .markdown-section code.cmd-tip:hover {
+      background: #dcdcdc;
+      color: #000db5;
+      border-color: #dcdcdc;
+    }
+    html[data-theme="vhs"] .markdown-section code.cmd-tip:hover::after {
+      background: #dcdcdc;
+      color: #000db5;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.25;
+      padding: 2px 9px 3px;
+    }
+    html[data-theme="vhs"] .markdown-section .copy-btn {
+      color: #ffffff;
+      opacity: .7;
+    }
+    html[data-theme="vhs"] .markdown-section .copy-btn:hover {
+      color: #ffffff;
+      opacity: 1;
+    }
+    html[data-theme="vhs"] .markdown-section .copy-btn:active {
+      opacity: .6;
+    }
+    html[data-theme="vhs"] .markdown-section .copy-btn.copied {
+      color: #dcdcdc;
+      opacity: 1;
+    }
+
+    @media screen and (max-width: 768px) {
+      html[data-theme="vhs"] .markdown-section {
+        padding: 0 18px 32px;
+        margin: 10px;
+        font-size: 1.2rem;
+      }
+      html[data-theme="vhs"] .markdown-section h1 {
+        margin: 16px 0 20px;
+        padding: 10px 12px;
+        font-size: 1.08rem;
+      }
+      html[data-theme="vhs"] .markdown-section h2 {
+        font-size: 1.02rem;
+      }
+      html[data-theme="vhs"] .markdown-section h3 {
+        font-size: .9rem;
+      }
+      html[data-theme="vhs"] .markdown-section table th {
+        font-size: .7rem;
+        padding: 6px 8px;
+      }
+      html[data-theme="vhs"] .markdown-section table td {
+        padding: 6px 8px;
+      }
+    }
