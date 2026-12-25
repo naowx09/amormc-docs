@@ -1,126 +1,234 @@
 # Admin Runbook
 
-Everything you need to run the server and fix it when it acts up. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
+This is the private admin page for AmorMC. It isn't linked from the public docs. Open it directly at `https://naowx09.github.io/amormc-docs/admin/`.
 
-This is the separate admin page. It isn't linked from the public docs. Open it directly at `https://naowx09.github.io/amormc-docs/admin/`.
+You don't need to know Linux to use this page. Most jobs are one command you can copy and paste. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
 
-## The basics
+## Quick start
 
-| Thing | Value |
-|---|---|
-| Machine | Old Xeon E5-2620, 32 GB RAM, headless Debian 13.8 on the 128 GB SSD. The old 1 TB HDD was failing and has been removed. |
-| LAN IP | `192.168.68.60` (interface `enp1s0`, cable is in the add-in Intel NIC) |
-| SSH user | `amormc` (key login from your PC, has sudo) |
-| Server folder | `/home/amormc/minecraft` |
-| Server software | Paper 26.4.1 build 90 (`paper.jar`), Java 25 |
-| Memory | `jvm.args` has `-Xms4G -Xmx8G` plus Aikar flags |
-| Services | `minecraft.service` (game), `playit.service` (tunnels), `tailscaled.service` (Tailscale Funnel for the web map), `minecraft-backup.timer` (daily at 04:00) |
-| Map link | https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel, permanent). `map-url` also prints it. |
-| Ports | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice) |
-| Public address | `feetnation.playit.ooo` (SRV record points to port 57284). Fallback: `feetnation.playit.ooo:57284` |
-| Voice tunnel | `listened-combustion.tun.ply.gg:15553` forwards to `127.0.0.1:15553` (UDP) |
-| Backups | `/home/amormc/minecraft/backups/backup-YYYYmmdd-HHMMSS.tar.gz`, keeps 7. Copies on your PC in `D:\Backups\Minecraft-Server\` |
-| playit secret | `/home/amormc/.config/playit_gg/playit.toml`. Never share this file. |
-| Server icon | `/home/amormc/minecraft/server-icon.png` (64x64 PNG). Swap it then run `mc restart`. |
+The server is a small PC at home that runs without a monitor. You talk to it from your own PC over SSH (a text window into that PC).
 
-## Getting in
+1. **Connect:** open Tabby and click the **AmorMC server** profile, or open PowerShell and run `ssh amormc@192.168.68.60`. Your key logs you in, so there's no password.
+2. **Check it's up:** `mc status`. You want `active (running)` and port `25565` listening.
+3. **Put the game to sleep:** `mc stop`. It saves the world and shuts down nicely. Anyone online gets disconnected.
+4. **Boot it again:** `mc start`. Wait about 30 seconds, then run `mc status` or watch `mc log`.
+5. **Watch the log:** `mc log`. Press Ctrl+C to stop watching. The server keeps running.
+6. **Back up before big changes:** `mc backup`.
 
-- **Tabby (easiest):** open the `AmorMC server` profile. It connects to `amormc@192.168.68.60` with the key at `C:\Users\nicho\.ssh\id_ed25519`. Right-click the tab and pick WinSCP when you need files.
-- **PowerShell:** run `ssh amormc@192.168.68.60`. The key does the login, no password needed.
-- **WinSCP:** SFTP to `192.168.68.60` port 22, user `amormc`, same key or your server password. The server folder is `/home/amormc/minecraft`.
-- **SSHFS drive:** the SSHFS-Win Manager mounts the server folder as `M:` in File Explorer.
-- **Monitor and keyboard:** plug them into the server PC and log in as `amormc` with the password you set during the Debian install.
-
-Locked out of SSH? Just use the monitor and keyboard. If the network is down, check the Ethernet cable is in the `enp1s0` port and check the router.
-
-## The mc command
-
-These are the commands you'll use most. Run them in Tabby or any SSH window.
+You can also run `mc` commands straight from PowerShell, for example `ssh amormc@192.168.68.60 "mc status"`. The short forms below are for after you've SSH'd in.
 
 | Command | What it does |
 |---|---|
-| `mc status` | Shows if the service is up and if port 25565 is listening |
+| `mc status` | Shows if the server is running and listening on port 25565 |
 | `mc start` | Starts the server |
-| `mc stop` | Saves and stops the server nicely. Waits up to 60 seconds. |
-| `mc restart` | Stops then starts. Use this after changing configs, plugins or datapacks. |
-| `mc log` | Follows the live log. Press Ctrl+C to stop watching, the server keeps running. |
-| `mc console` | Lets you type Minecraft console commands. Ctrl+C detaches. |
-| `mc cmd "command"` | Sends one console command. Example: `mc cmd "whitelist add Steve"` |
+| `mc stop` | Saves and stops it nicely (waits up to 60 seconds) |
+| `mc restart` | Stops, then starts |
+| `mc log` | Shows the live log (Ctrl+C stops watching) |
+| `mc console` | Lets you type console commands one after another (Ctrl+C exits) |
+| `mc cmd "..."` | Sends one console command, for example `mc cmd "list"` |
 | `mc backup` | Makes a backup right now |
-| `map-url` | Prints the current public BlueMap link |
+| `map-url` | Prints the public map link |
 
-`mc` lives at `/usr/local/bin/mc`. The backup logic is `/home/amormc/minecraft/backup.sh`. Start, stop and restart use `sudo`, and `amormc` has passwordless sudo through `/etc/sudoers.d/90-amormc-setup`. Delete that file if you'd rather type your password, but then `mc start` and `mc stop` will ask for it.
+Start, stop and restart use `sudo` behind the scenes. `amormc` can use sudo without a password because of `/etc/sudoers.d/90-amormc-setup`. Delete that file if you'd rather type your password, but then `mc start` and `mc stop` will ask for it.
 
-### Console commands you'll actually use
+## Connecting to the server
+
+- **Tabby (easiest):** open the `AmorMC server` profile. It uses the key at `C:\Users\nicho\.ssh\id_ed25519`. Right-click the tab and pick WinSCP when you want to move files.
+- **PowerShell:** run `ssh amormc@192.168.68.60`.
+- **WinSCP:** connect to `192.168.68.60`, port 22, user `amormc`, with the same key or your server password. The server folder is `/home/amormc/minecraft`.
+- **File Explorer:** the SSHFS-Win Manager mounts the server folder as `M:`.
+- **If SSH is down:** plug a monitor and keyboard into the server PC and log in as `amormc` with the password you set when you installed Debian. If the network is down, check the Ethernet cable is in the `enp1s0` port and check the router.
+
+## Everyday commands
+
+Use `mc cmd "..."` from SSH for one command, or type the same command in game chat as an op. Replace anything in `<angle brackets>` with the real name, without the angle brackets.
+
+| Job | Command |
+|---|---|
+| See who's online | `mc cmd "list"` |
+| See who's whitelisted | `cat /home/amormc/minecraft/whitelist.json` |
+| Let a friend join | `mc cmd "whitelist add <username>"` |
+| Remove someone from the whitelist | `mc cmd "whitelist remove <username>"` |
+| Make someone an op | `mc cmd "op <username>"` |
+| Remove op | `mc cmd "deop <username>"` |
+| Kick someone | `mc cmd "kick <username> <reason>"` |
+| Ban someone | `mc cmd "ban <username> <reason>"` |
+| Save the world right now | `mc cmd "save-all flush"` |
+| Send a message to everyone | `mc cmd "say Restarting in 5 minutes"` |
+| Run any other server command | `mc cmd "<command>"` |
+
+- Use the exact Minecraft username, capitals included.
+- "Not whitelisted" means add them to the whitelist. "Failed to verify username" usually means they don't own Minecraft Java. The server is online-mode, so real accounts only.
+- Op means full power. Only op people you trust. The current ops are `nicamoroh` and `fluffehwuffeh`.
+- Don't edit `whitelist.json` or `ops.json` by hand. Use the commands so the server updates them properly.
+
+## Roles and permissions
+
+Roles are handled by LuckPerms. Every player is in the `default` role automatically. Ops are separate. There's one extra role called `trusted`.
+
+In plain words:
+
+- **default (everyone):** homes (up to 3), `/spawn`, `/back`, `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, chat commands (`/msg`, `/r`, `/me`, `/afk`, `/list`, `/ignore`, `/help`), `/skin`, `/pets`, `/sit` and the fun commands (`/hat`, `/fireball`, `/lightning`, `/burn`, `/kittycannon`, `/beezooka`, `/bellyflop`, `/spin`, `/patpat`).
+- **trusted:** everything in default, plus `/fly`, `/tp`, `/tphere`, `/tppos`, `/time` and `/weather`.
+- **ops:** everything, including the admin commands.
+
+Give or take away the trusted role. From SSH, run:
 
 ```bash
-mc cmd "list"                      # who is online
-mc cmd "whitelist add Steve"       # add someone (exact Java username)
-mc cmd "whitelist remove Steve"
-mc cmd "op Steve"
-mc cmd "deop Steve"
-mc cmd "kick Steve reason"
-mc cmd "ban Steve reason"
-mc cmd "save-all flush"
-mc cmd "say Restarting in 5 minutes"
+mc cmd "lp user <username> parent add trusted"      # give trusted
+mc cmd "lp user <username> parent remove trusted"   # take it away
+mc cmd "lp user <username> info"                    # see someone's roles
 ```
 
-The whitelist and ops live in `whitelist.json` and `ops.json`. Don't edit them by hand, use the commands above.
+In game chat as an op, type the same without `mc cmd`, with a leading slash, like `/lp user Steve parent add trusted`.
 
-## Where files are
+Good to know:
 
-```
-/home/amormc/minecraft/
-  paper.jar              the Paper server
-  jvm.args               Java flags like memory. The service reads this.
-  server.properties      main settings
-  eula.txt, server-icon.png
-  console.in             named pipe for console commands. Don't delete it while the service is stopped.
-  console.log            all server output, including crashes before latest.log exists
-  logs/latest.log        current session log
-  plugins/               plugin jars and their config folders
-  world/                 overworld and world/datapacks/
-  world_nether/, world_the_end/
-  backups/               daily and manual backups
-/usr/local/bin/mc         the helper script
-/etc/systemd/system/minecraft.service, minecraft-backup.service, minecraft-backup.timer, playit.service
-```
+- EssentialsX commands are locked to ops unless their permission is given to a role. That's why `default` has all the player commands listed above. If you give everyone a new EssentialsX command later, grant its permission to `default` with `mc cmd "lp group default permission set <node> true"`.
+- Prefer clicking to typing? Run `/lp editor` in game as an op and open the web link it prints.
+- The full permission lists and handy node names are at the bottom of this page, under Permission reference.
+
+## In-game admin tools
+
+These are for ops in game chat.
+
+**Waystones:**
+
+- Give someone the waystone manager role: `/tag <player> add pk.waystones.manager`
+- Give yourself a waystone: `/function pk_waystones:cmd/give/waystone/<type>`
+
+  Types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff`.
+- Reorder the waystone menu: `/function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}`
+
+  That example puts waystones 4, 2, 1 and 3 first and leaves the rest after.
+
+**Pets:**
+
+- `/petadmin <player>` opens another player's pet GUI.
+- `/pets reload` reloads the EnhancedPets config.
+
+**Other admin commands:** `/op`, `/gamemode`, `/give`, `/anvil`, `/seed`, `/setspawn`, `/setworldspawn`, `/spawnpoint`, `/locate`, `/kill`, `/god`, `/function vanilla_refresh:_settings` and the invisible item frame command. The full copy-paste table is in the Admin commands section of the public [Commands page](https://naowx09.github.io/amormc-docs/#/commands).
+
+**Selectors and `minecraft:`:** plain `/give`, `/kill` and `/tp` go to EssentialsX, which wants player names. For `@p`, `@r`, `@a`, `@e` or `@s`, use the vanilla version with the `minecraft:` prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From SSH the console has no location, so use a name: `mc cmd "minecraft:give Steve diamond 1"`.
+
+## Where the files are
+
+Everything lives in `/home/amormc/minecraft` on the server. Use WinSCP or the `M:` drive to move files.
+
+| Path | What it is |
+|---|---|
+| `/home/amormc/minecraft` | The server folder |
+| `plugins/` | Plugin `.jar` files and each plugin's settings folder |
+| `world/` | The main world. Datapacks go in `world/datapacks/` |
+| `world_nether/`, `world_the_end/` | The Nether and the End |
+| `logs/latest.log` | Log for the current session |
+| `console.log` | Full server output, including crashes from before `latest.log` exists |
+| `backups/` | Automatic and manual backups |
+| `server.properties` | Main server settings |
+| `paper.jar` | The server program itself |
+| `jvm.args` | Java memory flags (`-Xms4G -Xmx8G` plus Aikar flags) |
+| `eula.txt`, `server-icon.png` | Mojang's EULA and the server icon |
+| `/usr/local/bin/mc` | The `mc` helper command |
+| `/etc/systemd/system/` | Service files: `minecraft.service`, `playit.service`, `minecraft-backup.service`, `minecraft-backup.timer` |
+
+Don't delete `console.in`. That's how `mc cmd` talks to the console.
+
+## Plugins
+
+Plugins are `.jar` files in `plugins/` that add features to the server. Each one also gets its own settings folder in there.
+
+**Add a plugin:**
+
+1. Find it on Modrinth, Hangar or SpigotMC. It must support Paper and Minecraft 26.4.x. A 26.4 build is usually fine on 26.4.1. Something that only goes up to 26.3 is not a safe bet. Check the page for dependencies too (Vault, LuckPerms, ProtocolLib and so on).
+2. Run `mc backup`.
+3. Run `mc stop`.
+4. Drop the `.jar` into `/home/amormc/minecraft/plugins/` with WinSCP or `M:`. Don't rename it.
+5. Run `mc start`, then `mc log`. You want to see `[PluginName] Enabling PluginName vX.Y` with no errors. Words like `Error`, `Exception`, `UnsupportedClassVersion` or `InvalidPluginException` mean the wrong version or a missing dependency. Remove the jar and start again.
+6. Change settings in `plugins/<PluginName>/` if you need to, then run `mc restart`.
+7. Test in game. Write the plugin, version and what it does into `docs/features.md`, and add a note to `CHANGELOG.md`.
+
+**Update a plugin:** run `mc backup`, `mc stop`, upload the new jar, delete the old jar (two versions of the same plugin will fight), `mc start`, check `mc log`, test. If it breaks, put the old jar back and restore the old config from your backup if needed.
+
+**Remove a plugin:** `mc stop`, delete its jar (and its settings folder if you want), `mc start`, then update the docs.
+
+## Datapacks
+
+Datapacks are zip files in `/home/amormc/minecraft/world/datapacks/` that add vanilla-style features.
+
+- **Add or update:** run `mc backup`, copy the zip in (remove the old version when updating), `mc restart`, check `mc log` for `Failed to load function` errors, then run `mc cmd "datapack list"`.
+- Some datapacks only show up in newly generated chunks (Waystones in Villages is one), so old areas might not change.
+- Use `mc restart` instead of `mc cmd "reload"` when you add new zips. A restart is safer.
+- If a datapack errors on startup, the log names the broken function. Remove that zip and update it.
+- Keep `enable-command-block=true` in `server.properties` for KawaMood's Waystones, and `function-permission-level=3` for Sleep. Both are already set.
+
+## Backups and restoring
+
+**Automatic:** every day at 04:00 the server writes a backup to `/home/amormc/minecraft/backups/` named `backup-YYYYmmdd-HHMMSS.tar.gz`. It has the worlds, plugins, configs, `server.properties`, eula, ops and whitelist, but not BlueMap. It keeps the newest 7.
+
+**Manual:** run `mc backup`. It's safe to run while the server is on.
+
+**Off the server:** every so often, copy the `backups` folder to `D:\Backups\Minecraft-Server\<date>\` with WinSCP or `M:`. A backup on the same SSD won't help if the disk dies.
+
+**Restore a backup:**
+
+1. Run `mc stop`.
+2. Move the broken worlds out of the way:
+   ```bash
+   cd /home/amormc/minecraft
+   mv world world.broken-$(date +%Y%m%d-%H%M)
+   mv world_nether world_nether.broken-$(date +%Y%m%d-%H%M)
+   mv world_the_end world_the_end.broken-$(date +%Y%m%d-%H%M)
+   ```
+3. Extract the backup you want:
+   ```bash
+   tar -xzf backups/backup-YYYYmmdd-HHMMSS.tar.gz -C /home/amormc/minecraft
+   ```
+4. Run `mc start`, then `mc log`.
+5. Check it in game. Once you're happy, delete the `world.broken-*` folders to free space.
+
+Look inside an archive before restoring it with `tar -tzf backups/<file> | head`. If only one config broke, pull just that file: `tar -xzf backups/<file> plugins/Essentials/config.yml -C /home/amormc/minecraft`.
+
+**Older files on your PC (`D:\Backups\Minecraft-Server`):**
+
+- `amormc-backup-2026-12-25.tar` (20.65 GB): the old AMP world, 54 plugins and old backups
+- `reinstall-bundle-2026-12-25.tar.gz` (384 MB): the old server and playit restore bundle
+- `backup-20261225-*.tar.gz`: early backups of the fresh world
 
 ## When something breaks
 
-Go through these in order. Don't guess.
+Don't guess. Check these in order:
 
-1. Is the PC on and on the network? From your PC run `ping 192.168.68.60` then try `ssh amormc@192.168.68.60`.
-2. Is Minecraft up? Run `mc status`. You want `active (running)` and port 25565 listening.
-3. Read the log: `mc log`, or `tail -n 120 /home/amormc/minecraft/logs/latest.log`. If the server died before writing latest.log, check `tail -n 120 /home/amormc/minecraft/console.log`.
-4. Grab the error lines:
+1. Is the server PC on and online? From your PC run `ping 192.168.68.60`, then try to connect with SSH.
+2. Is Minecraft running? Run `mc status`. You want `active (running)` and port `25565` listening.
+3. Read the log: `mc log`. For more lines, run `tail -n 120 /home/amormc/minecraft/logs/latest.log`. If the server died before writing `latest.log`, check `console.log` instead.
+4. Find the errors:
    ```bash
    grep -iE "error|exception|failed|caused by" /home/amormc/minecraft/logs/latest.log | tail -30
    ```
-5. Check resources: `df -h /` for disk, `free -h` for RAM, `uptime` for load.
-6. Check the tunnel: `systemctl status playit --no-pager | tail -15`. It should say active and list the tunnels.
-7. Try `mc restart` as a quick test. If the problem comes back, it's not a random glitch.
+5. Check space and memory: `df -h /` for disk, `free -h` for RAM, `uptime` for load.
+6. Check the playit tunnel: `systemctl status playit --no-pager | tail -15`.
+7. Try `mc restart`. If the problem comes back, it wasn't a random glitch.
 
-### Common problems and fixes
+**Common problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Friends can't connect but you can | playit agent or tunnel is down | Run `systemctl status playit` and look for `feetnation.playit.ooo ... => 127.0.0.1:25565`. Restart it with `sudo systemctl restart playit` and check the playit.gg dashboard. |
-| "Not whitelisted" or "Failed to verify username" | Player isn't whitelisted or doesn't own Java | Add them with `mc cmd "whitelist add <Name>"`. `online-mode=true` means real accounts only. |
-| Server won't start | Bad plugin, locked world, port in use, Java error | Read `console.log` and `latest.log`. Check `systemctl status minecraft`. If an error showed up right after adding a plugin, remove that jar and restart. |
-| Starts then crashes a few seconds later | Plugin issue or corrupt chunk | Read the crash stack. Remove the newest plugin first. If the world looks corrupt, restore the last good backup. |
-| Client crashes on launch | Client mod problem | Read the client log in `instances/<name>/minecraft/logs/latest.log` or `crash-reports`. Remove the newest mod or re-import the pack. |
-| Server lags | Heavy farms, view distance, disk | `mc log` for "Can't keep up", check `free -h` and `df -h`, lower view-distance or simulation-distance in `server.properties`, check `top` for a runaway process. Add spark when it has a 26.4 build. |
-| Voice chat not working | UDP 15553 blocked or wrong config | Server log should say `Successfully connected to voice chat` when the player joins. Check `systemctl status playit` shows the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be version 2.6.28. |
-| Emotes not opening | Key clash or missing library | Client needs Emotecraft and Player Animation Library. Emote key is `J` in the pack, because `B` is Xaero's new waypoint key. The server log shows an Emotecraft handshake when a modded player joins. |
-| Waystones missing or throwing errors | Command blocks off or missing the base pack | Make sure `enable-command-block=true`. Both KawaMood's Waystones and Waystones in Villages must be in `world/datapacks/`. New villages only get waystones in newly generated chunks. |
-| BlueMap not working | Download not accepted, port blocked or Funnel down | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. On the home network open `http://192.168.68.60:8100`. For the public link check `sudo tailscale funnel status` and `systemctl status tailscaled`. |
-| Datapack error on startup | Old or broken pack | Read the `Failed to load function ...` line, remove that zip, and update or fix it. |
-| Permission denied when editing files | File owned by root | Run `sudo chown -R amormc:amormc /home/amormc/minecraft` or just chown the file that's broken. |
-| Disk full | Backups, logs or BlueMap data | Run `df -h /` and `du -sh /home/amormc/minecraft/* | sort -h | tail`. Delete old backups or BlueMap data. Copy backups to your PC first. |
-| PC won't boot | Hardware issue | Boot a live USB and check. Your backups on D: let you rebuild from scratch. |
+| Problem | What to try |
+|---|---|
+| Friends can't connect but you can | Check the playit tunnel with `systemctl status playit`. It should list `feetnation.playit.ooo ... => 127.0.0.1:25565`. Restart it with `sudo systemctl restart playit`, then check the playit.gg dashboard. |
+| "Not whitelisted" or "Failed to verify username" | Add them with `mc cmd "whitelist add <Name>"`. "Failed to verify" usually means they don't own Minecraft Java. |
+| Server won't start | Read `console.log` and `latest.log`, and run `systemctl status minecraft`. If it started right after adding a plugin, remove that jar and start again. |
+| Starts, then crashes a few seconds later | Read the crash log. Remove the newest plugin first. If the world seems corrupt, restore the last good backup. |
+| Server is laggy | Check `mc log` for "Can't keep up", and check `free -h` and `df -h`. Run `top` to see what's hogging the CPU. Lower `view-distance` or `simulation-distance` in `server.properties` if needed. |
+| Voice chat not working | The log should say `Successfully connected to voice chat` when someone joins. Check `systemctl status playit` lists the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be 2.6.28. |
+| Emotes won't open | The player needs Emotecraft and Player Animation Library. In our pack the emote key is `J`, because `B` is Xaero's waypoint key. |
+| Waystones missing or erroring | Make sure `enable-command-block=true` in `server.properties`. Both `pk_waystones` and `waystones_in_villages` must be in `world/datapacks/`. Old villages won't get new waystones. |
+| BlueMap isn't working | Check `accept-download: true` in `plugins/BlueMap/core.conf`. The log should say `WebServer bound ... 8100`. At home try `http://192.168.68.60:8100`. For the public link check `sudo tailscale funnel status` and `systemctl status tailscaled`. |
+| Datapack error on startup | The log names the broken function. Remove that zip and update it. |
+| Permission denied when editing files | The file is owned by root. Run `sudo chown -R amormc:amormc /home/amormc/minecraft`. |
+| Disk full | Run `df -h /` to confirm. Run `du -sh /home/amormc/minecraft/*` to see which folders are big. Copy backups to your PC before deleting old ones. |
+| Client crashes when launching | It's a client pack problem. Check `logs/latest.log` or `crash-reports` in the Prism instance. Remove the newest mod or re-import the pack. |
+| The server PC won't turn on | Hardware problem. Your backups on D: let you rebuild on another machine (see the bottom of this page). |
 
-### Quick checks that don't change anything
+If you want to dig deeper, these only read things and don't change anything:
 
 ```bash
 systemctl status minecraft playit --no-pager
@@ -133,151 +241,60 @@ ls -lt /home/amormc/minecraft/logs | head
 tail -n 100 /home/amormc/minecraft/logs/latest.log
 ```
 
-## Installing a plugin yourself
-
-1. Find the plugin on Modrinth, Hangar or SpigotMC. Check that it supports Paper and Minecraft 26.4.x. If it's tagged 26.4 it should be fine on 26.4.1. A plugin that only goes up to 26.3 is not a safe bet. Check the plugin page for required dependencies too (Vault, LuckPerms, ProtocolLib and so on).
-2. Back up first: `mc backup`.
-3. Stop the server: `mc stop`.
-4. Drop the `.jar` into `/home/amormc/minecraft/plugins/` using WinSCP or the `M:` drive. Don't rename the jar.
-5. Start it again with `mc start`, then watch `mc log`. You want to see `[YourPlugin] Enabling YourPlugin vX.Y` with no errors. Words like `Error`, `Exception`, `UnsupportedClassVersion` or `InvalidPluginException` mean wrong version or a missing dependency. Remove the jar and restart.
-6. Set it up by editing the files in `plugins/<PluginName>/`. Then run `mc restart`.
-7. Test in game. Then write the plugin, version and what it does into the Features & Reference page (`docs/features.md`), and add a short note to `CHANGELOG.md` in the repo root.
-
-**Updating a plugin:** back up, `mc stop`, upload the new jar, delete the old jar (two versions of the same plugin will fight), `mc start`, check `mc log`, test. If it breaks, put the old jar back. If the config got messed up, pull the old config from your backup.
-
-**Removing a plugin:** `mc stop`, delete the jar (keep or delete its config folder), `mc start`, update the docs.
-
-## Roles and permissions (LuckPerms)
-
-LuckPerms 5.5.95 is already installed and hooked up to EssentialsX through Vault. You don't need another permissions plugin.
-
-Groups right now:
-
-- `default`: everyone. EssentialsX commands are op-only unless you grant the permission, so on 26 Dec I gave `default` the player commands: `essentials.home`, `essentials.sethome`, `essentials.sethome.multiple` (3 homes from `config.yml`), `essentials.delhome`, `essentials.renamehome`, `essentials.spawn`, `essentials.back`, `essentials.back.ondeath`, `essentials.tpa`, `essentials.tpahere`, `essentials.tpaccept`, `essentials.tpdeny`, `essentials.tpacancel`, `essentials.msg`, `essentials.me`, `essentials.afk`, `essentials.list`, `essentials.ignore`, `essentials.help`, plus `patpat.pet` and `skinsrestorer.player`. I also gave `default` the fun commands: `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`. GSit's sit/lay/crawl/bellyflop/spin and EnhancedPets' `enhancedpets.use` are default true on their own. Privileged commands like `/fly`, `/give`, `/god`, `/gamemode` and `/kill` are still off for `default`.
-- `trusted`: made on 26 Dec for friends you trust. It has: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
-- Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
-
-Run these in chat as an op, or from SSH with `mc cmd "..."`:
-
-```bash
-mc cmd "lp user Steve parent add trusted"       # give someone the trusted role
-mc cmd "lp user Steve parent remove trusted"    # take it away
-mc cmd "lp group trusted permission set essentials.fly true"
-mc cmd "lp group trusted permission unset essentials.fly"
-mc cmd "lp creategroup moderator"               # make a new role
-mc cmd "lp group moderator parent add trusted"  # inherit another group's perms
-mc cmd "lp user Steve info"                     # see what someone has
-mc cmd "lp group trusted permission info"       # list a group's perms
-```
-
-In chat you can type the same commands without the `mc cmd "..."` wrapper, e.g. `/lp user Steve parent add trusted`.
-
-You can also run `/lp editor` in game or console. It gives you a web link to point-and-click edit groups and permissions. Check the link it prints in the log if you run it from the console.
-
-Common permission nodes if you make more roles:
-
-| Thing | Node |
-|---|---|
-| Fly | `essentials.fly` |
-| Teleport to players / coordinates | `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `minecraft.command.teleport` |
-| Time | `essentials.time`, `essentials.time.set`, `essentials.time.add`, `minecraft.command.time` |
-| Weather | `essentials.weather` |
-| Player basics (homes, spawn, tpa, chat) | See the `default` list above |
-| Gamemode | `essentials.gamemode`, `minecraft.command.gamemode` |
-| Heal / feed | `essentials.heal`, `essentials.feed` |
-| Vanish | `essentials.vanish` |
-| God mode | `essentials.god` |
-| Kick / ban / mute | `essentials.kick`, `essentials.ban`, `essentials.unban`, `essentials.tempban`, `essentials.mute` |
-
-If a command says "You do not have permission", check the node with `mc cmd "lp verbose on"` then run the command in game and see what LuckPerms prints in the log. Remember to turn verbose off with `mc cmd "lp verbose off"` after.
-
-**Vanilla commands and selectors:** EssentialsX takes over `/give`, `/kill`, `/tp`, `/time` and `/weather`, and its versions expect player names (not `@p`, `@r`, `@a`, `@e`, `@s`). Ops can use the vanilla versions with the `minecraft:` prefix in chat, for example `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From console, use a player name instead of a selector, for example `mc cmd "minecraft:give Steve diamond 1"`. Trusted players only have `minecraft.command.teleport` and `minecraft.command.time` from vanilla, so `/minecraft:teleport` and `/minecraft:time` work for them, but `/minecraft:give` and `/minecraft:kill` are op-only.
-
-**Skins:** skins come from Mojang automatically because the server is in online-mode. SkinsRestorer 15.12.7 is also installed so players can change their skin in game with `/skin`, `/skins` and `/skin url <url>`.
-
-**Waystones admin commands:**
-
-```bash
-mc cmd "tag <player> add pk.waystones.manager"              # give someone the waystone manager role
-mc cmd "function pk_waystones:cmd/give/waystone/andesite"   # give yourself a waystone item
-mc cmd "function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}"  # reorder the waystone menu
-```
-
-Waystone item types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff`. The reorder example puts waystones 4, 2, 1 and 3 first and leaves the rest after.
-
-**EnhancedPets admin commands:**
-
-- `/pets reload` reloads the EnhancedPets config (`enhancedpets.reload`, default op).
-- `/petadmin <player>` opens another player's pet GUI in game (`enhancedpets.admin`, default op).
-
-From SSH, `mc cmd "pets reload"` works too. Regular players have `enhancedpets.use` by default for `/pets` and its subcommands.
-
 ## Updating Paper
 
-Do this when you have 10 quiet minutes and nobody is online.
+Paper is the server program (`paper.jar`). Do this when you have 10 quiet minutes and nobody is online.
 
 1. Run `mc backup`.
-2. Check what you're on: `cat /home/amormc/minecraft/paper-version.txt`. The newest builds are on papermc.io/downloads/paper, or you can ask the API:
+2. Check your version: `cat /home/amormc/minecraft/paper-version.txt`. New builds are on papermc.io/downloads/paper, or run:
    ```bash
    curl -s https://fill.papermc.io/v3/projects/paper/versions/26.4.1/builds | head -c 1200
    ```
-   Each build lists a download URL and a sha256 checksum.
-3. Stop the server: `mc stop`.
-4. Keep the old jar: `cp paper.jar paper.jar.bak-$(date +%Y%m%d)`.
-5. Download the new one:
+   Each build shows a download URL and a sha256 checksum.
+3. Run `mc stop`.
+4. Go to the server folder and keep the old jar:
    ```bash
    cd /home/amormc/minecraft
+   cp paper.jar paper.jar.bak-$(date +%Y%m%d)
+   ```
+5. Download and swap in the new one:
+   ```bash
    curl -fsSL -o paper.jar.new "<download url>"
    echo "<sha256>  paper.jar.new" | sha256sum -c -
    mv paper.jar.new paper.jar
    ```
-6. Start it and watch: `mc start` then `mc log`. Wait for `Done (...)!` and check for plugin errors.
-7. Update the version note and changelog: `echo 'Paper X.Y.Z build N' > paper-version.txt`.
-8. Join and check the game, map and voice. If it's broken, roll back:
+6. Run `mc start`, then `mc log`. Wait for `Done (...)!` and check there are no plugin errors.
+7. Save the new version name: `echo 'Paper X.Y.Z build N' > paper-version.txt`.
+8. Join and check the game, map and voice. If it's broken:
    ```bash
    mc stop; cp paper.jar.bak-YYYYMMDD paper.jar; mc start
    ```
-9. If the Minecraft version itself changed, you'll need a new client pack release too (see below).
+9. If the Minecraft version changed (for example 26.4 to 26.5), you'll need a new client pack release too (see below).
 
 Never swap `paper.jar` while the server is running.
 
-## Datapacks
+## Internet links and map
 
-- Datapacks go in `/home/amormc/minecraft/world/datapacks/`, one zip each.
-- **To add or update:** `mc backup`, copy the zip in (delete the old version if you're updating), `mc restart`, check `mc log` for `Failed to load function` errors, then run `mc cmd "datapack list"`.
-- Some datapacks, like Waystones in Villages, only show up in newly generated chunks.
-- `mc cmd "reload"` exists but a restart is safer for new zips.
-- If a datapack throws an error, open its zip and look at the function named in the error. Vanilla Refresh 1.4.33 had a broken unused folder in `function/block/path/archived/`. Removing that folder fixed the startup error.
+These two services give the server its public addresses. They run on their own and start with the PC.
 
-## Backups and restoring
+**playit.gg (game address and voice):**
 
-**Automatic:** `minecraft-backup.timer` runs `backup.sh` every day at 04:00 server time. It writes `backups/backup-YYYYmmdd-HHMMSS.tar.gz` with the worlds, plugins, configs, `server.properties`, eula, ops and whitelist. BlueMap is left out. It keeps the newest 7.
+- Runs as `amormc` through `playit.service`. Its login is in `/home/amormc/.config/playit_gg/playit.toml`. Keep that file private.
+- Tunnels are managed at playit.gg under the `naowx09` account. The `mc server` tunnel is `feetnation.playit.ooo` sending to `127.0.0.1:25565`. The voice tunnel is `listened-combustion.tun.ply.gg:15553` sending to `127.0.0.1:15553` (UDP).
+- If you change the voice tunnel domain in playit, update `plugins/voicechat/voicechat-server.properties` (`port=15553` and `voice_host=<new host>:15553`), then run `mc restart`.
+- Restart the agent with `sudo systemctl restart playit`, then check the TUNNELS lines in `systemctl status playit`.
 
-**Manual:** run `mc backup`. It's fine to run while the server is on. It pauses saving through the console, tars everything, then turns saving back on.
+**BlueMap public link (Tailscale Funnel):**
 
-**Off-machine copy:** every so often, copy the `backups` folder to `D:\Backups\Minecraft-Server\<date>\` with WinSCP or the `M:` drive. A backup on the same SSD doesn't help if the disk dies.
+- playit's free plan only allows UDP for custom tunnels, so the web map uses Tailscale Funnel instead. It gives a permanent HTTPS link.
+- Tailscale runs as `tailscaled.service`, logged in under the `naowx09` account as `amor-server` (Tailscale IP `100.113.25.115`). Funnel sends `https://amor-server.tail1bfdb8.ts.net/` to `http://127.0.0.1:8100`. Tailscale handles the HTTPS certificate.
+- Check it with `map-url` or `sudo tailscale funnel status`.
+- If the serve config gets lost: `sudo tailscale funnel --bg --yes 8100`. To turn it off: `sudo tailscale funnel --https=443 off`.
+- The link stays the same across restarts and reboots. It only changes if you rename the machine or delete the tailnet.
+- If Tailscale needs logging in again: run `sudo tailscale up --hostname=amor-server`, open the link it prints in a browser and approve.
+- At home, `http://192.168.68.60:8100` also works. The old Cloudflare tunnel was removed.
 
-Older archives already on D::
-- `amormc-backup-2026-12-25.tar` (20.65 GB): the old AMP world, 54 plugins and old backups
-- `reinstall-bundle-2026-12-25.tar.gz` (384 MB): old server and playit restore bundle
-- `backup-20261225-*.tar.gz`: early backups of the fresh world
-
-**To restore a backup:**
-
-```bash
-mc stop
-cd /home/amormc/minecraft
-mv world world.broken-$(date +%Y%m%d-%H%M)
-mv world_nether world_nether.broken-$(date +%Y%m%d-%H%M)
-mv world_the_end world_the_end.broken-$(date +%Y%m%d-%H%M)
-tar -xzf backups/backup-YYYYmmdd-HHMMSS.tar.gz -C /home/amormc/minecraft
-mc start
-mc log
-```
-
-Always look at the archive first with `tar -tzf backups/<file> | head` before extracting. If you only broke one config, pull just that file: `tar -xzf backups/... plugins/Essentials/config.yml -C /home/amormc/minecraft`.
-
-## Docs and client pack updates
+## Docs and client pack
 
 - The docs source is in `E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs`. Edit the markdown in `docs/`, or edit directly on GitHub.
 - To publish:
@@ -287,63 +304,108 @@ Always look at the archive first with `tar -tzf backups/<file> | head` before ex
   git commit -m "docs: what changed"
   git push
   ```
-  GitHub Pages updates in about a minute. If the markdown looks old, GitHub's cache takes a few minutes.
-- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and in `CHANGELOG.md` at the repo root. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
+  GitHub Pages updates in about a minute. If the site looks old, wait a couple minutes or hard refresh with Ctrl+F5.
+- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and `CHANGELOG.md`. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
 - Keep the versions in the docs in sync with what's actually installed.
-
-## playit.gg and the domain
-
-- The agent runs as `amormc` through `playit.service`. Its login is in `/home/amormc/.config/playit_gg/playit.toml`. Keep that file private.
-- Tunnels are managed at playit.gg under the `naowx09` account. The `mc server` tunnel is `feetnation.playit.ooo` sending to `127.0.0.1:25565`. The voice UDP tunnel is `listened-combustion.tun.ply.gg:15553` sending to `127.0.0.1:15553`.
-- If you change the voice tunnel domain in playit, update `plugins/voicechat/voicechat-server.properties`:
-  ```properties
-  port=15553
-  voice_host=<new host>:15553
-  ```
-  Then run `mc restart`. Minecraft tunnel changes don't need any server edits unless the local port changes.
-- Restart the agent with `sudo systemctl restart playit` and check the TUNNELS lines in `systemctl status playit`.
-
-### BlueMap public link (Tailscale Funnel)
-
-playit's free plan only allows UDP for custom tunnels, so BlueMap (a website, needs TCP) is shared with Tailscale Funnel instead. It gives a permanent HTTPS link.
-
-- Tailscale is installed on the server. `tailscaled.service` is enabled on boot and logged in under the `naowx09` Tailscale account as `amor-server` (Tailscale IP `100.113.25.115`, public Funnel name `amor-server.tail1bfdb8.ts.net`).
-- Funnel runs in the background and proxies `https://amor-server.tail1bfdb8.ts.net/` to `http://127.0.0.1:8100`. The HTTPS certificate is handled by Tailscale and renews itself.
-- Check it with `sudo tailscale funnel status` or `map-url`. If the serve config ever gets reset: `sudo tailscale funnel --bg --yes 8100`. To turn it off: `sudo tailscale funnel --https=443 off`.
-- The link stays the same across restarts and reboots. It only changes if you rename the machine or delete the tailnet.
-- If the server ever needs to log into Tailscale again: `sudo tailscale up --hostname=amor-server`, open the printed link in a browser and approve.
-- The LAN link `http://192.168.68.60:8100` still works at home and doesn't need Tailscale. The old Cloudflare quick tunnel and cloudflared service were removed.
 
 ## Security
 
-- SSH uses the key on your PC at `C:\Users\nicho\.ssh\id_ed25519`. Look after it, it's basically the keys to the server. Don't commit it or put it in shared folders.
-- You only need the server password for console login and `sudo`. Once you're comfortable, you can turn off SSH password login: set `PasswordAuthentication no` in `/etc/ssh/sshd_config`, restart ssh with `sudo systemctl restart ssh`, and test a new key login first.
-- `/etc/sudoers.d/90-amormc-setup` lets `amormc` run sudo without a password. That's what lets `mc` start and stop the server without asking. Delete it if you want to type your password each time.
+- Your SSH key is at `C:\Users\nicho\.ssh\id_ed25519`. It's basically the keys to the server. Look after it and don't put it in shared folders or the repo.
+- You only need the server password for the physical console and `sudo`. Later, you can turn off SSH password login: set `PasswordAuthentication no` in `/etc/ssh/sshd_config` and restart SSH with `sudo systemctl restart ssh`. Test a new key login first.
+- `/etc/sudoers.d/90-amormc-setup` lets `amormc` use sudo without a password. That's what lets `mc start` and `mc stop` work without asking. Delete it if you'd rather type your password each time.
 - Never put `playit.toml`, `.ssh/` or passwords on GitHub or in these docs. This page has no secrets in it, keep it that way.
 - Update the OS now and then: `sudo apt update && sudo apt upgrade -y`, then `sudo reboot` in a quiet moment. The server comes back by itself in about 50 seconds.
 
-## Stuff that looks wrong but is normal
+## Normal quirks
 
-- **Prism update warnings** about mods or resource packs having no valid version: they're tagged for 26.4, not 26.4.1. Leave Disable unavailable mods unchecked and click OK.
+Things that look wrong but are fine:
+
+- **Prism update warnings** about mods or resource packs having no valid version: they're tagged for 26.4, not 26.4.1. Leave "Disable unavailable mods" unchecked and click OK.
 - **Voice chat log** says `Incompatible version 26.4.1.build.90-beta ... falling back to Spigot API compatibility mode`. Voice still works on this beta Paper build.
-- **mc status journal warning** about not opening journal files: fixed by adding `amormc` to the `systemd-journal` group. That's already done.
-- **First join with shaders** can hang for 30 to 60 seconds while chunks and shaders load. The timeout line in the log is normal.
-- **Xaero's minimap** uses `B` for new waypoint. Emotecraft is on `J` in the client pack.
+- **`mc status` journal warning:** already fixed by adding `amormc` to the `systemd-journal` group.
+- **First join with shaders** can take 30 to 60 seconds while chunks and shaders load. The timeout line in the log is normal.
+- **Xaero's minimap** uses `B` for a new waypoint. Emotecraft is on `J` in the client pack.
 - **Sleep** needs `function-permission-level=3` in `server.properties`. It's set.
 - **KawaMood's Waystones** needs `enable-command-block=true`. It's set.
-- **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. This just means BlueMap may download Mojang's client jar to render the map.
-- **The old 1 TB HDD is failing** (bad sectors and read errors). It's out of the machine now. Don't put data back on it. The 128 GB SSD is healthy.
+- **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. It just means BlueMap may download Mojang's client jar to draw the map.
+- **The old 1 TB HDD is gone.** It was failing (bad sectors and read errors). Don't put data back on it. The 128 GB SSD is healthy.
+
+## Server facts
+
+| Thing | Value |
+|---|---|
+| Machine | Old Xeon E5-2620, 32 GB RAM, headless Debian 13.8 on the 128 GB SSD. The old 1 TB HDD was failing and has been removed. |
+| LAN IP | `192.168.68.60` (interface `enp1s0`, cable is in the add-in Intel NIC) |
+| SSH user | `amormc` (key login from your PC, has sudo) |
+| Server folder | `/home/amormc/minecraft` |
+| Server software | Paper 26.4.1 build 90 (`paper.jar`), Java 25 |
+| Memory | `jvm.args` has `-Xms4G -Xmx8G` plus Aikar flags |
+| Services | `minecraft.service` (game), `playit.service` (tunnels), `tailscaled.service` (map link), `minecraft-backup.timer` (daily at 04:00) |
+| Map link | https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel, permanent). `map-url` also prints it. |
+| Ports | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice) |
+| Public address | `feetnation.playit.ooo` (SRV record points to port 57284). Fallback: `feetnation.playit.ooo:57284` |
+| Voice tunnel | `listened-combustion.tun.ply.gg:15553` forwards to `127.0.0.1:15553` (UDP) |
+| Backups | `/home/amormc/minecraft/backups/backup-YYYYmmdd-HHMMSS.tar.gz`, keeps 7. Copies on your PC in `D:\Backups\Minecraft-Server\` |
+| playit secret | `/home/amormc/.config/playit_gg/playit.toml`. Never share this file. |
+| Server icon | `/home/amormc/minecraft/server-icon.png` (64x64 PNG). Swap it, then run `mc restart`. |
+
+## Permission reference
+
+You only need this when you're making new roles or fixing "no permission" problems. Day to day, you can skip it.
+
+**Current groups:**
+
+- `default`: everyone. Has the EssentialsX player commands: `essentials.home`, `essentials.sethome`, `essentials.sethome.multiple`, `essentials.delhome`, `essentials.renamehome`, `essentials.spawn`, `essentials.back`, `essentials.back.ondeath`, `essentials.tpa`, `essentials.tpahere`, `essentials.tpaccept`, `essentials.tpdeny`, `essentials.tpacancel`, `essentials.msg`, `essentials.me`, `essentials.afk`, `essentials.list`, `essentials.ignore`, `essentials.help`. Also `patpat.pet`, `skinsrestorer.player`, and the fun commands `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`. GSit's sit/lay/crawl/bellyflop/spin and EnhancedPets' `enhancedpets.use` are default true on their own. `essentials.sethome.multiple` gives 3 homes because `sethome-multiple.default: 3` in `Essentials/config.yml`.
+- `trusted`: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
+- Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
+- `default` does NOT have `/fly`, `/give`, `/god`, `/gamemode` or `/kill`.
+
+**Handy LuckPerms commands:**
+
+```bash
+mc cmd "lp user Steve parent add trusted"       # give trusted
+mc cmd "lp user Steve parent remove trusted"    # take it away
+mc cmd "lp group trusted permission set essentials.fly true"
+mc cmd "lp group trusted permission unset essentials.fly"
+mc cmd "lp creategroup moderator"               # make a new role
+mc cmd "lp group moderator parent add trusted"  # make it inherit trusted
+mc cmd "lp user Steve info"                     # see someone's roles
+mc cmd "lp group trusted permission info"       # list a group's permissions
+```
+
+In game chat as an op, the same commands work with a leading slash (`/lp ...`).
+
+**Common permission nodes for new roles:**
+
+| Thing | Node |
+|---|---|
+| Fly | `essentials.fly` |
+| Teleport to players or coordinates | `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `minecraft.command.teleport` |
+| Time | `essentials.time`, `essentials.time.set`, `essentials.time.add`, `minecraft.command.time` |
+| Weather | `essentials.weather` |
+| Player basics (homes, spawn, tpa, chat) | See the `default` list above |
+| Gamemode | `essentials.gamemode`, `minecraft.command.gamemode` |
+| Heal / feed | `essentials.heal`, `essentials.feed` |
+| Vanish | `essentials.vanish` |
+| God mode | `essentials.god` |
+| Kick / ban / mute | `essentials.kick`, `essentials.ban`, `essentials.unban`, `essentials.tempban`, `essentials.mute` |
+
+If a command says "You do not have permission", run `mc cmd "lp verbose on"`, try the command in game, read what LuckPerms prints in the log, then run `mc cmd "lp verbose off"`.
+
+**Why some commands need `minecraft:`:** EssentialsX takes over `/give`, `/kill`, `/tp`, `/time` and `/weather`. Those versions expect player names, not `@p`, `@r`, `@a`, `@e` or `@s`. For selectors, ops use the vanilla versions with the prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From SSH, use a player name: `mc cmd "minecraft:give Steve diamond 1"`. Trusted players only have `minecraft.command.teleport` and `minecraft.command.time` from vanilla, so `/minecraft:teleport` and `/minecraft:time` work for them, but `/minecraft:give` and `/minecraft:kill` are op only.
+
+**Skins:** skins come from Mojang automatically because the server is in online-mode. SkinsRestorer 15.12.7 is also installed so players can change their skin in game with `/skin`, `/skins` and `/skin url <url>`.
 
 ## Rebuilding from zero
 
 If the SSD or OS dies, install Debian 13 with SSH server and standard utilities, no desktop, and make the user `amormc`. Then restore `D:\Backups\Minecraft-Server\2026-12-25\reinstall-bundle-2026-12-25.tar.gz`. It has `minecraft/`, `mc`, the systemd units, playit files and config, SSH `authorized_keys` and the sudoers file. Install `openjdk-25-jre-headless`, restore the files, enable `minecraft.service`, `minecraft-backup.timer` and `playit.service`, then start. The full old world is in `amormc-backup-2026-12-25.tar` on D: too.
 
-### Quick rebuild checklist
+**Quick checklist:**
 
 1. Debian 13.8 netinst USB (Rufus, GPT/UEFI). Pick interface `enp1s0`, hostname `amormc`, leave root password blank, user `amormc`, guided install on the whole disk. Uncheck the desktop. Check SSH server and standard system utilities.
 2. Install `openjdk-25-jre-headless` and `smartmontools`.
 3. Copy `minecraft/` to `/home/amormc/minecraft`. Put `mc` in `/usr/local/bin/mc`. Copy the units to `/etc/systemd/system/`. Put playit in `/opt/playit` and `/usr/local/bin/playit`, and the config in `~/.config/playit_gg/playit.toml`.
-4. `sudo systemctl daemon-reload; sudo systemctl enable --now playit minecraft minecraft-backup.timer`
+4. Run `sudo systemctl daemon-reload; sudo systemctl enable --now playit minecraft minecraft-backup.timer`.
 5. Restore `~/.ssh/authorized_keys` and `/etc/sudoers.d/90-amormc-setup`. Add `amormc` to the `systemd-journal` group.
 6. Reboot to test. Minecraft should be up in about 50 seconds, BlueMap on 8100, voice on UDP 15553 and the playit tunnel online.
 7. For the public map link, install Tailscale with `curl -fsSL https://tailscale.com/install.sh | sudo sh`, run `sudo tailscale up --hostname=amor-server`, approve the login link in a browser, enable Funnel for the machine on the tailnet, then run `sudo tailscale funnel --bg --yes 8100`.

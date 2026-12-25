@@ -17,6 +17,7 @@ This file is for us, it's not part of the docs site.
 - Docs: removed Docsify's clickable heading anchors. Headings are plain text now, and their IDs are still there so `?id=` section links still scroll.
 - Docs: added a third theme, **VHS Blue**: flat VCR blue screen, white pixel text (VT323 body, Silkscreen headings), light gray title and highlight bars, white outline boxes. Available in the theme picker on the docs and the admin runbook.
 - Docs: VHS Blue tweaks: added a subtle CRT scanline overlay across the page and switched the blue from `#000db5` to a calmer, deeper `#121f78`.
+- Docs: reorganized the Admin Runbook. Day-to-day things come first (quick start, connecting, everyday commands, roles, in-game admin tools), then files, plugins, datapacks, backups and troubleshooting. Plainer wording, and the heavy permission and server details moved to the bottom as reference. Updated the admin sidebar to match.
 - Created the `trusted` role in LuckPerms (fly, teleport, time, weather). Give it to someone with `/lp user <name> parent add trusted`. Documented on the Features page and in the admin runbook.
 - BlueMap now has a permanent public link: https://amor-server.tail1bfdb8.ts.net/ (Tailscale Funnel). The link is on the docs Home page and Features page. The Cloudflare quick tunnel was removed.
 - Removed the LAN address and LAN map link from the public Home page.
