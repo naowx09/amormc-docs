@@ -1,271 +1,268 @@
 # Admin Runbook
 
-Everything you need to run the AmorMC server without guessing. Bookmark this page. **Never put passwords, SSH private keys, or the playit secret in this document or in the public repo.**
+Everything you need to run the server and fix it when it acts up. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
 
-## 1. Server at a glance
+## The basics
 
-| Item | Value |
+| Thing | Value |
 |---|---|
-| **Host** | Old Xeon E5-2620 (24 threads), 32 GB RAM, headless Debian 13.8 on the **128 GB SSD** (`/dev/sda`); the old 1 TB HDD was failing and has been **removed** |
-| **LAN IP** | `192.168.68.60` (interface `enp1s0`; cable is in the add-in Intel NIC, not `eno1`) |
-| **SSH user** | `amormc` (key login from your PC; member of `sudo`) |
-| **Minecraft folder** | `/home/amormc/minecraft` |
-| **Server software** | Paper 26.4.1 build 90 (`paper.jar`), Java 25 (`openjdk-25-jre-headless`) |
-| **Memory** | `jvm.args`: `-Xms4G -Xmx8G` + Aikar flags |
-| **Services** | `minecraft.service` (game), `playit.service` (tunnels), `minecraft-backup.timer` (daily 04:00) |
-| **Ports** | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice chat) |
-| **Public address** | `feetnation.playit.ooo` (SRV → port 57284) / fallback `feetnation.playit.ooo:57284` |
-| **Voice tunnel** | `listened-combustion.tun.ply.gg:15553` → `127.0.0.1:15553` (UDP) |
-| **Backups** | `/home/amormc/minecraft/backups/backup-YYYYmmdd-HHMMSS.tar.gz` (keeps 7) + copies on your PC `D:\Backups\Minecraft-Server\` |
-| **playit secret** | `/home/amormc/.config/playit_gg/playit.toml` — **never share** |
+| Machine | Old Xeon E5-2620, 32 GB RAM, headless Debian 13.8 on the 128 GB SSD. The old 1 TB HDD was failing and has been removed. |
+| LAN IP | `192.168.68.60` (interface `enp1s0`, cable is in the add-in Intel NIC) |
+| SSH user | `amormc` (key login from your PC, has sudo) |
+| Server folder | `/home/amormc/minecraft` |
+| Server software | Paper 26.4.1 build 90 (`paper.jar`), Java 25 |
+| Memory | `jvm.args` has `-Xms4G -Xmx8G` plus Aikar flags |
+| Services | `minecraft.service` (game), `playit.service` (tunnels), `minecraft-backup.timer` (daily at 04:00) |
+| Ports | TCP 25565 (game), TCP 8100 (BlueMap), UDP 15553 (voice) |
+| Public address | `feetnation.playit.ooo` (SRV record points to port 57284). Fallback: `feetnation.playit.ooo:57284` |
+| Voice tunnel | `listened-combustion.tun.ply.gg:15553` forwards to `127.0.0.1:15553` (UDP) |
+| Backups | `/home/amormc/minecraft/backups/backup-YYYYmmdd-HHMMSS.tar.gz`, keeps 7. Copies on your PC in `D:\Backups\Minecraft-Server\` |
+| playit secret | `/home/amormc/.config/playit_gg/playit.toml`. Never share this file. |
+| Server icon | `/home/amormc/minecraft/server-icon.png` (64x64 PNG). Swap it then run `mc restart`. |
 
-**Server icon:** `/home/amormc/minecraft/server-icon.png` (64×64 PNG). Replace it, then `mc restart` to apply.
+## Getting in
 
-## 2. How to connect
+- **Tabby (easiest):** open the `AmorMC server` profile. It connects to `amormc@192.168.68.60` with the key at `C:\Users\nicho\.ssh\id_ed25519`. Right-click the tab and pick WinSCP when you need files.
+- **PowerShell:** run `ssh amormc@192.168.68.60`. The key does the login, no password needed.
+- **WinSCP:** SFTP to `192.168.68.60` port 22, user `amormc`, same key or your server password. The server folder is `/home/amormc/minecraft`.
+- **SSHFS drive:** the SSHFS-Win Manager mounts the server folder as `M:` in File Explorer.
+- **Monitor and keyboard:** plug them into the server PC and log in as `amormc` with the password you set during the Debian install.
 
-| Method | Details |
-|---|---|
-| **Tabby (recommended)** | Profile `AmorMC server` → `amormc@192.168.68.60`, port 22, key `C:\Users\nicho\.ssh\id_ed25519`. Right-click tab → **WinSCP** for files. |
-| **PowerShell** | `ssh amormc@192.168.68.60` (key — no password) |
-| **WinSCP** | SFTP `192.168.68.60:22`, user `amormc`, key `id_ed25519` (or server password). Folder `/home/amormc/minecraft`. |
-| **SSHFS drive** | SSHFS-Win Manager mounts `/home/amormc/minecraft` as `M:` in File Explorer. |
-| **Console** | Plug monitor + keyboard into the server PC; log in as `amormc` with your install password. |
+Locked out of SSH? Just use the monitor and keyboard. If the network is down, check the Ethernet cable is in the `enp1s0` port and check the router.
 
-Locked out of SSH? Use the monitor/keyboard. If the network is down, check the cable in the `enp1s0` port and the router.
+## The mc command
 
-## 3. The `mc` helper (day-to-day control)
-
-Run these in Tabby / SSH:
+These are the commands you'll use most. Run them in Tabby or any SSH window.
 
 | Command | What it does |
 |---|---|
-| `mc status` | Shows service state + whether port 25565 is listening |
-| `mc start` | Start the server |
-| `mc stop` | Save and stop the server cleanly (waits up to 60 s) |
-| `mc restart` | Stop → start (use after changing configs, plugins, datapacks) |
-| `mc log` | Live log (`tail -f logs/latest.log`); Ctrl+C stops watching only |
-| `mc console` | Type Minecraft console commands (e.g. `list`, `whitelist add Bob`); Ctrl+C detaches |
-| `mc cmd "command"` | Send one console command: `mc cmd "whitelist add Steve"` |
-| `mc backup` | Make a backup now |
+| `mc status` | Shows if the service is up and if port 25565 is listening |
+| `mc start` | Starts the server |
+| `mc stop` | Saves and stops the server nicely. Waits up to 60 seconds. |
+| `mc restart` | Stops then starts. Use this after changing configs, plugins or datapacks. |
+| `mc log` | Follows the live log. Press Ctrl+C to stop watching, the server keeps running. |
+| `mc console` | Lets you type Minecraft console commands. Ctrl+C detaches. |
+| `mc cmd "command"` | Sends one console command. Example: `mc cmd "whitelist add Steve"` |
+| `mc backup` | Makes a backup right now |
 
-`mc` is `/usr/local/bin/mc`; backup logic is `/home/amormc/minecraft/backup.sh`. `mc start/stop/restart` use `sudo`; passwordless sudo is enabled for `amormc` via `/etc/sudoers.d/90-amormc-setup` (remove it if you want sudo to ask for a password again — then `mc` prompts you).
+`mc` lives at `/usr/local/bin/mc`. The backup logic is `/home/amormc/minecraft/backup.sh`. Start, stop and restart use `sudo`, and `amormc` has passwordless sudo through `/etc/sudoers.d/90-amormc-setup`. Delete that file if you'd rather type your password, but then `mc start` and `mc stop` will ask for it.
 
-### Everyday console commands
+### Console commands you'll actually use
 
 ```bash
-mc cmd "list"                      # who's online
-mc cmd "whitelist add Steve"       # whitelist a player (exact Minecraft name, online-mode!)
+mc cmd "list"                      # who is online
+mc cmd "whitelist add Steve"       # add someone (exact Java username)
 mc cmd "whitelist remove Steve"
-mc cmd "op Steve"                  # make someone operator
+mc cmd "op Steve"
 mc cmd "deop Steve"
 mc cmd "kick Steve reason"
 mc cmd "ban Steve reason"
-mc cmd "save-all flush"            # force save
-mc cmd "say Server restarting in 5 minutes"
+mc cmd "save-all flush"
+mc cmd "say Restarting in 5 minutes"
 ```
 
-Whitelist/ops files: `/home/amormc/minecraft/whitelist.json` and `ops.json` (don't hand-edit; use commands).
+The whitelist and ops live in `whitelist.json` and `ops.json`. Don't edit them by hand, use the commands above.
 
-## 4. Where things are
+## Where files are
 
 ```
 /home/amormc/minecraft/
-├── paper.jar              # Paper server
-├── jvm.args                # Java flags (memory etc.) — service reads this
-├── server.properties       # main settings
-├── eula.txt, server-icon.png
-├── console.in              # named pipe for console commands (do not delete while service stopped)
-├── console.log             # all server stdout/stderr (incl. crashes before latest.log)
-├── logs/latest.log         # current session log
-├── plugins/                # plugin jars + their config folders
-├── world/                  # overworld (+ world/datapacks/), world_nether/, world_the_end/
-└── backups/                # daily + manual backups
-/usr/local/bin/mc           # helper script
-/etc/systemd/system/minecraft.service, minecraft-backup.{service,timer}, playit.service
+  paper.jar              the Paper server
+  jvm.args               Java flags like memory. The service reads this.
+  server.properties      main settings
+  eula.txt, server-icon.png
+  console.in             named pipe for console commands. Don't delete it while the service is stopped.
+  console.log            all server output, including crashes before latest.log exists
+  logs/latest.log        current session log
+  plugins/               plugin jars and their config folders
+  world/                 overworld and world/datapacks/
+  world_nether/, world_the_end/
+  backups/               daily and manual backups
+/usr/local/bin/mc         the helper script
+/etc/systemd/system/minecraft.service, minecraft-backup.service, minecraft-backup.timer, playit.service
 ```
 
-## 5. First response: something's wrong
+## When something breaks
 
-Work from the bottom up; don't guess.
+Go through these in order. Don't guess.
 
-1. **Is the server PC on and on the network?** From your PC: `ping 192.168.68.60`, `ssh amormc@192.168.68.60`.
-2. **Is Minecraft running?** `mc status` — service should be `active (running)` and port 25565 listening.
-3. **Read the log:** `mc log` (or `tail -n 120 /home/amormc/minecraft/logs/latest.log`). For a crash before `latest.log` exists, check `tail -n 120 /home/amormc/minecraft/console.log`.
-4. **Specific error lines:**
+1. Is the PC on and on the network? From your PC run `ping 192.168.68.60` then try `ssh amormc@192.168.68.60`.
+2. Is Minecraft up? Run `mc status`. You want `active (running)` and port 25565 listening.
+3. Read the log: `mc log`, or `tail -n 120 /home/amormc/minecraft/logs/latest.log`. If the server died before writing latest.log, check `tail -n 120 /home/amormc/minecraft/console.log`.
+4. Grab the error lines:
    ```bash
    grep -iE "error|exception|failed|caused by" /home/amormc/minecraft/logs/latest.log | tail -30
    ```
-5. **Resources:** `df -h /` (disk), `free -h` (RAM), `uptime` (load).
-6. **Tunnel:** `systemctl status playit --no-pager | tail -15` — should show `active (running)` and tunnel lines.
-7. **Restart as a test:** `mc restart` (fixes nothing permanently if it repeats, but tells you whether it's a transient glitch).
+5. Check resources: `df -h /` for disk, `free -h` for RAM, `uptime` for load.
+6. Check the tunnel: `systemctl status playit --no-pager | tail -15`. It should say active and list the tunnels.
+7. Try `mc restart` as a quick test. If the problem comes back, it's not a random glitch.
 
-### Common problems → fixes
+### Common problems and fixes
 
-| Symptom | Likely cause | What to do |
+| Symptom | Likely cause | Fix |
 |---|---|---|
-| Friends can't connect, you can (or vice versa) | playit tunnel/agent down, or domain not pointing | `systemctl status playit`; look for `feetnation.playit.ooo ... => 127.0.0.1:25565`; restart with `sudo systemctl restart playit`; check playit.gg dashboard. |
-| "Not whitelisted" / "Failed to verify username" | Not whitelisted or not owning Java | `mc cmd "whitelist add <Name>"`; `online-mode=true` means real accounts only. |
-| Server won't start | Bad plugin, world lock, port in use, Java error | Read `console.log` / `latest.log`; check `systemctl status minecraft`; if a plugin error appears right after adding it, remove that jar and restart. |
-| Starts then crashes after a few seconds | Plugin incompatibility / corrupt chunk | Read crash stack; remove most recently added plugin; restore last good backup if world corruption. |
-| Client crashes on launch | Client mod conflict | Read client log (`instances/<name>/minecraft/logs/latest.log` / `crash-reports`); test without new mod; re-import pack. |
-| Server lag / low TPS | Heavy farms, view distance, JVM, disk | `mc log` for "Can't keep up"; `free -h`; `df -h`; check for `spark` later; reduce `view-distance`/`simulation-distance`; check `top` for runaway process. |
-| Voice chat not working | UDP 15553 blocked or config mismatch | Server log should say `Successfully connected to voice chat` for the player; check `systemctl status playit` shows UDP 15553 tunnel; check `plugins/voicechat/voicechat-server.properties` (`port=15553`, `voice_host=listened-combustion.tun.ply.gg:15553`); client mod version must match server (2.6.28). "Spigot API compatibility mode" warning is expected on this beta Paper build and voice still works. |
-| Emotes not opening | Key conflict or missing library | Client needs Emotecraft + Player Animation Library; key is `J` in the pack (not `B` — that's Xaero waypoint); verify with `mc log` Emotecraft handshake on join. |
-| Waystones not appearing / errors | command blocks disabled or missing base pack | `enable-command-block=true`; both KawaMood's Waystones AND Waystones in Villages zips present; new villages only in newly generated chunks. |
-| BlueMap not working | Not accepted download or port | `plugins/BlueMap/core.conf` → `accept-download: true`; check log for `WebServer bound ... 8100`; open `http://192.168.68.60:8100` on LAN. |
-| Datapack error on start | Old/incompatible pack | Read the `Failed to load function ...` line; remove that datapack zip; report/update it. |
-| Can't write files / permission denied | File owned by root instead of amormc | `sudo chown -R amormc:amormc /home/amormc/minecraft` (or only the affected path) |
-| Disk full | Backups/logs/BlueMap | `df -h /`; `du -sh /home/amormc/minecraft/* | sort -h | tail`; delete oldest backups or BlueMap data; copy backups off to PC then delete. |
-| Server PC reboots / won't boot | Hardware (old HDD removed; SSD is healthy) | Live USB rescue; backups on D: let you rebuild. |
+| Friends can't connect but you can | playit agent or tunnel is down | Run `systemctl status playit` and look for `feetnation.playit.ooo ... => 127.0.0.1:25565`. Restart it with `sudo systemctl restart playit` and check the playit.gg dashboard. |
+| "Not whitelisted" or "Failed to verify username" | Player isn't whitelisted or doesn't own Java | Add them with `mc cmd "whitelist add <Name>"`. `online-mode=true` means real accounts only. |
+| Server won't start | Bad plugin, locked world, port in use, Java error | Read `console.log` and `latest.log`. Check `systemctl status minecraft`. If an error showed up right after adding a plugin, remove that jar and restart. |
+| Starts then crashes a few seconds later | Plugin issue or corrupt chunk | Read the crash stack. Remove the newest plugin first. If the world looks corrupt, restore the last good backup. |
+| Client crashes on launch | Client mod problem | Read the client log in `instances/<name>/minecraft/logs/latest.log` or `crash-reports`. Remove the newest mod or re-import the pack. |
+| Server lags | Heavy farms, view distance, disk | `mc log` for "Can't keep up", check `free -h` and `df -h`, lower view-distance or simulation-distance in `server.properties`, check `top` for a runaway process. Add spark when it has a 26.4 build. |
+| Voice chat not working | UDP 15553 blocked or wrong config | Server log should say `Successfully connected to voice chat` when the player joins. Check `systemctl status playit` shows the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be version 2.6.28. |
+| Emotes not opening | Key clash or missing library | Client needs Emotecraft and Player Animation Library. Emote key is `J` in the pack, because `B` is Xaero's new waypoint key. The server log shows an Emotecraft handshake when a modded player joins. |
+| Waystones missing or throwing errors | Command blocks off or missing the base pack | Make sure `enable-command-block=true`. Both KawaMood's Waystones and Waystones in Villages must be in `world/datapacks/`. New villages only get waystones in newly generated chunks. |
+| BlueMap not working | Download not accepted or port blocked | Set `accept-download: true` in `plugins/BlueMap/core.conf`. Check the log for `WebServer bound ... 8100`. Open `http://192.168.68.60:8100` from the home network. |
+| Datapack error on startup | Old or broken pack | Read the `Failed to load function ...` line, remove that zip, and update or fix it. |
+| Permission denied when editing files | File owned by root | Run `sudo chown -R amormc:amormc /home/amormc/minecraft` or just chown the file that's broken. |
+| Disk full | Backups, logs or BlueMap data | Run `df -h /` and `du -sh /home/amormc/minecraft/* | sort -h | tail`. Delete old backups or BlueMap data. Copy backups to your PC first. |
+| PC won't boot | Hardware issue | Boot a live USB and check. Your backups on D: let you rebuild from scratch. |
 
-### Read-only diagnostic cheat sheet
+### Quick checks that don't change anything
 
 ```bash
-systemctl status minecraft playit --no-pager      # services
-journalctl -u minecraft -n 50 --no-pager           # systemd log of the service (starts/crashes)
-journalctl -u playit -n 40 --no-pager              # tunnel log
-ss -tlnp | grep -E ':25565|:8100'                  # listening TCP ports
-ss -lunp | grep ':15553'                           # voice UDP port
-df -h / ; free -h ; uptime                         # disk, RAM, load
-ls -lt /home/amormc/minecraft/logs | head          # log files
-tail -n 100 /home/amormc/minecraft/logs/latest.log # recent log
+systemctl status minecraft playit --no-pager
+journalctl -u minecraft -n 50 --no-pager
+journalctl -u playit -n 40 --no-pager
+ss -tlnp | grep -E ':25565|:8100'
+ss -lunp | grep ':15553'
+df -h / ; free -h ; uptime
+ls -lt /home/amormc/minecraft/logs | head
+tail -n 100 /home/amormc/minecraft/logs/latest.log
 ```
 
-## 6. Installing a plugin yourself
+## Installing a plugin yourself
 
-1. **Pick the plugin** on [Modrinth](https://modrinth.com/plugins) or [Hangar](https://hangar.papermc.io) (or SpigotMC for some). Check:
-   - Supports **Paper** and **Minecraft 26.4.x** (a 26.4 tag works on 26.4.1 even if Prism/nag warnings say otherwise; a 26.3-only plugin is *not* guaranteed).
-   - Note any **dependencies** (Vault, LuckPerms, ProtocolLib, libraries…) and install those too.
-2. **Backup first:** `mc backup`.
-3. **Stop the server:** `mc stop`.
-4. **Upload the `.jar`** into `/home/amormc/minecraft/plugins/` using WinSCP or the `M:` SSHFS drive. Don't rename the jar.
-5. **Start:** `mc start` then `mc log`. Look for:
-   - `[YourPlugin] Enabling YourPlugin vX.Y` → good
-   - `Error`/`Exception`/`UnsupportedClassVersion`/`InvalidPluginException` → wrong version or missing dependency; remove the jar and restart.
-6. **Configure:** edit files in `plugins/<PluginName>/` (via WinSCP/VS Code/SSHFS). Read the plugin's docs for the format. Then `mc restart`.
-7. **Test in-game**, then record the plugin + version + purpose in [Server Plugins & Datapacks](plugins.md) and add a [Changelog](changelog.md) entry.
+1. Find the plugin on Modrinth, Hangar or SpigotMC. Check that it supports Paper and Minecraft 26.4.x. If it's tagged 26.4 it should be fine on 26.4.1. A plugin that only goes up to 26.3 is not a safe bet. Check the plugin page for required dependencies too (Vault, LuckPerms, ProtocolLib and so on).
+2. Back up first: `mc backup`.
+3. Stop the server: `mc stop`.
+4. Drop the `.jar` into `/home/amormc/minecraft/plugins/` using WinSCP or the `M:` drive. Don't rename the jar.
+5. Start it again with `mc start`, then watch `mc log`. You want to see `[YourPlugin] Enabling YourPlugin vX.Y` with no errors. Words like `Error`, `Exception`, `UnsupportedClassVersion` or `InvalidPluginException` mean wrong version or a missing dependency. Remove the jar and restart.
+6. Set it up by editing the files in `plugins/<PluginName>/`. Then run `mc restart`.
+7. Test in game. Then write the plugin, version and what it does into [Features & Reference](features.md), and add a line to the [Changelog](changelog.md).
 
-**Updating a plugin:** backup → `mc stop` → upload new jar → **delete the old version's jar** (having two versions = conflicts) → `mc start` → `mc log` → test. If it breaks: put the old jar back and restart; if config changed incompatibly, restore the config from your backup or the plugin's `.old`/backup files.
+**Updating a plugin:** back up, `mc stop`, upload the new jar, delete the old jar (two versions of the same plugin will fight), `mc start`, check `mc log`, test. If it breaks, put the old jar back. If the config got messed up, pull the old config from your backup.
 
-**Removing a plugin:** `mc stop` → delete its jar (leave or remove its config folder) → `mc start` → update docs.
+**Removing a plugin:** `mc stop`, delete the jar (keep or delete its config folder), `mc start`, update the docs.
 
-## 7. Updating Paper (server software)
+## Updating Paper
 
-Only update when you have 10 minutes and ideally no players online.
+Do this when you have 10 quiet minutes and nobody is online.
 
-1. **Backup:** `mc backup`.
-2. **Check the current version and latest build:** `cat /home/amormc/minecraft/paper-version.txt`; latest builds are listed at [papermc.io/downloads/paper](https://papermc.io/downloads/paper) or via the Fill API:
+1. Run `mc backup`.
+2. Check what you're on: `cat /home/amormc/minecraft/paper-version.txt`. The newest builds are on papermc.io/downloads/paper, or you can ask the API:
    ```bash
    curl -s https://fill.papermc.io/v3/projects/paper/versions/26.4.1/builds | head -c 1200
    ```
-   Each build has `downloads."server:default".url` and `checksums.sha256`.
-3. **Stop:** `mc stop`.
-4. **Save the old jar:** `cp paper.jar paper.jar.bak-$(date +%Y%m%d)`.
-5. **Download the new jar** into place:
+   Each build lists a download URL and a sha256 checksum.
+3. Stop the server: `mc stop`.
+4. Keep the old jar: `cp paper.jar paper.jar.bak-$(date +%Y%m%d)`.
+5. Download the new one:
    ```bash
    cd /home/amormc/minecraft
    curl -fsSL -o paper.jar.new "<download url>"
-   echo "<sha256>  paper.jar.new" | sha256sum -c -     # must say OK
+   echo "<sha256>  paper.jar.new" | sha256sum -c -
    mv paper.jar.new paper.jar
    ```
-6. **Start and watch:** `mc start` then `mc log`. Confirm `Done (...)!` and no plugin errors.
-7. **Update version note + changelog:** `echo 'Paper X.Y.Z build N' > paper-version.txt`.
-8. **Test:** join, check map/voice/emotes. If anything's broken, roll back:
+6. Start it and watch: `mc start` then `mc log`. Wait for `Done (...)!` and check for plugin errors.
+7. Update the version note and changelog: `echo 'Paper X.Y.Z build N' > paper-version.txt`.
+8. Join and check the game, map and voice. If it's broken, roll back:
    ```bash
    mc stop; cp paper.jar.bak-YYYYMMDD paper.jar; mc start
    ```
-9. **Update the client pack if Minecraft's version changed** (new pack release; see §10).
+9. If the Minecraft version itself changed, you'll need a new client pack release too (see below).
 
-> Never replace `paper.jar` while the server is running. The same procedure applies for a restart-only config tweak minus the jar swap.
+Never swap `paper.jar` while the server is running.
 
-## 8. Datapacks
+## Datapacks
 
-- Location: `/home/amormc/minecraft/world/datapacks/` (zip files, one per datapack).
-- **Install/update:** `mc backup` → copy the zip in (remove old version if updating) → `mc restart` → check `mc log` for `Failed to load function` errors → in console `mc cmd "datapack list"`. Some datapacks only apply to **newly generated chunks** (worldgen/structure packs like Waystones in Villages).
-- `/reload` exists (`mc cmd "reload"`) but a restart is safer and needed for new zips.
-- If a datapack errors at load: open its zip, inspect the named `.mcfunction` — e.g. Vanilla Refresh 1.4.33 had a broken unused `function/block/path/archived/` folder; removing that folder from the zip fixed the startup error. Keep a fixed copy in the pack staging folder if you ever reinstall it.
+- Datapacks go in `/home/amormc/minecraft/world/datapacks/`, one zip each.
+- **To add or update:** `mc backup`, copy the zip in (delete the old version if you're updating), `mc restart`, check `mc log` for `Failed to load function` errors, then run `mc cmd "datapack list"`.
+- Some datapacks, like Waystones in Villages, only show up in newly generated chunks.
+- `mc cmd "reload"` exists but a restart is safer for new zips.
+- If a datapack throws an error, open its zip and look at the function named in the error. Vanilla Refresh 1.4.33 had a broken unused folder in `function/block/path/archived/`. Removing that folder fixed the startup error.
 
-## 9. Backups & restore
+## Backups and restoring
 
-**Automatic:** `minecraft-backup.timer` runs `backup.sh` daily at **04:00** server time, writing `backups/backup-YYYYmmdd-HHMMSS.tar.gz` (worlds + plugins + configs + server.properties/eula/ops/whitelist; BlueMap folder excluded), keeping the newest 7.
+**Automatic:** `minecraft-backup.timer` runs `backup.sh` every day at 04:00 server time. It writes `backups/backup-YYYYmmdd-HHMMSS.tar.gz` with the worlds, plugins, configs, `server.properties`, eula, ops and whitelist. BlueMap is left out. It keeps the newest 7.
 
-**Manual:** `mc backup` (can run while the server is on — it pauses saving via console, tars, then re-enables saving).
+**Manual:** run `mc backup`. It's fine to run while the server is on. It pauses saving through the console, tars everything, then turns saving back on.
 
-**Off-machine copy (important):** from your PC copy `backups/` to `D:\Backups\Minecraft-Server\<date>\` via WinSCP/SSHFS every so often. A backup on the same SSD isn't safe from theft/disk failure. Old archives already on D::
-- `amormc-backup-2026-12-25.tar` (20.65 GB) — old AMP world + 54 plugins + old backups
-- `reinstall-bundle-2026-12-25.tar.gz` (384 MB) — old client/server config bundle
-- `backup-20261225-*.tar.gz` — early fresh-world backups
+**Off-machine copy:** every so often, copy the `backups` folder to `D:\Backups\Minecraft-Server\<date>\` with WinSCP or the `M:` drive. A backup on the same SSD doesn't help if the disk dies.
 
-**Restore a world/backup:**
+Older archives already on D::
+- `amormc-backup-2026-12-25.tar` (20.65 GB): the old AMP world, 54 plugins and old backups
+- `reinstall-bundle-2026-12-25.tar.gz` (384 MB): old server and playit restore bundle
+- `backup-20261225-*.tar.gz`: early backups of the fresh world
+
+**To restore a backup:**
 
 ```bash
 mc stop
 cd /home/amormc/minecraft
-mv world world.broken-$(date +%Y%m%d-%H%M)          # keep the broken one
+mv world world.broken-$(date +%Y%m%d-%H%M)
 mv world_nether world_nether.broken-$(date +%Y%m%d-%H%M)
 mv world_the_end world_the_end.broken-$(date +%Y%m%d-%H%M)
-tar -xzf backups/backup-YYYYmmdd-HHMMSS.tar.gz -C /home/amormc/minecraft   # restores world*, plugins, server.properties, ops/whitelist...
+tar -xzf backups/backup-YYYYmmdd-HHMMSS.tar.gz -C /home/amormc/minecraft
 mc start
 mc log
 ```
 
-Check the tar list first (`tar -tzf backups/<file> | head`) — never extract a backup you haven't listed. If only a **plugin config** broke, extract just that file: `tar -xzf backups/... plugins/Essentials/config.yml -C /home/amormc/minecraft`.
+Always look at the archive first with `tar -tzf backups/<file> | head` before extracting. If you only broke one config, pull just that file: `tar -xzf backups/... plugins/Essentials/config.yml -C /home/amormc/minecraft`.
 
-## 10. Client pack & documentation upkeep
+## Docs and client pack updates
 
-- **Docs:** edit markdown files in `docs/` (or directly on GitHub → edit → commit). GitHub Pages redeploys automatically in ~1 minute. Local repo: `E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs`.
-- **Publish docs changes:**
+- The docs source is in `E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs`. Edit the markdown in `docs/`, or edit directly on GitHub.
+- To publish:
   ```powershell
   cd "E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs"
   git add .
   git commit -m "docs: what changed"
   git push
   ```
-- **Client pack changes:** update the Prism instance → rebuild `.mrpack` (Ask me, or use Prism's export / our build script) → `gh release create v1.0.1 <file>.mrpack --title "..." --notes "..."` → update the docs download/version tables + changelog.
-- **Version policy:** bump the pack's minor version whenever mods/shaders/resource packs change; document it in the [Changelog](changelog.md).
+  GitHub Pages updates in about a minute. If the markdown looks old, GitHub's cache takes a few minutes.
+- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and the changelog. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
+- Keep the versions in the docs in sync with what's actually installed.
 
-## 11. playit.gg / domain notes
+## playit.gg and the domain
 
-- Agent runs as user `amormc` via `playit.service`; login/secret is stored in `/home/amormc/.config/playit_gg/playit.toml` (backed up in the reinstall bundle — keep private).
-- Tunnels are managed at playit.gg (account for `naowx09`): `mc server` tunnel → `feetnation.playit.ooo` → `127.0.0.1:25565`; voice UDP tunnel → `listened-combustion.tun.ply.gg:15553` → `127.0.0.1:15553`.
-- **If you change the voice tunnel's domain** in playit.gg, update `plugins/voicechat/voicechat-server.properties`:
+- The agent runs as `amormc` through `playit.service`. Its login is in `/home/amormc/.config/playit_gg/playit.toml`. Keep that file private.
+- Tunnels are managed at playit.gg under the `naowx09` account. The `mc server` tunnel is `feetnation.playit.ooo` sending to `127.0.0.1:25565`. The voice UDP tunnel is `listened-combustion.tun.ply.gg:15553` sending to `127.0.0.1:15553`.
+- If you change the voice tunnel domain in playit, update `plugins/voicechat/voicechat-server.properties`:
   ```properties
   port=15553
-  voice_host=<new-host>:15553
+  voice_host=<new host>:15553
   ```
-  then `mc restart`. Minecraft tunnel changes need no server-side edits unless the local port changes.
-- Restart agent after edits: `sudo systemctl restart playit`; check `systemctl status playit --no-pager | tail -15` for the `TUNNELS` block.
-- If the agent shows offline in the dashboard: check the server's internet, `journalctl -u playit -n 40 --no-pager`, and whether the account is still the same.
+  Then run `mc restart`. Minecraft tunnel changes don't need any server edits unless the local port changes.
+- Restart the agent with `sudo systemctl restart playit` and check the TUNNELS lines in `systemctl status playit`.
 
-## 12. Security notes
+## Security
 
-- SSH uses a key on your PC (`C:\Users\nicho\.ssh\id_ed25519`) — protect it; it is the keys to the server. Don't commit it or copy it into shared folders.
-- The server password is only needed for console login and `sudo` (unless passwordless sudo is removed). You can disable SSH password auth once you're comfortable: in `/etc/ssh/sshd_config` set `PasswordAuthentication no`, then `sudo systemctl restart ssh` — **test a new key login first**.
-- `/etc/sudoers.d/90-amormc-setup` gives `amormc` NOPASSWD sudo (needed for `mc` to work without a password prompt). Delete that file if you prefer being prompted; `mc start/stop` will then ask for your password.
-- Never commit `playit.toml`, `.ssh/`, or the server password to GitHub or this docs repo. This runbook intentionally contains no secrets.
-- Keep the OS updated occasionally: `sudo apt update && sudo apt upgrade -y` then reboot (`sudo reboot`) — do it in a quiet window; the server auto-starts back up (~50 s after reboot).
+- SSH uses the key on your PC at `C:\Users\nicho\.ssh\id_ed25519`. Look after it, it's basically the keys to the server. Don't commit it or put it in shared folders.
+- You only need the server password for console login and `sudo`. Once you're comfortable, you can turn off SSH password login: set `PasswordAuthentication no` in `/etc/ssh/sshd_config`, restart ssh with `sudo systemctl restart ssh`, and test a new key login first.
+- `/etc/sudoers.d/90-amormc-setup` lets `amormc` run sudo without a password. That's what lets `mc` start and stop the server without asking. Delete it if you want to type your password each time.
+- Never put `playit.toml`, `.ssh/` or passwords on GitHub or in these docs. This page has no secrets in it, keep it that way.
+- Update the OS now and then: `sudo apt update && sudo apt upgrade -y`, then `sudo reboot` in a quiet moment. The server comes back by itself in about 50 seconds.
 
-## 13. Known quirks (not bugs)
+## Stuff that looks wrong but is normal
 
-- **Prism update checker warnings** about mods/resource packs "No valid version found": they're tagged for 26.4 on Modrinth rather than 26.4.1. Leave *Disable unavailable mods* unchecked → OK.
-- **Voice chat** logs `Incompatible version 26.4.1.build.90-beta … falling back to Spigot API compatibility mode` on this Paper beta build — voice still connects and works (verified server-side authentication).
-- **`mc status` journal warning** ("some journal files were not opened") — fixed by adding `amormc` to the `systemd-journal` group (done; log out/in after a fresh OS install).
-- **First client join with shaders** can hang ~30–60 s while chunk/shader cache warms; the log line about timing out waiting for chunks is normal.
-- **Xaero's minimap** takes `B` (new waypoint) by default; Emotecraft is bound to `J` in the pack to avoid the clash.
-- **Sleep plugin** needs `function-permission-level=3` in `server.properties` (set); otherwise its sprint-stop function logs a load error.
-- **KawaMood's Waystones** needs `enable-command-block=true` (set).
-- **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf` (set) — that downloads Mojang's client jar for rendering; the setting indicates EULA acceptance.
-- **The old 1 TB HDD is failing** (reallocated sectors + I/O errors) — it was removed from the machine. Don't put data back on it; the 128 GB SSD is healthy.
+- **Prism update warnings** about mods or resource packs having no valid version: they're tagged for 26.4, not 26.4.1. Leave Disable unavailable mods unchecked and click OK.
+- **Voice chat log** says `Incompatible version 26.4.1.build.90-beta ... falling back to Spigot API compatibility mode`. Voice still works on this beta Paper build.
+- **mc status journal warning** about not opening journal files: fixed by adding `amormc` to the `systemd-journal` group. That's already done.
+- **First join with shaders** can hang for 30 to 60 seconds while chunks and shaders load. The timeout line in the log is normal.
+- **Xaero's minimap** uses `B` for new waypoint. Emotecraft is on `J` in the client pack.
+- **Sleep** needs `function-permission-level=3` in `server.properties`. It's set.
+- **KawaMood's Waystones** needs `enable-command-block=true`. It's set.
+- **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. This just means BlueMap may download Mojang's client jar to render the map.
+- **The old 1 TB HDD is failing** (bad sectors and read errors). It's out of the machine now. Don't put data back on it. The 128 GB SSD is healthy.
 
-## 14. Rebuild from zero (disaster recovery)
+## Rebuilding from zero
 
-If the SSD/OS dies: install Debian 13 (SSH server + standard utilities, no desktop), user `amormc`, then restore from `D:\Backups\Minecraft-Server\2026-12-25\reinstall-bundle-2026-12-25.tar.gz` (contains `/home/amormc/minecraft`, `mc`, systemd units, playit files and config, SSH `authorized_keys`, sudoers file) plus `sudo apt install openjdk-25-jre-headless`. Set up `playit` (or restore `/opt/playit` + `/usr/local/bin/playit` + `~/.config/playit_gg/playit.toml`), enable `minecraft.service`, `minecraft-backup.timer`, `playit.service`, restore `server-icon.png`, done. Full old world archive (`amormc-backup-2026-12-25.tar`) is also on D:.
+If the SSD or OS dies, install Debian 13 with SSH server and standard utilities, no desktop, and make the user `amormc`. Then restore `D:\Backups\Minecraft-Server\2026-12-25\reinstall-bundle-2026-12-25.tar.gz`. It has `minecraft/`, `mc`, the systemd units, playit files and config, SSH `authorized_keys` and the sudoers file. Install `openjdk-25-jre-headless`, restore the files, enable `minecraft.service`, `minecraft-backup.timer` and `playit.service`, then start. The full old world is in `amormc-backup-2026-12-25.tar` on D: too.
 
-## 15. Quick reference: fresh Debian install checklist (what we did)
+### Quick rebuild checklist
 
-1. Debian 13.8 netinst USB (Rufus GPT/UEFI), HDD disconnected, choose interface **`enp1s0`**, hostname `amormc`, **root password blank**, user `amormc`, guided entire disk, uncheck desktop, check *SSH server* + *standard system utilities*.
-2. Install `openjdk-25-jre-headless`, `smartmontools`.
-3. Copy `minecraft/`, `mc` → `/usr/local/bin/mc`, units → `/etc/systemd/system/`, playit → `/opt/playit` + `/usr/local/bin/playit`, config → `~/.config/playit_gg/playit.toml`.
-4. `sudo systemctl daemon-reload; sudo systemctl enable --now playit minecraft minecraft-backup.timer`.
-5. Restore `~/.ssh/authorized_keys` and `/etc/sudoers.d/90-amormc-setup` (NOPASSWD), add `amormc` to `systemd-journal`.
-6. Reboot test: expect Minecraft back in ~50 s, BlueMap :8100, voice UDP 15553, playit tunnel online.
+1. Debian 13.8 netinst USB (Rufus, GPT/UEFI). Pick interface `enp1s0`, hostname `amormc`, leave root password blank, user `amormc`, guided install on the whole disk. Uncheck the desktop. Check SSH server and standard system utilities.
+2. Install `openjdk-25-jre-headless` and `smartmontools`.
+3. Copy `minecraft/` to `/home/amormc/minecraft`. Put `mc` in `/usr/local/bin/mc`. Copy the units to `/etc/systemd/system/`. Put playit in `/opt/playit` and `/usr/local/bin/playit`, and the config in `~/.config/playit_gg/playit.toml`.
+4. `sudo systemctl daemon-reload; sudo systemctl enable --now playit minecraft minecraft-backup.timer`
+5. Restore `~/.ssh/authorized_keys` and `/etc/sudoers.d/90-amormc-setup`. Add `amormc` to the `systemd-journal` group.
+6. Reboot to test. Minecraft should be up in about 50 seconds, BlueMap on 8100, voice on UDP 15553 and the playit tunnel online.

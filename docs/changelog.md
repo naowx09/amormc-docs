@@ -1,18 +1,20 @@
 # Changelog
 
-## 2026-12-25 — Fresh start (v1.0.0)
+## 26 Dec 2026
 
-- New Paper **26.4.1** server on fresh Debian 13 (SSD) — old AMP server archived
-- Plugins: EssentialsX + Chat + Spawn, GSit, AxGraves, HarvestMaster, Sleep, BlueMap, LuckPerms, Vault, Simple Voice Chat, Emotecraft, EnhancedPets, PatPat
-- Datapacks: 13 QoL packs (heads, waystones, durability ping, dynamic lights, spawn animations, Haul, Skinful, Vanilla Refresh, …)
-- Public domain **`feetnation.playit.ooo`**; voice tunnel UDP 15553
-- Client pack v1.0.0: 40 Fabric mods, 3 shader packs, 15 resource packs, configs & server pre-loaded
-- Server icon, docs site, admin runbook, daily backups (04:00, keep 7)
+- Docs got a new flat retro look.
+- Cut the docs down to a few pages. Home, Client Pack, Features & Reference, Changelog and Admin Runbook.
+- Rewrote the pages in normal person language.
 
-## 2026-12-26 — Docs
+## 25 Dec 2026
 
-- Docs simplified to Home / Client Pack / Features & Reference / Changelog / Admin Runbook; restyled for readability
+- Fresh start. New Paper 26.4.1 server on fresh Debian 13 on the SSD. The old AMP server is archived on D:.
+- Plugins: EssentialsX + Chat + Spawn, GSit, AxGraves, HarvestMaster, Sleep, BlueMap, LuckPerms, Vault, Simple Voice Chat, Emotecraft, EnhancedPets, PatPat.
+- Datapacks: 13 QoL packs (mob heads, waystones, durability ping, dynamic lights, spawn animations, Haul, Skinful, Vanilla Refresh and more).
+- Public address is `feetnation.playit.ooo`. Voice chat goes over UDP 15553.
+- Client pack v1.0.0 is out: 40 Fabric mods, 3 shader packs, 15 resource packs, configs and the server already added.
+- Added the green guy server icon, docs site, admin runbook and daily backups at 04:00 (keeps 7).
 
 ---
 
-Add a new `## YYYY-MM-DD — title` section at the top whenever the server or client pack changes.
+Add a new dated section at the top whenever something changes on the server or in the client pack.

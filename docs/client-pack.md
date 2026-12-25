@@ -1,15 +1,15 @@
 # Client Pack
 
-Optional Prism Launcher modpack for AmorMC: **Minecraft 26.4.1 + Fabric Loader 0.20.1** with 40 client mods, shader packs, resource packs and the server pre-added. Vanilla 26.4.1 works too — this only adds client-side polish.
+This is our ready-made Prism Launcher pack. It sets up Minecraft 26.4.1 with Fabric, 40 client mods, shader packs, resource packs and the server already in your list. It's optional though. Vanilla 26.4.1 still joins fine if you don't care about shaders or voice chat.
 
-## Download & install
+## How to install
 
-1. Download **`AmorMC-Client-Pack-1.0.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
-2. Prism Launcher → **Add Instance → Import** → select the `.mrpack` → confirm and wait for it to download the mods from Modrinth.
-3. Launch the instance → **Multiplayer** → `feetnation.playit.ooo` is already there.
-4. Ask `nicamoroh` to whitelist your username if you haven't yet.
+1. Grab `AmorMC-Client-Pack-1.0.0.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+2. Open Prism Launcher, click **Add Instance**, go to the **Import** tab, pick the file and confirm. Let it download everything (the mods come from Modrinth, so it needs internet).
+3. Start the instance and open **Multiplayer**. `feetnation.playit.ooo` is already in the list.
+4. If you can't join yet, ask `nicamoroh` to whitelist your username.
 
-First launch/join can take 30–60 s while shaders compile — that's normal.
+The first launch and first join can take 30 to 60 seconds while shaders compile. It's not stuck.
 
 ## Controls
 
@@ -17,24 +17,24 @@ First launch/join can take 30–60 s while shaders compile — that's normal.
 |---|---|
 | Voice chat menu / mute | `V` / `N` |
 | Emote menu | `J` |
-| World map / waypoints / new waypoint | `M` / `U` / `B` |
-| Toggle shaders / shader menu | `K` / `I` |
-| Zoom (hold) | `C` |
+| World map / waypoint list / new waypoint | `M` / `U` / `B` |
+| Toggle shaders / pick a shader pack | `K` / `I` |
+| Hold to zoom | `C` |
 
-Rebind anything in **Options → Controls → Key Binds**. Voice chat is proximity (~48 blocks); group chats are on.
+You can change any of these in **Options → Controls → Key Binds**. Voice chat is proximity based, so you'll hear people within about 48 blocks. Group chats work too.
 
-## Shaders & resource packs
+## Shaders and resource packs
 
-- **Shaders:** Options → Video Settings → **Shader Packs** → pick *Complementary Reimagined*, *Complementary Unbound* or *BSL* → Apply.
-- **Resource packs:** already enabled and sorted (Bare Bones 26.3 + add-ons, Fresh Animations, Fresh Flowers/Food/Discs/Ores/Paintings, Waystones RP and more). In Options → Resource Packs, higher = overrides lower; keep Bare Bones near the top.
+- **Shaders:** go to Options → Video Settings → **Shader Packs**, pick **Complementary Reimagined**, **Complementary Unbound** or **BSL**, then hit Apply.
+- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In Options → Resource Packs, things higher up override things below. Keep Bare Bones near the top.
 
-## Common issues
+## If something looks off
 
-| Problem | Fix |
+| Problem | What to do |
 |---|---|
-| Prism warns some mods/packs have "no valid version" | They're tagged 26.4, not 26.4.1. Leave **Disable unavailable mods** unchecked → OK. |
-| `B` opens waypoints, not emotes | Emotes are on `J` in the pack; change in Controls → Emotecraft. |
-| Voice chat shows not connected | Make sure the Simple Voice Chat mod is enabled; some networks block UDP 15553. |
-| Crash on launch | Check `instances/<instance>/minecraft/logs/latest.log`; update Java in Prism to 25; re-import the pack. |
+| Prism says some mods or packs have "no valid version" | They're tagged for 26.4, not 26.4.1. Leave **Disable unavailable mods** unchecked and click OK. |
+| `B` opens waypoints instead of emotes | Emotes are on `J` in the pack. You can change it in Controls → Emotecraft. |
+| Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
+| Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
 
-Full version lists of mods, resource packs and shaders: [Features & Reference](features.md#client-pack-contents). For pack updates see the [Changelog](changelog.md).
+Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md#client-pack-contents).
