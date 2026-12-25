@@ -1,93 +1,54 @@
-# Features & Commands
+# Features & Reference
 
-AmorMC is a survival server with lightweight QoL datapacks/plugins. Below is what changed from vanilla and the commands you'll actually use.
+## What you can do in-game
 
-## Survival essentials (EssentialsX)
-
-| Command | What it does |
+| Thing | How |
 |---|---|
-| `/sethome [name]` | Save your current location as a home |
-| `/home [name]` | Teleport to your home |
-| `/delhome [name]` | Delete a home |
-| `/tpa <player>` | Ask to teleport **to** another player |
-| `/tpahere <player>` | Ask another player to teleport **to you** |
-| `/tpaccept` / `/tpdeny` | Accept/decline a teleport request |
-| `/spawn` | Teleport to the world spawn |
-| `/back` | Return to your previous location (after teleport/death) |
-| `/afk` | Mark yourself away |
-| `/msg <player> <message>` | Private message (`/r` to reply) |
-| `/list` | Who's online |
+| Homes & teleports | `/sethome [name]`, `/home [name]`, `/delhome`, `/tpa <player>`, `/tpahere <player>`, `/tpaccept`, `/spawn`, `/back`, `/afk` |
+| Sitting | `/sit`, `/lay`, `/crawl` |
+| Death graves | Your items are saved in a grave where you died — go back and break it to collect them |
+| Waystones | Find one in a village, interact to activate it, then teleport between discovered waystones. New ones appear in newly explored chunks |
+| Crops | Right-click fully grown crops (HarvestMaster) |
+| Sleep | Sleep in a bed to skip the night (Sleep) |
+| Pets | EnhancedPets for extra pet features; right-click creatures to pet them (PatPat) |
+| Voice chat | Press `V` (mod required, included in pack). Proximity ~48 blocks, group chats on |
+| Emotes | Press `J` (mod required; only visible to modded players) |
 
-Home count limits, cooldowns and warmups are configured in `plugins/Essentials/config.yml` (admins). If a command says you don't have permission, ask an admin.
+**Datapack extras:** durability warning at 10% (`/trigger duraPing`), nether portal coords in chat, painting picker (stonecutter), extra mob/player heads, Haul bulk-moving, Skinful armor hiding, spawn animations, dynamic lights.
 
-## Sitting & poses (GSit)
+**Modpack extras:** Xaero's map, Jade block info, AppleSkin, Zoomify, shader packs, visual/sound mods (see below).
 
-- `/sit` — sit where you are (or click a stair/slab/seat)
-- `/lay` — lie down
-- `/crawl` — crawl
-- Stand up by sneaking/pressing the same key again.
-- Also works by **right-clicking** stairs, slabs, carpets or beds where supported.
+---
 
-## Death graves (AxGraves)
+## Server plugins
 
-When you die, your items are stored in a **grave** where you died instead of scattering. Return to the grave and break/interact with it to collect everything. (If you die again before collecting it, a new grave is made.)
-
-## Waystones (KawaMood's Waystones)
-
-- Waystones generate in **villages** (and are craftable late-game).
-- Walk up and **interact** to activate a waystone you've discovered.
-- Use the waystone interface to **teleport between discovered waystones** (free / XP cost depends on config; admin can adjust).
-- The **Waystones RP 2.11** resource pack (included in the modpack) makes them look right.
-- New waystones appear in newly generated chunks; existing terrain won't gain them.
-
-## Small QoL features
-
-| Feature | Source | How it works |
+| Plugin | Version | Does |
 |---|---|---|
-| **Right-click harvest** | HarvestMaster | Right-click fully grown crops to harvest and replant automatically |
-| **Sleep** | Sleep plugin | Sleep in a bed to skip the night — the plugin handles how many players need to sleep |
-| **Tree felling** | *TimberZ* — waiting for a 26.4 build | Not active yet |
-| **Rollback / grief protection** | *CoreProtect* — waiting for a 26.4 build | Not active yet |
-| **Durability Ping** | Vanilla Tweaks datapack | You get a warning sound/message when a tool drops to 10% durability (`/trigger duraPing` to configure) |
-| **Nether Portal Coords** | Vanilla Tweaks datapack | Entering a portal shows the matching coordinates in the other dimension in chat |
-| **Painting Picker** | Vanilla Tweaks datapack | Use a **stonecutter** on a painting to choose its variant |
-| **Mob heads** | More Mob Heads + All Mob Heads | Mobs drop their head rarely; `AllMobHeads` adds many more |
-| **Player head drops** | Vanilla Tweaks datapack | Killing a player drops their head with the killer's name |
-| **Haul** | Haul datapack | Move items in bulk between shulker boxes/bundles and your inventory — see the *Haul* page on Modrinth for how to use it |
-| **Skinful** | Skinful datapack | Visually hide armor pieces — see the *Skinful* page on Modrinth for the trigger/item usage |
-| **Spawn Animations** | Spawn Animations datapack | Mobs play their spawn animation when they appear |
-| **Dynamic Lights** | Dynamic Lights datapack | Holding a torch/light sources lights up the area around you |
-| **Vanilla Refresh** | Vanilla Refresh datapack | A pile of small ambience and visual vanilla tweaks |
-| **Sitting pets & petting** | PatPat | Right-click creatures to pet them (`/patpat` if configured) |
-| **Enhanced pets** | EnhancedPets | Improves taming/caring for wolves, cats and other pets — see the *EnhancedPets* page on Modrinth for its commands/features |
+| EssentialsX (+Chat, +Spawn) | 2.22.1 | Homes, TPA, spawn, warps, chat, afk |
+| GSit | 3.9.0 | `/sit`, `/lay`, `/crawl` |
+| AxGraves | 1.34.0 | Death graves |
+| HarvestMaster | 1.0.7 | Right-click harvest & replant |
+| Sleep | 4.5.2 | Sleep skip night |
+| BlueMap | 5.31-paper | Live map on port 8100 |
+| LuckPerms + Vault | 5.5.95 / 1.7.3 | Permissions + economy bridge |
+| Simple Voice Chat | 2.6.28 | Server-side voice (UDP 15553) |
+| Emotecraft | 3.6.0-b182 | Server-side emotes |
+| EnhancedPets | 1.4.1 | Pets |
+| PatPat | 1.0.1 | Petting |
 
-## Voice chat (Simple Voice Chat)
+**Pending (no 26.4 build yet):** CoreProtect (rollback/grief logging), TimberZ (tree felling), spark (profiler).
 
-- **Proximity voice** — normal speech is heard within **48 blocks**; whispering travels ~24 blocks.
-- Press `V` to open the voice chat menu (mic activation, group chats, volumes). `N` mutes/unmutes by default.
-- **Group chats** are enabled: create a group and invite players for unlimited-range chat.
-- You need the **Simple Voice Chat mod** on your client (included in the modpack). Vanilla clients can still play — they just can't hear or talk.
-- Voice goes over UDP port **15553** through playit.gg — if voice doesn't connect but the game does, tell an admin.
+## Datapacks
 
-## Emotes (Emotecraft)
+Durability Ping 1.1.20 · Nether Portal Coords 1.1.19 · Painting Picker 1.1.6 · More Mob Heads 2.21.0 · Player Head Drops 1.1.19 · All Mob Heads V12.3 · Haul 2.0.1 · KawaMood's Waystones V3.6.2 + Waystones in Villages 3.0.1 · Skinful 2.1 · Vanilla Refresh 1.4.33 · Spawn Animations 1.11.7 · Dynamic Lights 1.4.7.
 
-- Open the emote wheel with `J` (set in the modpack to avoid the `B` key conflict with Xaero's waypoint key).
-- Keys can be changed in **Options → Controls → Key Binds** (category *Emotecraft*).
-- Only players with the mod see your emotes; vanilla players just see you stand there.
-- `B` = create a new waypoint; `U` = waypoint list (Xaero's Minimap).
+## Client pack contents
 
-## Map & screen QoL (modpack only)
+**Shaders:** Complementary Reimagined r5.10.1 · Complementary Unbound r5.10.1 · BSL v10.1.10
+**Resource packs (15):** Bare Bones 26.3 · Bare Bones Better Leaves 1.5 · Fresh Animations 1.11.3 + Extensions 1.10.3 · AL's Piglins Revamped + FA 2.0 · Fresh Flowers & Plants 1.5.1 · Fresh Food 1.3.9 · Fresh Music Discs 1.5 · Fresh Ores & Ingots 1.5 · Fresh Paintings 1.2.5 · Animated Items 1.7.1 · Nautilus 3D 26.4 · Enchantment Outlines 2.0.1 · Motschen's Better Leaves 9.6 · Waystones RP 2.11
 
-- **Xaero's Minimap + World Map:** `M` world map, `U` waypoint list, `B` new waypoint, `Y` minimap settings.
-- **Jade:** shows the block/entity you're looking at at the top of the screen.
-- **Zoom:** `C` (hold) — rebind under Controls → Zoomify.
-- **Shaders:** `K` toggles them, `I` opens the shader pack selection; or use **Options → Video Settings → Shader Packs**.
-- **Chat:** player heads appear next to chat messages (Chat Heads) and chat animates in (Chat Animation).
-
-## BlueMap (web map)
-
-Open `http://192.168.68.60:8100` in a browser on the home network to see a live 3D overview of the world. It updates as chunks are explored.
-
-## Admin/owner
-
-The owner (`nicamoroh`) and moderators can use `/whitelist add <name>`, `/op`, `/kick`, `/ban`, `/time set`, etc. Ask them in chat if you need something.
+**Mods (40):**
+- *Core:* Fabric API 0.170.1+26.4.1, Mod Menu 22.0.0-rc.3, Cloth Config 26.4.173, YACL 3.9.12, Fabric Language Kotlin 1.14.4, Placeholder API 3.3.0
+- *Features:* Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
+- *Performance / graphics:* Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
+- *Visuals / QoL:* Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3

@@ -1,41 +1,31 @@
-# Welcome to AmorMC
+# AmorMC
 
-A fresh **Paper 26.4.1** survival server for friends, with the best bits of our old world rebuilt light and clean: homes and teleports, graves, waystones, pets, proximity voice chat, emotes, and a pile of small quality-of-life datapacks. Vanilla clients can join; the optional modpack adds shaders, voice chat, emotes and visual polish.
+A small survival server for friends on Minecraft Java **26.4.1** (Paper). Vanilla clients can join; the optional modpack adds shaders, proximity voice chat, emotes and visual mods.
 
-## Quick links
+## Join
 
-| What | Where |
+| | |
 |---|---|
-| **Server address (friends)** | `feetnation.playit.ooo` (or `feetnation.playit.ooo:57284`) |
-| **Same-house address** | `192.168.68.60:25565` |
-| **Client modpack** | [Download the latest release](https://github.com/naowx09/amormc-docs/releases/latest) · [import guide](client-modpack.md) |
-| **Live web map (BlueMap)** | `http://192.168.68.60:8100` (home network only for now) |
-| **Features & commands** | [Features & Commands](features.md) |
-| **Server plugins & datapacks** | [Server Plugins & Datapacks](plugins.md) |
-| **Changelog** | [Changelog](changelog.md) |
+| **Server address** | `feetnation.playit.ooo` (or `feetnation.playit.ooo:57284`) |
+| **Same house** | `192.168.68.60:25565` |
+| **Web map (home network)** | `http://192.168.68.60:8100` |
+| **Client pack** | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) · [how to install](client-pack.md) |
 
-## Current server at a glance
+1. Install **Java Edition 26.4.1** — or import our [Client Pack](client-pack.md) into Prism Launcher.
+2. Ask `nicamoroh` to **whitelist** your Minecraft username (whitelist only, real accounts only).
+3. Add the server address above and join. The world is fresh — have fun.
 
-- **Minecraft:** Java Edition **26.4.1** (the "Deep Freeze" update cycle, Dec 2026)
-- **Server software:** Paper **26.4.1** build 90 · Java 25
-- **World:** fresh survival world (started 25 Dec 2026), normal difficulty, 20 slots
-- **Access:** whitelist only, `online-mode=true` — you need to own Minecraft Java Edition
-- **Voice chat:** Simple Voice Chat (proximity, 48 blocks)
-- **Emotes:** Emotecraft
-- **Pets:** EnhancedPets + PatPat
-- **Waystones:** KawaMood's Waystones (found in villages)
+## Rules (short version)
 
-## New here?
+- Be kind. No griefing, stealing or non-consensual PvP.
+- No cheats, x-ray or duping. Visual/performance mods are fine.
+- Don't share the address publicly — friends join through the owner.
+- Report bugs or lost items to `nicamoroh` with what happened.
 
-1. Read [How to Join](join.md).
-2. Grab the [Client Modpack](client-modpack.md) if you want shaders, voice chat and emotes — or just connect with vanilla 26.4.1.
-3. Ask an admin (`nicamoroh`) to add your Minecraft username to the whitelist.
-4. Skim [Features & Commands](features.md) so you know what you can do.
+## What's on the server
 
-## For admins
-
-The [Admin Runbook](admin.md) has everything for running the box: SSH access, `mc` commands, troubleshooting flowcharts, updating Paper/plugins/datapacks, backups and restores, installing plugins yourself, security notes and known quirks.
+Survival with light QoL: homes/TPA/spawn, `/sit`, graves, pure-vanilla waystones, pets, voice chat, emotes, extra mob heads, dynamic lights and more. Full list: [Features & Reference](features.md).
 
 ---
 
-*Docs source lives in the [amormc-docs repository](https://github.com/naowx09/amormc-docs). Server icon charm courtesy of the green guy.*
+**For the owner:** see the [Admin Runbook](admin.md) for SSH, `mc` commands, troubleshooting, updates, backups and installing plugins.
