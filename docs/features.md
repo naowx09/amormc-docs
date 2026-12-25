@@ -84,3 +84,31 @@ These are in load order, top to bottom, same as the in-game Resource Packs scree
 - **Server features:** Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
 - **Performance and graphics:** Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
 - **Visuals and QoL:** Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3
+
+## 🔗 Useful resources
+
+Handy links we use all the time.
+
+### 🗺️ Map
+
+- **Live server map (BlueMap):** [amor-server.tail1bfdb8.ts.net](https://amor-server.tail1bfdb8.ts.net/)
+- **Chunk finder:** [Chunk Base](https://www.chunkbase.com/apps/)
+
+### 🏢 Building
+
+- **Step-by-step build library:** [zako Build It](https://builditapp.com/)
+- **Building guides:** [Build Guides](https://buildguides.net/explore)
+
+### 🤖 Commands
+
+- **Item IDs:** [Minecraft Item IDs](https://minecraftitemids.com/)
+- **Color codes:** [HTML Color Codes - Minecraft Color Codes](https://htmlcolorcodes.com/minecraft-color-codes/)
+- **EssentialsX commands:** [EssentialsX Info - Commands](https://essinfo.xeya.me/commands.html) (the full EssentialsX list; our [Commands](commands.md) page shows what's actually turned on here)
+- **UUID converter:** [Minecraft UUID](https://minecraftuuid.com/)
+
+### ✨ Aesthetics
+
+- **Skins:** [laby.net](https://laby.net/skins)
+- **Skin URL uploader:** [SkinsRestorer](https://skinsrestorer.net/upload)
+- **Minecraft icons:** [McIcons](https://mcicons.ccleaf.com/)
+- **Color text generator:** [MC Utils](https://mcutils.com/color-text-generator)
