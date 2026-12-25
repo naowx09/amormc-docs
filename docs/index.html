@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AmorMC Docs</title>
+  <meta name="description" content="AmorMC Minecraft server documentation: how to join, client modpack, features, plugins and admin runbook.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/server-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css">
+  <style>
+    :root { --theme-color: #f06292; }
+    .sidebar { background: #241b38; }
+    .sidebar a { color: #f3e9ff; }
+    .sidebar .app-name { color: #ffd6e4; }
+    .sidebar ul li a:hover { color: #ffb3cb; }
+    .cover { background: linear-gradient(135deg, #1b1430 0%, #4a235a 55%, #8f3a5e 100%) !important; }
+    .cover-main img { width: 112px; border-radius: 20px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+    .cover-main h1 { color: #fff; }
+    .cover-main blockquote { color: #f3e9ff; }
+    .cover-main a { color: #ffd6e4; }
+    .markdown-section { max-width: 920px; }
+    .markdown-section table { display: table; width: 100%; }
+    .markdown-section code { color: #b1004a; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.$docsify = {
+      name: 'AmorMC',
+      repo: 'naowx09/amormc-docs',
+      loadSidebar: true,
+      subMaxLevel: 2,
+      coverpage: true,
+      search: { placeholder: 'Search docs...' },
+      homepage: 'README.md'
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+</body>
+</html>
