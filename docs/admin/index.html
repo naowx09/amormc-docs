@@ -43,7 +43,10 @@
       function sectionWindowsPlugin(hook) {
         hook.doneEach(function () {
           var section = document.querySelector('.markdown-section');
-          if (!section || section.getAttribute('data-win-wrapped') === '1') { return; }
+          if (!section) { return; }
+          for (var k = 0; k < section.children.length; k++) {
+            if (section.children[k].classList && section.children[k].classList.contains('win-section')) { return; }
+          }
           var pageNav = null;
           var kids = Array.prototype.slice.call(section.children);
           for (var i = 0; i < kids.length; i++) {
@@ -67,7 +70,6 @@
             }
             current.appendChild(el);
           }
-          section.setAttribute('data-win-wrapped', '1');
         });
       }
 
