@@ -1224,71 +1224,93 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       background-size: 4px 3px;
     }
     /* =========================================================
-       DS MENU (handheld)
+       DS MENU (handheld) - grid, scanlines and NitroDS pixel font
+       Font: nitrods-font.ttf from ds.css by spiritov (MIT), see assets/fonts/nitrods-LICENSE.txt
        ========================================================= */
+    @font-face {
+      font-family: 'NitroDS';
+      src: url('fonts/nitrods-font.ttf') format('truetype');
+      font-display: swap;
+    }
     html[data-theme="ds"],
     html[data-theme="ds"] body {
-      background-color: #f1f3f8 !important;
+      background-color: #ffffff !important;
     }
     html[data-theme="ds"] body {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='1' fill='%23dfe3ee'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cg fill='%23e3e3e3'%3E%3Crect width='32' height='2'/%3E%3Crect y='4' width='32' height='2'/%3E%3Crect y='8' width='32' height='2'/%3E%3Crect y='12' width='32' height='2'/%3E%3Crect y='16' width='32' height='2'/%3E%3Crect y='20' width='32' height='2'/%3E%3Crect y='24' width='32' height='2'/%3E%3Crect y='28' width='32' height='2'/%3E%3C/g%3E%3Cg fill='%23c3c3c3'%3E%3Crect x='30' width='2' height='32'/%3E%3Crect y='30' width='32' height='2'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat;
       background-attachment: fixed;
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      color: #34405a;
+      font-family: 'NitroDS', 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #282828;
+      -webkit-font-smoothing: none;
     }
     html[data-theme="ds"] .content {
       background: transparent;
     }
     html[data-theme="ds"] ::selection {
-      background: #cfd5ff;
-      color: #1f2747;
+      background: #30baf3;
+      color: #282828;
     }
     html[data-theme="ds"] .progress .bar {
-      background: #6e79e8 !important;
+      background: #61829a !important;
+    }
+    /* LCD scanline overlay */
+    html[data-theme="ds"]::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect y='2' width='4' height='2' fill='%23000000' fill-opacity='.075'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 4px 4px;
     }
 
-    /* Rounded white card */
+    /* White content panel */
     html[data-theme="ds"] .markdown-section {
-      background: #fbfcff;
-      border: 2px solid #44506a;
-      border-radius: 18px;
-      box-shadow: inset 0 0 0 2px #ffffff, 5px 5px 0 #c3cadd;
-      color: #34405a;
-      font-size: 16px;
-      line-height: 1.7;
+      background: #ffffff;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #ffffff, 4px 4px 0 #c3c3c3;
+      color: #282828;
+      font-family: 'NitroDS', 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
     }
 
     /* Top status bar */
     html[data-theme="ds"] .markdown-section h1 {
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: 1.38rem;
-      font-weight: 700;
-      letter-spacing: .03em;
+      font-family: 'NitroDS', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: .02em;
       text-transform: uppercase;
       color: #ffffff !important;
-      background: #44506a;
+      background: #61829a;
       margin: 0 0 1.6rem;
-      padding: 12px 18px;
-      border: 2px solid #2c3548;
-      border-bottom: 2px solid #2c3548;
-      border-radius: 14px;
-      box-shadow: inset 0 0 0 2px #6b7896, 3px 3px 0 #c3cadd;
+      padding: 10px 16px;
+      border: 3px solid #3e5365;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #89a7bc, 3px 3px 0 #c3c3c3;
       display: block;
+      line-height: 1.3;
     }
     html[data-theme="ds"] .markdown-section h1::after {
       content: "■  □  ■";
       float: right;
       font-family: 'Inter', sans-serif;
-      font-size: .78rem;
+      font-size: .72rem;
       font-weight: 700;
       letter-spacing: .08em;
-      color: #ffe27a;
+      color: #f3e300;
       background: transparent;
       border: none;
       box-shadow: none;
       padding: 0;
-      margin: 2px 0 0;
+      margin: 4px 0 0;
+      text-shadow: none;
     }
     html[data-theme="ds"] .markdown-section h1 a,
     html[data-theme="ds"] .markdown-section h1 a.anchor,
@@ -1299,47 +1321,49 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       text-decoration: none !important;
     }
 
-    /* Section cards */
+    /* Section panels */
     html[data-theme="ds"] .markdown-section h2,
     html[data-theme="ds"] .markdown-section h3,
     html[data-theme="ds"] .markdown-section h4 {
-      font-family: 'Pixelify Sans', 'Inter', sans-serif;
-      color: #34405a;
-      letter-spacing: .03em;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
+      color: #282828;
+      letter-spacing: .02em;
     }
     html[data-theme="ds"] .markdown-section h2 {
       background: #ffffff;
-      border: 2px solid #44506a;
-      border-bottom: 2px solid #44506a;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #c3cadd;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #ffffff, 3px 3px 0 #c3c3c3;
       font-size: 1.32rem;
-      font-weight: 700;
       text-transform: uppercase;
-      color: #34405a;
+      color: #282828;
       margin-top: 2.1rem;
       margin-bottom: 1rem;
-      padding: 7px 14px;
+      padding: 6px 12px;
+      line-height: 1.35;
     }
     html[data-theme="ds"] .markdown-section h2::before {
       content: "";
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       margin-right: 9px;
-      background: #6e79e8;
-      border: 2px solid #44506a;
-      vertical-align: 1px;
+      background: #30baf3;
+      border: 2px solid #494949;
+      vertical-align: 0;
     }
     html[data-theme="ds"] .markdown-section h3 {
-      font-size: 1.14rem;
-      font-weight: 700;
+      font-size: 1.16rem;
       margin-top: 1.7rem;
       border-bottom: none;
+      border-left: 5px solid #61829a;
+      padding-left: 10px;
       text-transform: none;
+      line-height: 1.35;
     }
     html[data-theme="ds"] .markdown-section h4 {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       text-transform: none;
     }
     html[data-theme="ds"] .markdown-section h2 a,
@@ -1348,7 +1372,7 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     html[data-theme="ds"] .markdown-section h3 a span,
     html[data-theme="ds"] .markdown-section h4 a,
     html[data-theme="ds"] .markdown-section h4 a span {
-      color: #34405a !important;
+      color: #282828 !important;
       background: transparent !important;
       border: none !important;
       text-decoration: none !important;
@@ -1356,66 +1380,67 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
     html[data-theme="ds"] .markdown-section p,
     html[data-theme="ds"] .markdown-section li,
     html[data-theme="ds"] .markdown-section strong {
-      color: #34405a;
+      color: #282828;
     }
     html[data-theme="ds"] .markdown-section strong {
       font-weight: 700;
     }
     html[data-theme="ds"] .markdown-section a {
-      color: #2f56cf;
-      font-weight: 600;
+      color: #0059f3;
+      font-weight: 400;
       text-decoration: underline;
-      text-decoration-thickness: 1.5px;
+      text-decoration-thickness: 2px;
       text-underline-offset: 2px;
       border-bottom: none;
     }
     html[data-theme="ds"] .markdown-section a:hover {
-      color: #1f3aa3;
-      background: #e3e7ff;
+      color: #003da6;
+      background: #e3edff;
       border-bottom: none;
     }
     html[data-theme="ds"] .markdown-section hr {
       border: none;
-      border-top: 2px dashed #aab3cc;
+      border-top: 3px dashed #a2a2a2;
       box-shadow: none;
       margin: 1.9rem 0;
     }
     html[data-theme="ds"] .markdown-section blockquote {
-      background: #f3f5fd;
-      border: 2px solid #44506a;
-      border-left: 8px solid #6e79e8;
-      border-radius: 12px;
+      background: #f0f0f0;
+      border: 3px solid #494949;
+      border-left: 10px solid #61829a;
+      border-radius: 6px;
       box-shadow: none;
-      color: #34405a;
+      color: #282828;
     }
     html[data-theme="ds"] .markdown-section blockquote p {
-      color: #34405a;
+      color: #282828;
     }
     html[data-theme="ds"] .markdown-section li::marker {
-      color: #6e79e8;
+      color: #0059f3;
     }
 
     /* Code */
     html[data-theme="ds"] .markdown-section code {
-      background: #eef1fb;
-      color: #2c3550;
-      border: 1px solid #9aa5c4;
-      border-radius: 6px;
+      background: #ffffff;
+      color: #282828;
+      border: 2px solid #808080;
+      border-radius: 4px;
       box-shadow: none;
-      padding: .06em .34em;
+      padding: .04em .32em;
       font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: .84em;
       font-weight: 500;
     }
     html[data-theme="ds"] .markdown-section pre {
-      background: #333c52 !important;
-      border: 2px solid #232b3d;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #c3cadd;
+      background: #282828 !important;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #5a5a5a, 3px 3px 0 #c3c3c3;
       padding: 14px 16px;
     }
     html[data-theme="ds"] .markdown-section pre > code {
       background: transparent !important;
-      color: #f6f7ff !important;
+      color: #ffffff !important;
       border: none !important;
       padding: 0 !important;
       font-size: .88em;
@@ -1428,37 +1453,39 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      border: 2px solid #44506a;
-      border-radius: 12px;
+      border: 3px solid #494949;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 3px 3px 0 #c3cadd;
+      box-shadow: 3px 3px 0 #c3c3c3;
       margin: 1.2rem 0;
-      font-size: .95em;
+      font-size: 1rem;
       background: #ffffff;
     }
     html[data-theme="ds"] .markdown-section table th {
-      background: #44506a !important;
+      background: #61829a !important;
       color: #ffffff !important;
       border: none !important;
-      border-right: 1px solid #6b7896 !important;
+      border-right: 2px solid #89a7bc !important;
+      border-bottom: 3px solid #494949 !important;
       box-shadow: none;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: .78rem;
-      font-weight: 700;
+      font-family: 'NitroDS', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
       letter-spacing: .02em;
       text-transform: uppercase;
       text-align: left;
-      padding: 8px 12px;
+      padding: 7px 12px;
+      line-height: 1.4;
     }
     html[data-theme="ds"] .markdown-section table th:last-child {
       border-right: none !important;
     }
     html[data-theme="ds"] .markdown-section table td {
-      padding: 8px 12px;
+      padding: 7px 12px;
       border: none !important;
-      border-right: 1px solid #d5daeb !important;
-      border-bottom: 1px solid #d5daeb !important;
-      color: #34405a;
+      border-right: 2px solid #c3c3c3 !important;
+      border-bottom: 2px solid #c3c3c3 !important;
+      color: #282828;
       background: #ffffff !important;
       vertical-align: top;
     }
@@ -1469,226 +1496,240 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       border-bottom: none !important;
     }
     html[data-theme="ds"] .markdown-section table tr:nth-child(2n) td {
-      background: #f4f6fc !important;
+      background: #f5f5f5 !important;
     }
     html[data-theme="ds"] .markdown-section table tr:hover td {
-      background: #e7eaff !important;
-      color: #23305c !important;
+      background: #e3edff !important;
+      color: #282828 !important;
     }
     html[data-theme="ds"] .markdown-section table tr:hover td a {
-      color: #1f3aa3;
+      color: #003da6;
     }
     html[data-theme="ds"] .markdown-section table tr:hover td code {
-      color: #23305c;
-      border-color: #44506a;
+      color: #282828;
+      border-color: #494949;
     }
     html[data-theme="ds"] .markdown-section table tr:hover td .copy-btn {
-      color: #23305c;
+      color: #282828;
       opacity: .85;
     }
 
-    /* Sidebar */
+    /* Sidebar: DS grid with chunky tiles */
     html[data-theme="ds"] .sidebar {
-      background: #e8ebf6 !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Crect width='8' height='1' fill='%23d9deee'/%3E%3C/svg%3E");
+      background-color: #ffffff !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cg fill='%23e3e3e3'%3E%3Crect width='32' height='2'/%3E%3Crect y='4' width='32' height='2'/%3E%3Crect y='8' width='32' height='2'/%3E%3Crect y='12' width='32' height='2'/%3E%3Crect y='16' width='32' height='2'/%3E%3Crect y='20' width='32' height='2'/%3E%3Crect y='24' width='32' height='2'/%3E%3Crect y='28' width='32' height='2'/%3E%3C/g%3E%3Cg fill='%23c3c3c3'%3E%3Crect x='30' width='2' height='32'/%3E%3Crect y='30' width='32' height='2'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat;
-      border-right: 3px solid #44506a;
-      box-shadow: inset -2px 0 0 #ffffff;
+      border-right: 3px solid #494949;
+      box-shadow: none;
     }
     html[data-theme="ds"] .sidebar .app-name-link {
-      background: #ffffff;
-      color: #34405a !important;
-      border: 2px solid #44506a;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #b8c0d8;
-      font-family: 'Pixelify Sans', 'Inter', sans-serif;
+      background: #61829a;
+      color: #ffffff !important;
+      border: 3px solid #3e5365;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #89a7bc, 3px 3px 0 #c3c3c3;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
     }
     html[data-theme="ds"] .sidebar .app-name-link::after {
-      color: #34405a;
-      font-family: 'Pixelify Sans', 'Inter', sans-serif;
-      font-weight: 700;
+      color: #ffffff;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
       font-size: 1.55rem;
-      letter-spacing: .03em;
+      letter-spacing: .02em;
     }
     html[data-theme="ds"] .sidebar .app-name-link img {
-      border: 2px solid #44506a;
-      border-radius: 8px;
+      border: 2px solid #ffffff;
+      border-radius: 4px;
+      box-shadow: none;
     }
     html[data-theme="ds"] .sidebar .search input {
       background: #ffffff !important;
-      border: 2px solid #44506a !important;
-      border-radius: 10px !important;
-      box-shadow: 2px 2px 0 #b8c0d8 !important;
-      color: #2c3550 !important;
-      font-family: 'Inter', sans-serif;
-      font-size: .9rem;
-      padding: 8px 10px;
+      border: 3px solid #494949 !important;
+      border-radius: 6px !important;
+      box-shadow: inset 0 0 0 2px #e3e3e3 !important;
+      color: #282828 !important;
+      font-family: 'NitroDS', sans-serif;
+      font-size: 1.02rem;
+      padding: 7px 10px;
     }
     html[data-theme="ds"] .sidebar .search input::placeholder {
-      color: #7a839e;
+      color: #808080;
     }
     html[data-theme="ds"] .sidebar .search .results-panel {
       background: #ffffff;
-      color: #34405a;
-      border: 2px solid #44506a;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #b8c0d8;
+      color: #282828;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 #c3c3c3;
       padding: 8px;
     }
     html[data-theme="ds"] .sidebar .search .results-panel h2 {
-      font-family: 'Pixelify Sans', sans-serif;
-      color: #34405a !important;
+      font-family: 'NitroDS', sans-serif;
+      color: #282828 !important;
       border: none;
-      font-size: .95rem;
+      font-size: 1rem;
       text-transform: uppercase;
     }
     html[data-theme="ds"] .sidebar .search .results-panel .search-keyword {
-      color: #1f2747;
-      background: #ffe9a6;
+      color: #282828;
+      background: #f3e300;
       border-bottom: none;
     }
     html[data-theme="ds"] .sidebar .search .matching-post {
-      border-bottom: 1px dashed #aab3cc;
+      border-bottom: 2px dotted #a2a2a2;
     }
     html[data-theme="ds"] .sidebar .search .matching-post a {
-      color: #2f56cf !important;
+      color: #0059f3 !important;
     }
     html[data-theme="ds"] .sidebar .search .matching-post p {
-      color: #5d6784 !important;
+      color: #494949 !important;
+    }
+    html[data-theme="ds"] .sidebar ul li {
+      margin: 5px 0;
     }
     html[data-theme="ds"] .sidebar ul li a {
-      color: #34405a !important;
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      font-weight: 600;
-      font-size: .96rem;
-      padding: 7px 10px;
-      border: 2px solid transparent;
-      border-radius: 10px;
+      color: #282828 !important;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, .88);
+      border: 2px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px #ffffff, 2px 2px 0 #c3c3c3;
     }
     html[data-theme="ds"] .sidebar ul li a:hover {
-      color: #23305c !important;
-      background: #ffffff;
-      border: 2px solid #44506a;
+      color: #282828 !important;
+      background: #e3edff;
+      border: 2px solid #494949;
       text-decoration: none;
     }
     html[data-theme="ds"] .sidebar ul li.active > a {
       color: #ffffff !important;
-      font-weight: 700;
-      background: #44506a !important;
-      border: 2px solid #2c3548;
-      box-shadow: inset 0 0 0 2px #6b7896, 2px 2px 0 #b8c0d8;
+      background: #61829a !important;
+      border: 2px solid #3e5365;
+      box-shadow: inset 0 0 0 2px #89a7bc, 2px 2px 0 #c3c3c3;
       text-decoration: none;
     }
     html[data-theme="ds"] .sidebar ul ul a {
-      font-weight: 500;
-      font-size: .9rem;
-      color: #43506c !important;
+      font-weight: 400;
+      font-size: .98rem;
+      color: #282828 !important;
     }
     html[data-theme="ds"] .sidebar ul ul li.active > a {
       color: #ffffff !important;
     }
     html[data-theme="ds"] .sidebar .sidebar-toggle {
-      background: #e8ebf6 !important;
-      border-top: 2px solid #44506a;
-      border-right: 2px solid #44506a;
+      background: #ffffff !important;
+      border-top: 3px solid #494949;
+      border-right: 3px solid #494949;
     }
     html[data-theme="ds"] .sidebar .sidebar-toggle span {
-      background-color: #44506a !important;
+      background-color: #61829a !important;
     }
 
     /* Labels, theme picker and page buttons */
     html[data-theme="ds"] .nav-label {
-      color: #44506a;
-      border-bottom: 2px dashed #8e99b8;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: .7rem;
-      letter-spacing: .05em;
+      color: #3e5365;
+      background: rgba(255, 255, 255, .9);
+      border: 2px solid #494949;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
     }
     html[data-theme="ds"] .theme-picker {
-      border-top: 2px dashed #8e99b8;
+      border-top: 3px dashed #a2a2a2;
     }
     html[data-theme="ds"] .theme-picker label {
-      color: #44506a;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: .72rem;
-      letter-spacing: .04em;
+      color: #282828;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: .03em;
     }
     html[data-theme="ds"] .theme-picker select {
       background: #ffffff;
-      color: #34405a;
-      border: 2px solid #44506a;
-      border-radius: 10px;
-      box-shadow: 2px 2px 0 #b8c0d8;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: .9rem;
-      padding: 7px 8px;
+      color: #282828;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #e3e3e3, 2px 2px 0 #c3c3c3;
+      font-family: 'NitroDS', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      padding: 6px 8px;
     }
     html[data-theme="ds"] .theme-picker select option {
       background: #ffffff;
-      color: #34405a;
+      color: #282828;
     }
     html[data-theme="ds"] .page-nav {
-      border-top: 2px dashed #8e99b8;
+      border-top: 3px dashed #a2a2a2;
     }
     html[data-theme="ds"] .markdown-section a.page-btn {
       background: #ffffff;
-      color: #34405a !important;
-      border: 2px solid #44506a;
-      border-radius: 12px;
-      box-shadow: inset 0 0 0 2px #ffffff, 3px 3px 0 #b8c0d8;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: .72rem;
-      font-weight: 700;
-      line-height: 1.5;
+      color: #282828 !important;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #ffffff, 3px 3px 0 #c3c3c3;
+      font-family: 'NitroDS', sans-serif;
+      font-size: .98rem;
+      font-weight: 400;
+      line-height: 1.4;
       letter-spacing: .02em;
       text-transform: uppercase;
       text-decoration: none;
-      padding: 10px 14px;
+      padding: 9px 14px;
     }
     html[data-theme="ds"] .markdown-section a.page-btn:hover {
-      background: #e7eaff;
-      color: #1f3aa3 !important;
-      border-color: #44506a;
+      background: #e3edff;
+      color: #282828 !important;
+      border-color: #494949;
     }
     html[data-theme="ds"] .markdown-section a.page-btn.next {
-      background: #44506a;
+      background: #61829a;
       color: #ffffff !important;
-      box-shadow: inset 0 0 0 2px #6b7896, 3px 3px 0 #b8c0d8;
+      border-color: #3e5365;
+      box-shadow: inset 0 0 0 2px #89a7bc, 3px 3px 0 #c3c3c3;
     }
     html[data-theme="ds"] .markdown-section a.page-btn.next:hover {
-      background: #2f3b54;
+      background: #4f6d83;
       color: #ffffff !important;
     }
 
     /* Tooltips and copy buttons */
     html[data-theme="ds"] .markdown-section code.cmd-tip:hover {
-      background: #44506a;
+      background: #0059f3;
       color: #ffffff;
-      border-color: #2c3548;
+      border-color: #003da6;
     }
     html[data-theme="ds"] .markdown-section code.cmd-tip:hover::after {
       background: #ffffff;
-      color: #34405a;
-      border: 2px solid #44506a;
-      border-radius: 8px;
-      box-shadow: 2px 2px 0 #b8c0d8;
-      font-family: 'Inter', sans-serif;
-      font-size: .8rem;
-      font-weight: 600;
-      line-height: 1.4;
-      padding: 3px 9px;
+      color: #282828;
+      border: 3px solid #494949;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 #c3c3c3;
+      font-family: 'NitroDS', sans-serif;
+      font-size: .92rem;
+      font-weight: 400;
+      line-height: 1.35;
+      padding: 3px 8px;
     }
     html[data-theme="ds"] .markdown-section .copy-btn {
-      color: #34405a;
-      opacity: .5;
+      color: #494949;
+      opacity: .6;
     }
     html[data-theme="ds"] .markdown-section .copy-btn:hover {
-      color: #2f56cf;
+      color: #0059f3;
       opacity: 1;
     }
     html[data-theme="ds"] .markdown-section .copy-btn.copied {
-      color: #1a7f37;
+      color: #00a238;
       opacity: 1;
     }
 
@@ -1699,18 +1740,18 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       }
       html[data-theme="ds"] .markdown-section h1 {
         margin: 0 0 1.2rem;
-        padding: 10px 12px;
-        font-size: 1.02rem;
+        padding: 9px 12px;
+        font-size: 1.15rem;
       }
       html[data-theme="ds"] .markdown-section h1::after {
-        font-size: .62rem;
+        font-size: .6rem;
       }
       html[data-theme="ds"] .markdown-section h2 {
-        font-size: 1.05rem;
-        padding: 6px 12px;
+        font-size: 1.08rem;
+        padding: 6px 10px;
       }
       html[data-theme="ds"] .markdown-section table th {
-        font-size: .68rem;
+        font-size: .88rem;
         padding: 6px 8px;
       }
       html[data-theme="ds"] .markdown-section table td {

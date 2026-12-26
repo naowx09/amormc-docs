@@ -46,7 +46,7 @@ A few rules for the docs:
 - No em dashes. Use a comma or a full stop.
 - Write like a normal person. Short and casual beats long and fancy.
 - Keep the colors flat. No gradients, no pink.
-- There are four themes in `index.html`: `win95` (default), `mac` (black and white), `vhs` (VCR/VHS blue), and `ds` (DS Menu, handheld cards on pinstripes). The picker in the sidebar switches them and saves the choice in the browser.
+- There are four themes in `index.html`: `win95` (default), `mac` (black and white), `vhs` (VCR/VHS blue), and `ds` (DS Menu, 32px DS grid + scanlines with the NitroDS pixel font from ds.css, MIT, see `docs/assets/fonts/nitrods-LICENSE.txt`). The picker in the sidebar switches them and saves the choice in the browser.
 - Never commit passwords, SSH keys, `playit.toml` or other secrets.
 - When you add or change a plugin or datapack, update `features.md`. When you change the client pack or its files, update `client-pack.md` (the Pack contents section). Add a line to `CHANGELOG.md` for either.
 
