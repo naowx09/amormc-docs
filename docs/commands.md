@@ -1,8 +1,10 @@
 # 📦 Commands
 
-Copy a command from the table and paste it in chat. Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
+Copy a command from the table and paste it in chat.  
+Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
 
-Hover over any command to see where it comes from (EssentialsX, GSit, a datapack, etc). Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role. Nothing in the player sections needs op. The **Admin commands** section at the bottom is op only.
+Each section has a **Who** note that tells you if everyone can use it or if it needs the **trusted** role.  
+Nothing in the player sections needs op. The **Admin commands** section at the bottom is op only.
 
 ## 🏠 Homes and teleports
 
@@ -49,7 +51,7 @@ Hover over any command to see where it comes from (EssentialsX, GSit, a datapack
 
 ## 🎉 Fun
 
-**Who can use these:** everyone. No role needed. Use the explosive ones kindly, no blowing up people's builds!
+**Who can use these:** everyone. No role needed. Use the explosive ones only when must, don’t blow up people's builds!
 
 | Command | What it does |
 |---|---|
@@ -82,7 +84,7 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets target &lt;player&#124;mob&gt;</code> | Send all your pets after a player, or use `mob` to target the mob you're looking at |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets untarget</code> | Clear the target for all your pets |
 
-Most other pet stuff lives in the GUI: sit or stand, rename, favorite, pick a display icon and color, set passive / neutral / aggressive mode, heal with XP, revive a dead pet with a Nether Star, and batch actions when you have lots of pets. Station and target are mutually exclusive: setting a target clears the station, and stationing clears the target.
+Most other pet stuff can be controlled from the GUI: sit or stand, rename, favourite, pick a display icon and colour, set passive / neutral / aggressive mode, heal with XP. Revive a dead pet with a Nether Star. Batch actions when you have lots of pets.
 
 ## 🎒 Carrying things
 
@@ -94,7 +96,9 @@ Most other pet stuff lives in the GUI: sit or stand, rename, favorite, pick a di
 | <code class="cmd-tip" data-tip="From SimpleCarryOn">/carryon drop</code> | Put down the thing you're carrying |
 | <code class="cmd-tip" data-tip="From SimpleCarryOn, op only">/carryon reload</code> | Reload the SimpleCarryOn config (ops) |
 
-Chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, lecterns, campfires, jukeboxes, beehives, signs and banners keep their items, names and text. Beds, doors, portals, command blocks and spawners can't be picked up. Hostile mobs are op only, and carrying heavy things slows you down. If you die while carrying, you put the thing down where you died.
+Chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, lecterns, campfires, jukeboxes, beehives, signs and banners keep their items, names and text.  
+Beds, doors, portals, command blocks and spawners can't be picked up. Hostile mobs are op only.  
+Carrying heavy things slows you down. If you die while carrying, the thing will be placed where you died.
 
 ## 🧙 Trusted role
 
@@ -121,7 +125,7 @@ EssentialsX also answers to `/teleport`, `/time` and `/weather`, so those names 
 | <code class="cmd-tip" data-tip="From SkinsRestorer">/skins</code> | Open the skins GUI |
 | <code class="cmd-tip" data-tip="From SkinsRestorer">/skin url &lt;url&gt;</code> | Change your skin from a URL |
 
-You can also change your skin the normal way on [minecraft.net](https://www.minecraft.net) or in the launcher. SkinsRestorer just lets you do it from in game.
+You can also change your skin the normal way on [minecraft.net](https://www.minecraft.net/) or in the launcher. SkinsRestorer just lets you do it in-game.
 
 ## 👀 HUD and armor extras
 
@@ -176,7 +180,7 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 ### 🎯 Target selectors
 
-These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name. They only work in vanilla commands you're allowed to run, which here means the op-only ones.
+These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name.
 
 | Selector | Picks |
 |---|---|
@@ -190,7 +194,7 @@ Plain `/give`, `/kill` and `/tp` are handled by EssentialsX, which expects playe
 
 | Command | What it does |
 |---|---|
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
-| <code class="cmd-tip" data-tip="Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |
+| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
+| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
+| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
+| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |

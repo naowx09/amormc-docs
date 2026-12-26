@@ -1,6 +1,6 @@
 # 🔗 Resources
 
-Handy links we use all the time. Looking for what's on the server? That's on the [Features](features.md) page.
+Useful links you might find useful sometimes.
 
 ## 🗺️ Map
 

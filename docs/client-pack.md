@@ -1,19 +1,20 @@
 # 🎒 Client Pack
 
-The client pack is optional. It adds shaders, voice chat, emotes, a map and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1. It's made for Prism Launcher, so if you haven't set that up yet, do [Install Minecraft](install-minecraft.md) first.
+The client pack is optional but highly recommended. It adds shaders, voice chat, emotes, a map and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1.  
+It's made for Prism Launcher, so if you haven't set that up yet go to [Install Minecraft](install-minecraft.md) first.
 
 Current version: **v1.3.0** (48 mods, 21 resource packs, 3 shader packs).
 
 ## 📥 Download and import the client pack
 
-1. Download **`AmorMC-Client-Pack-1.3.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+1. Download `AmorMC-Client-Pack-1.3.0.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
-3. Give it a name (like `AmorMC`) and click **OK**. The pack already contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 48 mods (from Modrinth and CurseForge) for you, so this step needs internet. Wait for it to finish.
-4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
+3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 48 mods (from Modrinth and CurseForge) for you.
+4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. Just wait for it to load.
 
 ## 🪠 Join the server
 
-1. In game, open **Multiplayer**. `feetnation.playit.ooo` is already in the list. If it's not, click **Add Server** and enter `feetnation.playit.ooo`. Name it whatever you want.
+1. In game, open **Multiplayer**. `feetnation.playit.ooo` should already be in the list. If it's not, click **Add Server** and enter `feetnation.playit.ooo`. Name it whatever you want.
 2. Hit **Join**. If it says you're not whitelisted, ask `nicamoroh` to add your username.
 
 ## 🕹️ Controls
@@ -26,12 +27,13 @@ Current version: **v1.3.0** (48 mods, 21 resource packs, 3 shader packs).
 | Toggle shaders / pick a shader pack | `K` / `I` |
 | Hold to zoom | `C` |
 
-You can change any of these in **Options → Controls → Key Binds**. Voice chat is proximity based, so you'll hear people within about 48 blocks. Group chats work too.
+You can change any of these in **Options → Controls → Key Binds**. Voice chat is proximity based, so you'll hear people within about 48 blocks. You can make group chats too.
 
 ## ✨ Shaders and resource packs
 
 - **Shaders:** go to **Options → Video Settings → Shader Packs**, pick **Complementary Reimagined**, **Complementary Unbound** or **BSL**, then hit Apply.
-- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more). In **Options → Resource Packs**, things higher up override things below. Bare Bones stays at the bottom as the base textures, with the add-ons stacked above it. **Icons v1.14** sits at the very top. Packs that have options (Icons, Animated Items and the Fresh packs) get a settings button in the Resource Packs screen from Respackopts.
+- **Resource packs:** already turned on and sorted for you (Bare Bones 26.3 plus add-ons, Fresh Animations, the Fresh food/flower/ore/painting packs, Waystones RP and more).  
+  In **Options → Resource Packs**, things higher up override things below. Bare Bones stays at the bottom as the base textures, with the add-ons stacked above it. **Icons v1.14** sits at the very top. Packs that have options (Icons, Animated Items and the Fresh packs) have settings buttons in the Resource Packs screen from Respackopts.
 
 ## 🔧 If something looks off
 
@@ -39,7 +41,7 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 |---|---|
 | Prism says some mods or packs have "no valid version" | They're tagged for 26.4, not 26.4.1. Leave **Disable unavailable mods** unchecked and click OK. |
 | `B` opens waypoints instead of emotes | Emotes are on `J` in the pack. You can change it in Controls → Emotecraft. |
-| Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
+| Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. Otherwise use the discord voice chat. |
 | Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
 | Distant Horizons says "G1 Garbage collector detected" | It's just a heads-up that Java's default collector can cause small FPS stutters with Distant Horizons. If your game feels choppy, open Prism's instance settings, go to Java, tick **Override Java arguments**, add `-XX:+UseZGC` and give Minecraft 4 GB or more. If nothing stutters, ignore it. |
 
@@ -51,12 +53,17 @@ Everything in the current release (v1.3.0).
 
 ### Shader packs
 
-Complementary Reimagined r5.10.1, Complementary Unbound r5.10.1, BSL v10.1.10.
+```
+Complementary Reimagined r5.10.1
+Complementary Unbound r5.10.1
+BSL v10.1.10
+```
 
 ### Resource packs (21)
 
 These are in load order, top to bottom, same as the in-game Resource Packs screen. Packs higher up override the ones below them.
 
+```
 1. Icons v1.14
 2. Waystones RP 2.11
 3. Animated Items 1.7.1
@@ -78,6 +85,7 @@ These are in load order, top to bottom, same as the in-game Resource Packs scree
 19. Bare Bones Better Leaves 1.5
 20. Motschen's Better Leaves 9.6
 21. Bare Bones 26.3
+```
 
 ### Mods (48)
 
