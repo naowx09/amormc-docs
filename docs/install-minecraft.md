@@ -2,7 +2,7 @@
 
 This page gets Minecraft ready with Prism Launcher and your Microsoft account. If you also want our optional client pack (shaders, voice chat, emotes and visual upgrades), set this up first and then head to [Client Pack](client-pack.md).
 
-## 1. Get Prism Launcher
+## 1️⃣ Get Prism Launcher
 
 Prism Launcher is a free launcher that keeps your Minecraft versions, mods, resource packs and accounts in one place. It's what we use, and it makes life way easier.
 
@@ -12,7 +12,7 @@ Prism Launcher is a free launcher that keeps your Minecraft versions, mods, reso
 
 Feel free to use another launcher if you already have a favourite, but our pack is made for Prism.
 
-## 2. 💌 Link your Microsoft account
+## 2️⃣ Link your Microsoft account
 
 AmorMC runs in online-mode, so you need to own Minecraft Java and sign in with the Microsoft account that owns it. Offline accounts can't join.
 
@@ -23,11 +23,11 @@ AmorMC runs in online-mode, so you need to own Minecraft Java and sign in with t
 
 No account yet? Grab Minecraft Java Edition from [minecraft.net](https://www.minecraft.net).
 
-## 3. ☕ Let Prism handle Java
+## 3️⃣ Let Prism handle Java
 
 Prism can grab the right Java for you. Go to **Settings → Java** and make sure **Autodetect Java version** and **Auto-download Mojang Java** are both ON. It'll download Java 25 for Minecraft 26.4.1 all by itself. If you'd rather use your own Java, install Java 25 and point Prism to it.
 
-## ✅ What's next?
+## ❓ What's next?
 
 - **Just want vanilla?** Open Minecraft, go to **Multiplayer**, add `feetnation.playit.ooo` and join. (See [Start Here](README.md) if you get stuck.) If it says you're not whitelisted, ask `nicamoroh` to add your username.
 - **Want our client pack?** Head to [Client Pack](client-pack.md) to import it into Prism.

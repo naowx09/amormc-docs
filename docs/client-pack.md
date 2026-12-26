@@ -4,19 +4,19 @@ The client pack is optional. It adds shaders, voice chat, emotes, a map and a bu
 
 Current version: **v1.0.0** (40 mods, 15 resource packs, 3 shader packs).
 
-## 1. 📦 Download and import the client pack
+## 📥 Download and import the client pack
 
 1. Download **`AmorMC-Client-Pack-1.0.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
 3. Give it a name (like `AmorMC`) and click **OK**. The pack already contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 40 mods from Modrinth for you, so this step needs internet. Wait for it to finish.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
 
-## 2. ❓ Join the server
+## 🪠 Join the server
 
 1. In game, open **Multiplayer**. `feetnation.playit.ooo` is already in the list. If it's not, click **Add Server** and enter `feetnation.playit.ooo`. Name it whatever you want.
 2. Hit **Join**. If it says you're not whitelisted, ask `nicamoroh` to add your username.
 
-## 🎮 Controls
+## 🕹️ Controls
 
 | Action | Key |
 |---|---|

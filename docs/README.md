@@ -25,7 +25,7 @@ At first spawn you might get lost, that's normal! A few handy things to try:
 - Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
 - Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
 
-## Rules
+## 🔖 Rules
 
 - Be nice. No griefing, stealing, or PvP unless everyone involved is okay with it.
 - No cheats, x-ray or duping. Map mods, shaders and performance mods are fine.
