@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css">
-  <link rel="stylesheet" href="../assets/theme.css?v=win95">
+  <link rel="stylesheet" href="../assets/theme.css?v=win95b">
   <style>
     .sidebar .app-name-link::after {
       content: 'AmorMC Ops';
@@ -40,6 +40,30 @@
         var saved = localStorage.getItem('amormc-theme');
         if (saved) { document.documentElement.setAttribute('data-theme', saved); }
       } catch (e) {}
+      function sectionWindowsPlugin(hook) {
+        hook.doneEach(function () {
+          var section = document.querySelector('.markdown-section');
+          if (!section || section.getAttribute('data-win-wrapped') === '1') { return; }
+          var pageNav = null;
+          var kids = Array.prototype.slice.call(section.children);
+          for (var i = 0; i < kids.length; i++) {
+            if (kids[i].classList && kids[i].classList.contains('page-nav')) { pageNav = kids[i]; break; }
+          }
+          var current = null;
+          for (var j = 0; j < kids.length; j++) {
+            var el = kids[j];
+            if (el === pageNav) { continue; }
+            if (el.tagName === 'H1' || el.tagName === 'H2' || !current) {
+              current = document.createElement('section');
+              current.className = 'win-section';
+              section.insertBefore(current, pageNav || null);
+            }
+            current.appendChild(el);
+          }
+          section.setAttribute('data-win-wrapped', '1');
+        });
+      }
+
       function plainHeadingsPlugin(hook) {
         hook.doneEach(function () {
           var anchors = document.querySelectorAll('.markdown-section h1 > a.anchor, .markdown-section h2 > a.anchor, .markdown-section h3 > a.anchor, .markdown-section h4 > a.anchor, .markdown-section h5 > a.anchor, .markdown-section h6 > a.anchor');
@@ -87,6 +111,7 @@
               document.getElementById('theme-select').value = current;
             });
           },
+          sectionWindowsPlugin,
           plainHeadingsPlugin
         ]
       };

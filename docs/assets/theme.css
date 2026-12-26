@@ -2468,3 +2468,82 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       color: #008000;
       opacity: 1;
     }
+    /* =========================================================
+       WIN95 SECTION WINDOWS - each H1/H2 section is its own window
+       ========================================================= */
+    .win-section {
+      display: contents;
+    }
+    html[data-theme="win95"] .markdown-section {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      max-width: 960px;
+      margin: 26px auto 48px;
+    }
+    html[data-theme="win95"] .win-section {
+      display: block;
+      background: #c0c0c0;
+      border: 2px solid #000000;
+      box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 4px 4px 0 rgba(0, 0, 0, .35);
+      padding: 3px 14px 16px;
+      margin: 0 0 22px;
+    }
+    html[data-theme="win95"] .markdown-section .win-section > h1,
+    html[data-theme="win95"] .markdown-section .win-section > h2 {
+      position: relative;
+      display: block;
+      margin: 0 -11px 14px;
+      padding: 7px 86px 5px 10px;
+      background: #000080;
+      color: #ffffff !important;
+      border: none;
+      border-bottom: 2px solid #000000;
+      box-shadow: inset 1px 1px 0 #1084d0, inset -1px -1px 0 #000040;
+      font-family: 'W95FA', 'Inter', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      line-height: 1.25;
+      text-transform: none;
+      width: auto;
+    }
+    html[data-theme="win95"] .markdown-section .win-section > h1::after,
+    html[data-theme="win95"] .markdown-section .win-section > h2::after {
+      content: "▁  □  ×";
+      position: absolute;
+      right: 8px;
+      top: 5px;
+      float: none;
+      font-family: 'W95FA', 'Inter', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: #000000;
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: #ffffff #000000 #000000 #ffffff;
+      box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+      padding: 1px 6px 2px;
+      margin: 0;
+    }
+    html[data-theme="win95"] .markdown-section .win-section > h1 a,
+    html[data-theme="win95"] .markdown-section .win-section > h1 a.anchor,
+    html[data-theme="win95"] .markdown-section .win-section > h1 a span,
+    html[data-theme="win95"] .markdown-section .win-section > h2 a,
+    html[data-theme="win95"] .markdown-section .win-section > h2 a.anchor,
+    html[data-theme="win95"] .markdown-section .win-section > h2 a span {
+      color: #ffffff !important;
+      border: none !important;
+      background: transparent !important;
+      text-decoration: none !important;
+    }
+    html[data-theme="win95"] .markdown-section > .page-nav {
+      background: #c0c0c0;
+      border: 2px solid #000000;
+      box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080, 4px 4px 0 rgba(0, 0, 0, .35);
+      padding: 10px 14px;
+      margin: 0;
+      border-top: 2px solid #000000;
+    }
