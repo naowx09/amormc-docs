@@ -2,11 +2,11 @@
 
 The client pack is optional. It adds shaders, voice chat, emotes, a map and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1. It's made for Prism Launcher, so if you haven't set that up yet, do [Install Minecraft](install-minecraft.md) first.
 
-Current version: **v1.2.0** (48 mods, 21 resource packs, 3 shader packs).
+Current version: **v1.3.0** (48 mods, 21 resource packs, 3 shader packs).
 
 ## 📥 Download and import the client pack
 
-1. Download **`AmorMC-Client-Pack-1.2.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+1. Download **`AmorMC-Client-Pack-1.3.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
 3. Give it a name (like `AmorMC`) and click **OK**. The pack already contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 48 mods (from Modrinth and CurseForge) for you, so this step needs internet. Wait for it to finish.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
@@ -41,12 +41,13 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 | `B` opens waypoints instead of emotes | Emotes are on `J` in the pack. You can change it in Controls → Emotecraft. |
 | Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
 | Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
+| Distant Horizons says "G1 Garbage collector detected" | It's just a heads-up that Java's default collector can cause small FPS stutters with Distant Horizons. If your game feels choppy, open Prism's instance settings, go to Java, tick **Override Java arguments**, add `-XX:+UseZGC` and give Minecraft 4 GB or more. If nothing stutters, ignore it. |
 
 When we update the pack, the new file shows up on the releases page and the list below gets updated.
 
 ## 📦 Pack contents
 
-Everything in the current release (v1.2.0).
+Everything in the current release (v1.3.0).
 
 ### Shader packs
 

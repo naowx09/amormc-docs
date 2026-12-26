@@ -306,6 +306,15 @@ These two services give the server its public addresses. They run on their own a
 - `DiscordInviteLink` is set to the permanent invite `https://discord.gg/nwcshQEh9b` for `#feet-nation`. To revoke it, delete the invite in Discord (Server Settings → Invites) and paste a new link here.
 - Account linking: players run `/discord link` in game, then DM the 4-digit code to the Allay bot. `/discord linked` checks it and `/discord unlink` removes it. DiscordSRV's `discordsrv.player` permission is on by default for everyone; staff commands like `/discord broadcast`, `/discord reload` and `/discord debug` need `discordsrv.admin` (op only).
 
+**Carry plugin (SimpleCarryOn):**
+
+- Jar: `plugins/SimpleCarryOn-1.0.2.jar`. It's tagged up to 26.3 but loads and runs clean on Paper 26.4.1. If a future Paper update breaks it, check Modrinth for a newer build.
+- Config: `plugins/SimpleCarryOn/config.yml`, messages in `plugins/SimpleCarryOn/lang/`. After editing the config, run `mc cmd "carryon reload"` (no restart needed).
+- How it works: sneak + right-click with empty hands to pick up a block or mob, right-click a block to put it down, sneak + right-click another animal to stack it. Players can run `/carryon toggle` and `/carryon drop` (alias `/sco`).
+- Defaults: all players can carry blocks, animals and players (`simplecarryon.use`, `simplecarryon.pickup.blocks`, `simplecarryon.pickup.entities`, `simplecarryon.pickup.players`, `simplecarryon.toggle` and `simplecarryon.drop` are true by default). Hostile mobs (`simplecarryon.pickup.hostile`), bypass, reload and update messages are op only. Spawners are off in the config (`blocks.allow-spawners: false`) even though the spawner permission is true by default.
+- Carried blocks keep their inventories. Beds, doors, portals and command blocks are blacklisted. `on-death: PLACE` puts what you're carrying down where you died, and the hotbar slot is locked while carrying.
+- If carrying other players gets annoying, set `entities.pickup-players: false` and run `mc cmd "carryon reload"`. To limit carrying to a role, for example trusted: `mc cmd "lp group default permission set simplecarryon.use false"`, then give trusted `simplecarryon.use`, `simplecarryon.pickup.blocks`, `simplecarryon.pickup.entities`, `simplecarryon.toggle` and `simplecarryon.drop` with `mc cmd "lp group trusted permission set <node> true"`.
+
 ## Docs and client pack
 
 - The docs source is in `E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs`. Edit the markdown in `docs/`, or edit directly on GitHub.
@@ -361,13 +370,15 @@ Things that look wrong but are fine:
 | playit secret | `/home/amormc/.config/playit_gg/playit.toml`. Never share this file. |
 | Server icon | `/home/amormc/minecraft/server-icon.png` (64x64 PNG). Swap it, then run `mc restart`. |
 
+**Server list look:** the MOTD in `server.properties` (`motd=`) is the rainbow "Welcome to Feet Nation, may your feet always smell!" line. Each letter has its own `§x§R§R§G§G§B§B` hex color code, so it's a long line, edit it carefully and run `mc restart` after. The top line ("Feet Nation") does not come from the server; it's the server entry name in each player's `servers.dat`. In the client pack it's styled as `§d§lFeet §a§lNation`; existing players have to delete and re-add the server to see the colored name.
+
 ## Permission reference
 
 You only need this when you're making new roles or fixing "no permission" problems. Day to day, you can skip it.
 
 **Current groups:**
 
-- `default`: everyone. Has the EssentialsX player commands: `essentials.home`, `essentials.sethome`, `essentials.sethome.multiple`, `essentials.delhome`, `essentials.renamehome`, `essentials.spawn`, `essentials.back`, `essentials.back.ondeath`, `essentials.tpa`, `essentials.tpahere`, `essentials.tpaccept`, `essentials.tpdeny`, `essentials.tpacancel`, `essentials.msg`, `essentials.me`, `essentials.afk`, `essentials.list`, `essentials.ignore`, `essentials.help`. Also `patpat.pet`, `skinsrestorer.player`, and the fun commands `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`. GSit's sit/lay/crawl/bellyflop/spin and EnhancedPets' `enhancedpets.use` are default true on their own. `essentials.sethome.multiple` gives 3 homes because `sethome-multiple.default: 3` in `Essentials/config.yml`.
+- `default`: everyone. Has the EssentialsX player commands: `essentials.home`, `essentials.sethome`, `essentials.sethome.multiple`, `essentials.delhome`, `essentials.renamehome`, `essentials.spawn`, `essentials.back`, `essentials.back.ondeath`, `essentials.tpa`, `essentials.tpahere`, `essentials.tpaccept`, `essentials.tpdeny`, `essentials.tpacancel`, `essentials.msg`, `essentials.me`, `essentials.afk`, `essentials.list`, `essentials.ignore`, `essentials.help`. Also `patpat.pet`, `skinsrestorer.player`, and the fun commands `essentials.hat`, `essentials.fireball`, `essentials.fireball.*`, `essentials.lightning`, `essentials.burn`, `essentials.kittycannon`, `essentials.beezooka`. GSit's sit/lay/crawl/bellyflop/spin, EnhancedPets' `enhancedpets.use` and SimpleCarryOn's use, pickup, toggle and drop permissions are default true on their own. `essentials.sethome.multiple` gives 3 homes because `sethome-multiple.default: 3` in `Essentials/config.yml`.
 - `trusted`: `essentials.fly`, `essentials.tp`, `essentials.tphere`, `essentials.tppos`, `essentials.time`, `essentials.time.set`, `essentials.time.add`, `essentials.weather`, `minecraft.command.teleport`, `minecraft.command.time`.
 - Ops: `nicamoroh` and `fluffehwuffeh` (from `ops.json`). Ops can run every `/lp` command in chat.
 - `default` does NOT have `/fly`, `/give`, `/god`, `/gamemode` or `/kill`.

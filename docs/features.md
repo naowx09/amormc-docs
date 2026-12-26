@@ -16,6 +16,7 @@ The Waystones resource pack is already included in the client pack, so yours wil
 
 - **Graves:** when you die, your items stay in a grave where you died. Go back and break it to get them.
 - **Crops:** right-click fully grown crops to harvest and replant.
+- **Carrying things:** sneak + right-click with empty hands to pick up chests, furnaces and other blocks with their contents, plus animals and other players, then right-click to put them down. See the [Commands](commands.md) page.
 - **Sleep:** sleep in a bed to skip the night.
 - **Coords on screen:** the Coordinates HUD datapack shows your XYZ and the time above your health bar. `/trigger ch_toggle` turns it on or off.
 - **Durability warning:** you get a ping when a tool gets down to 10% durability. `/trigger duraPing` changes it.
@@ -38,6 +39,7 @@ There's one extra role, **trusted**. Ask `nicamoroh` if you want it. It gives `/
 | GSit | 3.9.0 | `/sit`, `/lay`, `/crawl`, `/bellyflop`, `/spin` |
 | AxGraves | 1.34.0 | Death graves |
 | HarvestMaster | 1.0.7 | Right-click harvest and replant |
+| SimpleCarryOn | 1.0.2 | Pick up and carry blocks with their contents, animals and players |
 | Sleep | 4.5.2 | Skip the night by sleeping |
 | BlueMap | 5.31-paper | Web map at https://amor-server.tail1bfdb8.ts.net/ |
 | LuckPerms + Vault | 5.5.95 / 1.7.3 | Roles and permissions |

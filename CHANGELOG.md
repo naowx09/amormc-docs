@@ -4,6 +4,8 @@ This file is for us, it's not part of the docs site.
 
 ## 26 Dec 2026
 
+- Installed SimpleCarryOn 1.0.2 and tested it on Paper 26.4.1. Players sneak + right-click with empty hands to pick up blocks, chests with contents, animals and players, right-click to place, and sneak + right-click another animal to stack them. Everyone can use it by default; hostile mobs and `/carryon reload` are op only, spawners are disabled. Added it to Start Here, Features, Commands and the Admin Runbook, and mirrored the public pages to Notion.
+- Server list styling: the MOTD in `server.properties` is now "Welcome to Feet Nation, may your feet always smell!" in a per-letter rainbow. The client pack's server entry name is now `§d§lFeet §a§lNation` (colored Feet Nation). Added a Client Pack FAQ row about the Distant Horizons G1 garbage collector warning and `-XX:+UseZGC`. Client pack v1.3.0 (48 mods, 21 resource packs, 3 shader packs) carries the colored server name; existing players need to re-add the server to see it.
 - Client pack v1.2.0: 48 mods, 21 resource packs, 3 shader packs. Added the Icons v1.14 resource pack at the very top of the load order, plus Respackopts 26.4.1 and LibJF 26.4.3 so Icons, Animated Items and the Fresh packs get settings buttons. Updated the Client Pack page and mirrored it to Notion.
 - Client pack v1.1.0: 46 mods, 20 resource packs, 3 shader packs. Added Profet's Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99 and Having a Blast 1.0.0 (CurseForge-only, downloaded from the CurseForge CDN on import). Updated the Client Pack page (resource pack load order, counts and mods list) and mirrored it to Notion.
 - Installed SkinsRestorer 15.12.7. `/skin`, `/skins` and `/skin url` are back.

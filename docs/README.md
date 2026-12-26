@@ -24,6 +24,7 @@ At first spawn you might get lost, that's normal! A few handy things to try:
 - Turn on the coordinates HUD with `/trigger ch_toggle`. Your XYZ and the time show above your health bar.
 - Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
 - Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
+- Sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
 
 ## 💬 Discord
 

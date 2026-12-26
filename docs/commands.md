@@ -84,6 +84,18 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 Most other pet stuff lives in the GUI: sit or stand, rename, favorite, pick a display icon and color, set passive / neutral / aggressive mode, heal with XP, revive a dead pet with a Nether Star, and batch actions when you have lots of pets. Station and target are mutually exclusive: setting a target clears the station, and stationing clears the target.
 
+## 🎒 Carrying things
+
+**Who can use these:** everyone. No role needed. SimpleCarryOn lets you pick up chests, furnaces and other blocks with their contents inside, plus animals and other players. Sneak + right-click with empty hands to pick something up, right-click a block to put it down, and sneak + right-click another animal while carrying one to stack them. You can also pick up other players, and they can hop off by sneaking.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="From SimpleCarryOn">/carryon toggle</code> | Turn carrying on or off. Alias `/sco` |
+| <code class="cmd-tip" data-tip="From SimpleCarryOn">/carryon drop</code> | Put down the thing you're carrying |
+| <code class="cmd-tip" data-tip="From SimpleCarryOn, op only">/carryon reload</code> | Reload the SimpleCarryOn config (ops) |
+
+Chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, lecterns, campfires, jukeboxes, beehives, signs and banners keep their items, names and text. Beds, doors, portals, command blocks and spawners can't be picked up. Hostile mobs are op only, and carrying heavy things slows you down. If you die while carrying, you put the thing down where you died.
+
 ## 🧙 Trusted role
 
 **Who can use these:** only players with the **trusted** role. If a command here says you don't have permission, ask `nicamoroh` to give you the role with `/lp user <your name> parent add trusted`.
@@ -129,6 +141,7 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 - **Waystones:** find one in a village, interact with it to activate it, then use it to travel to other waystones you've found. You can craft one too, see the recipe on the [Features](features.md) page.
 - **Graves:** when you die your items go into a grave. Go back and break it to get everything back.
 - **Crops:** right-click fully grown crops to harvest and replant them.
+- **Carrying things:** sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
 - **Sleep:** sleep in a bed to skip the night.
 - **Pets:** right-click creatures (or Shift + right click) to pet them. EnhancedPets adds extra pet features, see `/pets`.
 - **Voice chat:** press `V` to open the menu, `N` to mute. You need the mod (it's in the client pack). People can hear you from about 48 blocks away.
