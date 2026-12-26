@@ -1,6 +1,6 @@
 # 📥 Install Minecraft
 
-This page gets Minecraft ready with Prism Launcher and your Microsoft account.  
+This page helps you to get Minecraft ready with Prism Launcher and your Microsoft account.  
 Set this up first and then head to [Client Pack](client-pack.md).
 
 ## 1️⃣ Get Prism Launcher
@@ -9,7 +9,7 @@ Prism Launcher is a free launcher that keeps your Minecraft versions, mods, reso
 
 1. Head to [prismlauncher.org](https://prismlauncher.org/) and download it. The Windows installer (`.exe`) or the Portable version, both works. Pick whichever you like.
 2. Open it and finish the setup.
-3. If you are stuck? The official wiki is here: [Prism Launcher Wiki](https://prismlauncher.org/wiki/).
+3. If you are stuck, the official wiki is here: [Prism Launcher Wiki](https://prismlauncher.org/wiki/).
 
 Feel free to use another launcher if you already have your favourite, but our pack is made for Prism.
 
@@ -33,4 +33,4 @@ If you'd rather use your own Java, install Java 25 and point Prism to it.
 ## ❓ What's next?
 
 - **Just want boring old vanilla?** Open Minecraft, go to **Multiplayer**, add `feetnation.playit.ooo` and join. (See [AmorMC Server](README.md) if you get stuck.) If it says you're not whitelisted, ask `nicamoroh` to add your username.
-- **Want our amazing client pack?** Head to [Client Pack](client-pack.md) to download and import it into Prism.
+- **Want our amazing awesome client pack?** Head to [Client Pack](client-pack.md) to download and import it into Prism.

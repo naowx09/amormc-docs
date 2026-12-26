@@ -1,6 +1,6 @@
 # 🏠 Start Here
 
-Welcome to AmorMC! This is our little survival server for broke friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft or download our highly recommended [Client Pack](client-pack.md) if you want shaders, voice chat, emotes and a bunch of visual upgrades.
+Welcome to AmorMC! This is our little survival server for our broke friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft or download our highly recommended [Client Pack](client-pack.md) especially if you want shaders, voice chat, emotes and a bunch of resourcepacks and qol mods.
 
 ## ❓ How to join the server
 
@@ -10,13 +10,13 @@ Welcome to AmorMC! This is our little survival server for broke friends, running
 | Web map | [https://amor-server.tail1bfdb8.ts.net/](https://amor-server.tail1bfdb8.ts.net/) |
 | Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) |
 
-1. Install Minecraft Java 26.4.1. The normal minecraft launcher works or follow [Install Minecraft](install-minecraft.md) to set up Prism Launcher (recommended) and link your Microsoft account, then import the [Client Pack](client-pack.md) if you want the extras.
+1. Install Minecraft Java 26.4.1. The normal minecraft launcher works or follow [Install Minecraft](install-minecraft.md) to set up Prism Launcher (recommended) and link your Microsoft account, then import the [Client Pack](client-pack.md) if you want the whole package.
 2. Ask `nicamoroh` to whitelist your Minecraft username (if you haven’t joined before). Server is set for whitelist only so you will need to own Minecraft Java.
 3. Open **Multiplayer**, add the server address above and join. The world is brand new, so go have a look around and build whatever 😍
 
 ## 🦶 Dipping your toes
 
-At first spawn you might be lost, no worries! A few handy things to save yourself:
+At first spawn you might be lost, no worries! A few handy things to try to save yourself:
 
 - Set a home with `/sethome base`, then go back with `/home base`. `/spawn` brings you back to spawn.
 - Want to find your friends? `/tpa <name>` asks to teleport to them, and `/tpaccept` accepts their request.
