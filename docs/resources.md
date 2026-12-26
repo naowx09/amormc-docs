@@ -23,5 +23,5 @@ Handy links we use all the time. Looking for what's on the server? That's on the
 
 - **Skins:** [laby.net](https://laby.net/skins)
 - **Skin URL uploader:** [SkinsRestorer](https://skinsrestorer.net/upload)
-- **Minecraft icons:** [McIcons](https://mcicons.ccleaf.com/)
+- **Minecraft icons:** [CC Vaults](https://ccvaults.com/) (the old McIcons link redirects here now)
 - **Color text generator:** [MC Utils](https://mcutils.com/color-text-generator)
