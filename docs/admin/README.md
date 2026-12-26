@@ -294,6 +294,18 @@ These two services give the server its public addresses. They run on their own a
 - If Tailscale needs logging in again: run `sudo tailscale up --hostname=amor-server`, open the link it prints in a browser and approve.
 - At home, `http://192.168.68.60:8100` also works. The old Cloudflare tunnel was removed.
 
+**Discord bridge (DiscordSRV):**
+
+- The Discord bot is **Allay**. Its token lives in `plugins/DiscordSRV/config.yml` (`BotToken`). Keep that file private and never commit it.
+- Channels are set in the same file: `Channels: {"global": "<#feet-nation id>", "status": "<#toe-bot id>"}` and `DiscordConsoleChannelId: "<#mc-console id>"`. The server ID is not needed in the config.
+- `#feet-nation` relays chat both ways. `#toe-bot` gets the server start/stop messages. `#mc-console` mirrors the console and runs console commands.
+- Keep `#mc-console` locked down. Anyone who can send messages there can run console commands as the server. Right now only administrators can send there; the `⛏️ Mine All Day` role can view it but not send.
+- To change the config: `mc stop`, edit `plugins/DiscordSRV/config.yml`, then `mc start` (some settings work with `/discord reload`, but token and channel changes are safest with a restart).
+- After a restart, check `mc log` for `[DiscordSRV] [JDA] Login Successful!`, `Connected to WebSocket`, and `Console forwarding assigned to channel ...`.
+- Allay has Administrator in Discord for simplicity. If the token ever leaks, reset it in the Discord Developer Portal and put the new token in `BotToken`.
+- Set `DiscordInviteLink` in `config.yml` too. It still has the default fake link, so `/discord` shows a broken invite link until you paste your real server invite.
+- Account linking: players run `/discord link` in game, then DM the 4-digit code to the Allay bot. `/discord linked` checks it and `/discord unlink` removes it. DiscordSRV's `discordsrv.player` permission is on by default for everyone; staff commands like `/discord broadcast`, `/discord reload` and `/discord debug` need `discordsrv.admin` (op only).
+
 ## Docs and client pack
 
 - The docs source is in `E:\00 Nicamoroh\03 Resources\02 Games\Minecraft\AmorMC-Docs`. Edit the markdown in `docs/`, or edit directly on GitHub.
@@ -313,7 +325,7 @@ These two services give the server its public addresses. They run on their own a
 - Your SSH key is at `C:\Users\nicho\.ssh\id_ed25519`. It's basically the keys to the server. Look after it and don't put it in shared folders or the repo.
 - You only need the server password for the physical console and `sudo`. Later, you can turn off SSH password login: set `PasswordAuthentication no` in `/etc/ssh/sshd_config` and restart SSH with `sudo systemctl restart ssh`. Test a new key login first.
 - `/etc/sudoers.d/90-amormc-setup` lets `amormc` use sudo without a password. That's what lets `mc start` and `mc stop` work without asking. Delete it if you'd rather type your password each time.
-- Never put `playit.toml`, `.ssh/` or passwords on GitHub or in these docs. This page has no secrets in it, keep it that way.
+- Never put `playit.toml`, the Discord bot token, `.ssh/` or passwords on GitHub or in these docs. This page has no secrets in it, keep it that way.
 - Update the OS now and then: `sudo apt update && sudo apt upgrade -y`, then `sudo reboot` in a quiet moment. The server comes back by itself in about 50 seconds.
 
 ## Normal quirks

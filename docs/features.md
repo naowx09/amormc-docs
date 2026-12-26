@@ -23,6 +23,7 @@ The Waystones resource pack is already included in the client pack, so yours wil
 - **Voice chat:** proximity voice chat with Simple Voice Chat. You need the mod (it's in the pack). Press `V`.
 - **Emotes:** Emotecraft dances and emotes. You need the mod. Press `J`.
 - **Other datapack bits:** nether portal coords in chat, painting picker with a stonecutter, extra mob and player heads, dynamic lights, spawn animations, Haul for moving items in bulk, Skinful to hide or change how armor looks, Vanilla Refresh tweaks.
+- **Discord:** chat relay with `#feet-nation`, server start/stop updates in `#toe-bot`, and the console in `#mc-console`. See [Start Here](README.md) for linking your account.
 - **Modpack extras:** Xaero's map, Jade, AppleSkin, Zoomify, shader packs and visual/sound mods.
 
 ## 🧙 Roles
@@ -45,6 +46,7 @@ There's one extra role, **trusted**. Ask `nicamoroh` if you want it. It gives `/
 | Emotecraft | 3.6.0-b182 | Server side of emotes |
 | EnhancedPets | 1.4.1 | Pets |
 | PatPat | 1.0.1 | Petting creatures |
+| DiscordSRV | 1.30.6 | Discord chat relay, server status, console channel and account linking |
 
 Waiting for 26.4 builds: CoreProtect, TimberZ and spark. We'll add them when they update.
 

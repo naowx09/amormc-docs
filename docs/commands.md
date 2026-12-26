@@ -35,6 +35,18 @@ Hover over any command to see where it comes from (EssentialsX, GSit, a datapack
 | <code class="cmd-tip" data-tip="From EssentialsX">/ignore &lt;player&gt;</code> | Ignore someone |
 | <code class="cmd-tip" data-tip="From EssentialsX">/help</code> | Show the command list |
 
+## 💬 Discord
+
+**Who can use these:** everyone for linking and checking your link; `/discord broadcast` is op only. These are in-game commands from DiscordSRV.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="From DiscordSRV">/discord</code> | Show the Discord invite and command help |
+| <code class="cmd-tip" data-tip="From DiscordSRV">/discord link</code> | Get a 4-digit code, then DM it to the Allay bot on Discord to link your account |
+| <code class="cmd-tip" data-tip="From DiscordSRV">/discord linked</code> | See which Discord account you're linked to |
+| <code class="cmd-tip" data-tip="From DiscordSRV">/discord unlink</code> | Unlink your Discord account |
+| <code class="cmd-tip" data-tip="From DiscordSRV, op only">/discord broadcast &lt;message&gt;</code> | Send a message to the Discord chat channel (ops) |
+
 ## 🎉 Fun
 
 **Who can use these:** everyone. No role needed. Use the explosive ones kindly, no blowing up people's builds!

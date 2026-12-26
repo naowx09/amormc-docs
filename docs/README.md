@@ -25,6 +25,15 @@ At first spawn you might get lost, that's normal! A few handy things to try:
 - Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
 - Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
 
+## 💬 Discord
+
+We have a Discord server for chat, server status and console. Ask `nicamoroh` for an invite.
+
+- `#feet-nation` is linked to Minecraft chat, so messages go both ways.
+- `#toe-bot` posts when the server starts and stops.
+- `#mc-console` shows the server console and lets admins run console commands.
+- To link your accounts, run `/discord link` in game and DM the 4-digit code to the **Allay** bot on Discord. Check it with `/discord linked` or remove it with `/discord unlink`.
+
 ## 🔖 Rules
 
 - Be nice. No griefing, stealing, or PvP unless everyone involved is okay with it.
