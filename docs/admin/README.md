@@ -4,6 +4,8 @@ This is the private admin page for AmorMC. It isn't linked from the public docs.
 
 You don't need to know Linux to use this page. Most jobs are one command you can copy and paste. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
 
+The sidebar is split into four groups: **Start here** for the basics, **Players & server** for roles, tools, files, plugins and datapacks, **Upkeep** for backups, updates, fixes and security, and **Reference** for links, facts and the full permission list.
+
 ## Quick start
 
 The server is a small PC at home that runs without a monitor. You talk to it from your own PC over SSH (a text window into that PC).
