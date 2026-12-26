@@ -328,6 +328,7 @@ These two services give the server its public addresses. They run on their own a
   GitHub Pages updates in about a minute. If the site looks old, wait a couple minutes or hard refresh with Ctrl+F5.
 - **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `client-pack.md` (the Pack contents section) and `CHANGELOG.md`. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
 - Keep the versions in the docs in sync with what's actually installed.
+- **Notion mirror formatting (don't undo):** every page uses a 25/75 two-column layout with the Navigation callout, gray heading backgrounds, red inline links, the Client Pack Shader packs and Resource packs lists as code blocks, and manually fitted table widths. Notion's API cannot set page full width, table widths or column widths. When syncing content later, patch the existing blocks and tables in place instead of clearing and rebuilding a page, otherwise the tables lose their fitted widths and have to be resized by hand again.
 
 ## Security
 
