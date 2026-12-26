@@ -303,7 +303,7 @@ These two services give the server its public addresses. They run on their own a
 - To change the config: `mc stop`, edit `plugins/DiscordSRV/config.yml`, then `mc start` (some settings work with `/discord reload`, but token and channel changes are safest with a restart).
 - After a restart, check `mc log` for `[DiscordSRV] [JDA] Login Successful!`, `Connected to WebSocket`, and `Console forwarding assigned to channel ...`.
 - Allay has Administrator in Discord for simplicity. If the token ever leaks, reset it in the Discord Developer Portal and put the new token in `BotToken`.
-- Set `DiscordInviteLink` in `config.yml` too. It still has the default fake link, so `/discord` shows a broken invite link until you paste your real server invite.
+- `DiscordInviteLink` is set to the permanent invite `https://discord.gg/nwcshQEh9b` for `#feet-nation`. To revoke it, delete the invite in Discord (Server Settings → Invites) and paste a new link here.
 - Account linking: players run `/discord link` in game, then DM the 4-digit code to the Allay bot. `/discord linked` checks it and `/discord unlink` removes it. DiscordSRV's `discordsrv.player` permission is on by default for everyone; staff commands like `/discord broadcast`, `/discord reload` and `/discord debug` need `discordsrv.admin` (op only).
 
 ## Docs and client pack

@@ -27,7 +27,7 @@ At first spawn you might get lost, that's normal! A few handy things to try:
 
 ## 💬 Discord
 
-We have a Discord server for chat, server status and console. Ask `nicamoroh` for an invite.
+Join our Discord here: [discord.gg/nwcshQEh9b](https://discord.gg/nwcshQEh9b). It's for chat, server status and console.
 
 - `#feet-nation` is linked to Minecraft chat, so messages go both ways.
 - `#toe-bot` posts when the server starts and stops.
