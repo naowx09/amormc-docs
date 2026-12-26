@@ -18,16 +18,16 @@ The Waystones resource pack is already included in the client pack, so yours wil
 |---|---|
 | [Graves](https://modrinth.com/plugin/axgraves) | When you die, your items stay in a grave where you died. Break it to get them back. |
 | [Crops](https://modrinth.com/plugin/harvestmaster) | Right-click fully grown crops to harvest and replant. |
-| [Carrying things](https://modrinth.com/plugin/simplecarryon) | Sneak + right-click with empty hands to pick up chests, furnaces and other blocks with their contents, plus animals and other players. Right-click to put them down. See [Commands](commands.md). |
+| [Carrying things](https://modrinth.com/plugin/simplecarryon) | Sneak + right-click with empty hands to pick up chests, furnaces and other blocks with their contents, plus animals and other players. Right-click to put them down. See the Commands page. |
 | [Sleep](https://modrinth.com/plugin/sleep) | Sleep in a bed to skip the night. |
 | [Coords on screen](https://vanillatweaks.net/picker/datapacks/) | The Coordinates HUD datapack shows your XYZ and the time above your health bar. `/trigger ch_toggle` turns it on or off. |
 | [Durability warning](https://vanillatweaks.net/picker/datapacks/) | You get a ping when a tool gets down to 10% durability. `/trigger duraPing` changes it. |
-| [Pets](https://modrinth.com/plugin/enhancedpets) | [EnhancedPets](https://modrinth.com/plugin/enhancedpets) adds extra pet features. `/pets` or Shift + double right-click a pet opens its GUI, and you can pat creatures with [PatPat](https://modrinth.com/plugin/patpat). All the pet commands are on the [Commands](commands.md) page. |
+| [Pets](https://modrinth.com/plugin/enhancedpets) | [EnhancedPets](https://modrinth.com/plugin/enhancedpets) adds extra pet features. `/pets` or Shift + double right-click a pet opens its GUI, and you can pat creatures with [PatPat](https://modrinth.com/plugin/patpat). All the pet commands are on the Commands page. |
 | [Voice chat](https://modrinth.com/plugin/simple-voice-chat) | Proximity voice chat with [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat). You need the mod (it's in the pack). Press `V`. |
 | [Emotes](https://modrinth.com/plugin/emotecraft) | [Emotecraft](https://modrinth.com/plugin/emotecraft) dances and emotes. You need the mod. Press `J`. |
 | [Other datapack bits](https://vanillatweaks.net/picker/datapacks/) | Nether portal coords in chat, painting picker with a stonecutter, extra mob and player heads, dynamic lights, spawn animations, [Skinful](https://modrinth.com/project/skinful) to hide or change how armor looks, [Vanilla Refresh](https://modrinth.com/datapack/vanilla-refresh) tweaks. |
 | [Discord](https://modrinth.com/plugin/discordsrv) | Chat relay with `#feet-nation`, server start/stop updates in `#toe-bot`, and the console in `#mc-console`. See [Start Here](README.md) for linking your account. |
-| [Modpack extras](client-pack.md) | Xaero's map, Jade, AppleSkin, Zoomify, shader packs and visual/sound mods. |
+| Modpack extras | Xaero's map, Jade, AppleSkin, Zoomify, shader packs and visual/sound mods. |
 
 ## 🧙 Roles
 
