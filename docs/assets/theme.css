@@ -2547,3 +2547,73 @@ html[data-theme="mac"] .markdown-section .copy-btn.copied {
       margin: 0;
       border-top: 2px solid #000000;
     }
+    /* Win95 title bar: individual minimize / maximize / close boxes */
+    .win-controls {
+      display: none;
+    }
+    html[data-theme="win95"] .markdown-section .win-section > h1::after,
+    html[data-theme="win95"] .markdown-section .win-section > h2::after {
+      content: none !important;
+    }
+    html[data-theme="win95"] .markdown-section .win-section > h1,
+    html[data-theme="win95"] .markdown-section .win-section > h2 {
+      padding-right: 92px;
+    }
+    html[data-theme="win95"] .win-controls {
+      display: flex;
+      gap: 2px;
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      align-items: center;
+      pointer-events: none;
+    }
+    html[data-theme="win95"] .win-btn {
+      display: block;
+      position: relative;
+      width: 23px;
+      height: 22px;
+      box-sizing: border-box;
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: #ffffff #000000 #000000 #ffffff;
+      box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+    }
+    html[data-theme="win95"] .win-btn.win-min::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 4px;
+      height: 2px;
+      background: #000000;
+    }
+    html[data-theme="win95"] .win-btn.win-max::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 11px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #000000;
+      border-top-width: 3px;
+      box-sizing: border-box;
+    }
+    html[data-theme="win95"] .win-btn.win-close::before,
+    html[data-theme="win95"] .win-btn.win-close::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 13px;
+      height: 2px;
+      background: #000000;
+    }
+    html[data-theme="win95"] .win-btn.win-close::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    html[data-theme="win95"] .win-btn.win-close::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }

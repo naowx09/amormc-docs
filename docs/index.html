@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css">
-  <link rel="stylesheet" href="assets/theme.css?v=win95b">
+  <link rel="stylesheet" href="assets/theme.css?v=win95c">
 </head>
 <body>
   <div id="app"></div>
@@ -105,6 +105,13 @@
               current = document.createElement('section');
               current.className = 'win-section';
               section.insertBefore(current, pageNav || null);
+            }
+            if (el.tagName === 'H1' || el.tagName === 'H2') {
+              var controls = document.createElement('span');
+              controls.className = 'win-controls';
+              controls.setAttribute('aria-hidden', 'true');
+              controls.innerHTML = '<span class="win-btn win-min"></span><span class="win-btn win-max"></span><span class="win-btn win-close"></span>';
+              el.appendChild(controls);
             }
             current.appendChild(el);
           }
@@ -205,9 +212,9 @@
             });
           },
           pageNavPlugin,
-          sectionWindowsPlugin,
           copyButtonsPlugin,
-          plainHeadingsPlugin
+          plainHeadingsPlugin,
+          sectionWindowsPlugin
         ]
       };
     })();
