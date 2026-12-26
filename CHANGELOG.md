@@ -4,6 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 26 Dec 2026
 
+- Client pack v1.1.0: 46 mods, 20 resource packs, 3 shader packs. Added Profet's Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99 and Having a Blast 1.0.0 (CurseForge-only, downloaded from the CurseForge CDN on import). Updated the Client Pack page (resource pack load order, counts and mods list) and mirrored it to Notion.
 - Installed SkinsRestorer 15.12.7. `/skin`, `/skins` and `/skin url` are back.
 - Gave everyone the fun commands: `/hat`, `/fireball`, `/lightning`, `/burn`, `/kittycannon`, `/beezooka` (plus GSit's `/bellyflop` and `/spin`).
 - Docs: rewrote the pages in the friendly Feet Nation tone. Added a full Prism Launcher + Microsoft account + client pack walkthrough, the waystone crafting recipe picture from the old Notion, target selectors (`@p`, `@r`, `@a`, `@e`, `@s`), skins, weather/time and fun commands.
