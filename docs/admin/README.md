@@ -305,7 +305,7 @@ These two services give the server its public addresses. They run on their own a
   git push
   ```
   GitHub Pages updates in about a minute. If the site looks old, wait a couple minutes or hard refresh with Ctrl+F5.
-- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `features.md` and `CHANGELOG.md`. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
+- **Client pack changes:** update the Prism instance, rebuild the `.mrpack`, attach it to a new GitHub release, and update the version numbers in `client-pack.md` (the Pack contents section) and `CHANGELOG.md`. Bump the version (1.0.1, 1.1.0 and so on) every time anything in the pack changes.
 - Keep the versions in the docs in sync with what's actually installed.
 
 ## Security

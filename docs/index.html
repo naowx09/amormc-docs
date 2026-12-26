@@ -106,9 +106,11 @@
           if (old) { old.parentNode.removeChild(old); }
           var pages = [
             { file: 'README.md', hash: '#/', title: 'Start Here' },
-            { file: 'client-pack.md', hash: '#/client-pack', title: 'Install & Client Pack' },
+            { file: 'install-minecraft.md', hash: '#/install-minecraft', title: 'Install Minecraft' },
+            { file: 'client-pack.md', hash: '#/client-pack', title: 'Client Pack' },
             { file: 'commands.md', hash: '#/commands', title: 'Commands' },
-            { file: 'features.md', hash: '#/features', title: 'Features & Reference' }
+            { file: 'features.md', hash: '#/features', title: 'Features' },
+            { file: 'resources.md', hash: '#/resources', title: 'Resources' }
           ];
           var raw = location.hash.replace(/^#\/?/, '').split('?')[0];
           try { raw = decodeURIComponent(raw); } catch (e) {}

@@ -1,6 +1,6 @@
-# 🧭 Features & Reference
+# 🧭 Features
 
-Here's what's on the server besides vanilla survival, plus the versions of everything we run. Looking for commands? They're all on the [Commands](commands.md) page.
+Here's what's on the server besides vanilla survival, plus the roles, plugins and datapacks behind it. Looking for commands? They're on the [Commands](commands.md) page. Handy links? Check [Resources](resources.md).
 
 ## 🪵 Waystones
 
@@ -52,63 +52,4 @@ Waiting for 26.4 builds: CoreProtect, TimberZ and spark. We'll add them when the
 
 Coordinates HUD 1.2.20, Durability Ping 1.1.20, Nether Portal Coords 1.1.19, Painting Picker 1.1.6, More Mob Heads 2.21.0, Player Head Drops 1.1.19, All Mob Heads V12.3, Haul 2.0.1, KawaMood's Waystones V3.6.2 plus Waystones in Villages 3.0.1, Skinful 2.1, Vanilla Refresh 1.4.33, Spawn Animations 1.11.7, Dynamic Lights 1.4.7.
 
-## 📦 Client pack contents
-
-### Shader packs
-
-Complementary Reimagined r5.10.1, Complementary Unbound r5.10.1, BSL v10.1.10.
-
-### Resource packs (15)
-
-These are in load order, top to bottom, same as the in-game Resource Packs screen. Packs higher up override the ones below them.
-
-1. Animated Items 1.7.1
-2. Waystones RP 2.11
-3. Nautilus 3D 26.4
-4. Fresh Paintings 1.2.5
-5. Fresh Ores & Ingots 1.5
-6. Fresh Music Discs 1.5
-7. Fresh Food 1.3.9
-8. Fresh Flowers & Plants 1.5.1
-9. Enchantment Outlines 2.0.1
-10. Bare Bones Better Leaves 1.5
-11. Motschen's Better Leaves 9.6
-12. AL's Piglins Revamped + FA 2.0
-13. Fresh Animations Extensions 1.10.3
-14. Fresh Animations 1.11.3
-15. Bare Bones 26.3
-
-### Mods (40)
-
-- **Core stuff:** Fabric API 0.170.1+26.4.1, Mod Menu 22.0.0-rc.3, Cloth Config 26.4.173, YACL 3.9.12, Fabric Language Kotlin 1.14.4, Placeholder API 3.3.0
-- **Server features:** Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
-- **Performance and graphics:** Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
-- **Visuals and QoL:** Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3
-
-## 🔗 Useful resources
-
-Handy links we use all the time.
-
-### 🗺️ Map
-
-- **Live server map (BlueMap):** [amor-server.tail1bfdb8.ts.net](https://amor-server.tail1bfdb8.ts.net/)
-- **Chunk finder:** [Chunk Base](https://www.chunkbase.com/apps/)
-
-### 🏢 Building
-
-- **Step-by-step build library:** [zako Build It](https://builditapp.com/)
-- **Building guides:** [Build Guides](https://buildguides.net/explore)
-
-### 🤖 Commands
-
-- **Item IDs:** [Minecraft Item IDs](https://minecraftitemids.com/)
-- **Color codes:** [HTML Color Codes - Minecraft Color Codes](https://htmlcolorcodes.com/minecraft-color-codes/)
-- **EssentialsX commands:** [EssentialsX Info - Commands](https://essinfo.xeya.me/commands.html) (the full EssentialsX list; our [Commands](commands.md) page shows what's actually turned on here)
-- **UUID converter:** [Minecraft UUID](https://minecraftuuid.com/)
-
-### ✨ Aesthetics
-
-- **Skins:** [laby.net](https://laby.net/skins)
-- **Skin URL uploader:** [SkinsRestorer](https://skinsrestorer.net/upload)
-- **Minecraft icons:** [McIcons](https://mcicons.ccleaf.com/)
-- **Color text generator:** [MC Utils](https://mcutils.com/color-text-generator)
+Want the full client pack lists or handy links? They're on the [Client Pack](client-pack.md) and [Resources](resources.md) pages.

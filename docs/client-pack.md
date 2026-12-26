@@ -1,40 +1,17 @@
-# 📥 Install & Client Pack
+# 🎒 Client Pack
 
-This page walks you through installing Minecraft, linking your Microsoft account and importing our client pack. The pack is optional: vanilla Minecraft 26.4.1 can join too. It just adds shaders, voice chat, emotes, a map and a bunch of visual upgrades.
+The client pack is optional. It adds shaders, voice chat, emotes, a map and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1. It's made for Prism Launcher, so if you haven't set that up yet, do [Install Minecraft](install-minecraft.md) first.
 
-## 1. Get Prism Launcher
+Current version: **v1.0.0** (40 mods, 15 resource packs, 3 shader packs).
 
-Prism Launcher is a free launcher that keeps your Minecraft versions, mods, resource packs and accounts in one place. It's what we use, and it makes life way easier.
-
-1. Head to [prismlauncher.org](https://prismlauncher.org) and download it. The Windows installer (`.exe`) or the Portable version (just extract and run) both work. Pick whichever you like.
-2. Open it and finish the first-time setup.
-3. Stuck? The official wiki is here: [Prism Launcher Wiki](https://prismlauncher.org/wiki/).
-
-Feel free to use another launcher if you already have a favourite, but our pack is made for Prism.
-
-## 2. 💌 Link your Microsoft account
-
-AmorMC runs in online-mode, so you need to own Minecraft Java and sign in with the Microsoft account that owns it. Offline accounts can't join.
-
-1. In Prism, click **Accounts** (top-right corner) then **Manage Accounts...**
-2. Click **Add Microsoft**.
-3. A browser window opens. Sign in with your Microsoft account and click **Allow** when it asks.
-4. Go back to Prism. You should see your Minecraft username in the list. Click it to make sure it's selected.
-
-No account yet? Grab Minecraft Java Edition from [minecraft.net](https://www.minecraft.net).
-
-## 3. ☕ Let Prism handle Java
-
-Prism can grab the right Java for you. Go to **Settings → Java** and make sure **Autodetect Java version** and **Auto-download Mojang Java** are both ON. It'll download Java 25 for Minecraft 26.4.1 all by itself. If you'd rather use your own Java, install Java 25 and point Prism to it.
-
-## 4. 📦 Import the client pack
+## 1. 📦 Download and import the client pack
 
 1. Download **`AmorMC-Client-Pack-1.0.0.mrpack`** from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
 3. Give it a name (like `AmorMC`) and click **OK**. The pack already contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 40 mods from Modrinth for you, so this step needs internet. Wait for it to finish.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. It's not stuck, promise!
 
-## 5. ❓ Join the server
+## 2. ❓ Join the server
 
 1. In game, open **Multiplayer**. `feetnation.playit.ooo` is already in the list. If it's not, click **Add Server** and enter `feetnation.playit.ooo`. Name it whatever you want.
 2. Hit **Join**. If it says you're not whitelisted, ask `nicamoroh` to add your username.
@@ -65,4 +42,39 @@ You can change any of these in **Options → Controls → Key Binds**. Voice cha
 | Voice chat won't connect | Make sure the Simple Voice Chat mod is on. Some networks block UDP port 15553, so voice might not work there. |
 | Game crashes when you launch | Check `instances/<instance>/minecraft/logs/latest.log`, make sure Java 25 is selected in Prism, or just import the pack again. |
 
-Want the full list of mods, shader packs and resource packs with versions? It's at the bottom of [Features & Reference](features.md). When we update the pack, the new file shows up on the releases page.
+When we update the pack, the new file shows up on the releases page and the list below gets updated.
+
+## 📦 Pack contents
+
+Everything in the current release (v1.0.0).
+
+### Shader packs
+
+Complementary Reimagined r5.10.1, Complementary Unbound r5.10.1, BSL v10.1.10.
+
+### Resource packs (15)
+
+These are in load order, top to bottom, same as the in-game Resource Packs screen. Packs higher up override the ones below them.
+
+1. Animated Items 1.7.1
+2. Waystones RP 2.11
+3. Nautilus 3D 26.4
+4. Fresh Paintings 1.2.5
+5. Fresh Ores & Ingots 1.5
+6. Fresh Music Discs 1.5
+7. Fresh Food 1.3.9
+8. Fresh Flowers & Plants 1.5.1
+9. Enchantment Outlines 2.0.1
+10. Bare Bones Better Leaves 1.5
+11. Motschen's Better Leaves 9.6
+12. AL's Piglins Revamped + FA 2.0
+13. Fresh Animations Extensions 1.10.3
+14. Fresh Animations 1.11.3
+15. Bare Bones 26.3
+
+### Mods (40)
+
+- **Core stuff:** Fabric API 0.170.1+26.4.1, Mod Menu 22.0.0-rc.3, Cloth Config 26.4.173, YACL 3.9.12, Fabric Language Kotlin 1.14.4, Placeholder API 3.3.0
+- **Server features:** Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
+- **Performance and graphics:** Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
+- **Visuals and QoL:** Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3

@@ -11,9 +11,11 @@ Docs site for the AmorMC Minecraft server. It's built with Docsify and hosted on
 | File | Page |
 |---|---|
 | `docs/README.md` | Start Here. Join info, quick steps, rules. |
-| `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ. |
+| `docs/install-minecraft.md` | Install Minecraft. Prism Launcher, Microsoft account, Java. |
+| `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ, pack contents (shaders, resource packs, mods). |
 | `docs/commands.md` | Commands. Copy-paste tables for players and the trusted role. |
-| `docs/features.md` | Features & Reference. What's on the server, plugins, datapacks, client pack contents. |
+| `docs/features.md` | Features. What's on the server, roles, plugins, datapacks. |
+| `docs/resources.md` | Resources. Useful links (map, building, commands, aesthetics). |
 | `docs/admin/README.md` | Admin Runbook. Separate page at `/admin/`, not linked from the main docs. |
 | `docs/admin/index.html` | Docsify config for the admin page |
 | `docs/admin/_sidebar.md` | Sidebar for the admin page |
@@ -46,7 +48,7 @@ A few rules for the docs:
 - Keep the colors flat. No gradients, no pink.
 - There are three themes in `index.html`: `win95` (default), `mac` (black and white), and `vhs` (VCR/VHS blue). The picker in the sidebar switches them and saves the choice in the browser.
 - Never commit passwords, SSH keys, `playit.toml` or other secrets.
-- When you add or change a plugin, datapack, mod or pack, update `features.md` and add a line to `changelog.md`.
+- When you add or change a plugin or datapack, update `features.md`. When you change the client pack or its files, update `client-pack.md` (the Pack contents section). Add a line to `CHANGELOG.md` for either.
 
 ## Client pack releases
 

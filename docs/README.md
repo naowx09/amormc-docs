@@ -1,6 +1,6 @@
 # 🏠 Start Here
 
-Welcome to AmorMC! This is our little survival server for friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft, or grab our client pack if you want shaders, voice chat, emotes and a bunch of visual upgrades.
+Welcome to AmorMC! This is our little survival server for friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft, or grab our optional [client pack](client-pack.md) if you want shaders, voice chat, emotes and a bunch of visual upgrades.
 
 ## ❓ How to join the server
 
@@ -10,7 +10,7 @@ Welcome to AmorMC! This is our little survival server for friends, running Minec
 | Web map | https://amor-server.tail1bfdb8.ts.net/ |
 | Client pack | [Latest release](https://github.com/naowx09/amormc-docs/releases/latest) |
 
-1. Install Minecraft Java 26.4.1. The normal launcher works, or follow [Install & Client Pack](client-pack.md) to set up Prism Launcher, link your Microsoft account and import our modpack.
+1. Install Minecraft Java 26.4.1. The normal launcher works, or follow [Install Minecraft](install-minecraft.md) to set up Prism Launcher and link your Microsoft account, then import the [Client Pack](client-pack.md) if you want the extras.
 2. Ask `nicamoroh` to whitelist your Minecraft username. It's whitelist only, and you need to own Minecraft Java.
 3. Open **Multiplayer**, add the server address above and join. The world is brand new, so go have a look around!
 
@@ -32,4 +32,4 @@ At first spawn you might get lost, that's normal! A few handy things to try:
 - Keep the address to yourself. If a friend wants in, ask `nicamoroh` to add them.
 - If something breaks or you lose your stuff, message `nicamoroh` and say what happened.
 
-Want to know everything the server has? Check [Features & Reference](features.md). Have fun!
+Want to know everything the server has? Check [Features](features.md) and [Resources](resources.md). Have fun!
