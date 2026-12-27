@@ -119,7 +119,7 @@ Want to know what the client pack adds? Here's what each mod does and how to use
 
 ### 📊 My Action Bar: Enhanced
 
-Shows your coordinates, facing direction, day count, time and weather in one small bar. In this pack it sits at the top right. Press `'` to open the settings or the backtick key (the key left of `1`) to hide or show the bar. You can also open the settings from Mod Menu.
+Shows your coordinates, facing direction, day count, time and weather in one small bar. In this pack it sits at the bottom above the hotbar. It fades out when the server shows action bar messages like the day counter or durability warnings, so both can share the spot. Press `'` to open the settings or the backtick key (the key left of `1`) to hide or show the bar. You can also open the settings from Mod Menu.
 
 ### 🗺️ Xaero's Minimap
 

@@ -151,7 +151,7 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 ### 🎒 With the client pack
 
-- **My Action Bar:** your coordinates, facing, day count, time and weather show at the top right. Press `'` to open settings and the backtick key (left of `1`) to hide or show it.
+- **My Action Bar:** your coordinates, facing, day count, time and weather show at the bottom above the hotbar. It fades for server messages. Press `'` to open settings and the backtick key (left of `1`) to hide or show it.
 - **Map and waypoints:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint, and `Y` opens minimap settings.
 - **Build Buddy:** press `V` for the tool wheel, `H` to hide ghosts and `Ctrl+Z` to undo. See [Features](features.md) for more.
 - **Tidy Pockets and Mouse Tweaks:** drag and scroll items, middle-click to sort, `Z` to deposit matching items, Alt-click to lock a slot, and use the container buttons for deposit, restock and search. The hotbar also refills itself.
