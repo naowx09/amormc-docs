@@ -2,6 +2,10 @@
 
 This file is for us, it's not part of the docs site.
 
+## 27 Dec 2026
+
+- Docs: synced the latest Notion wording. Home page title is now Feet Nation (was Start Here), with the new welcome line, "Dipping your smelly toes" heading and intro, and the Feet Nation link labels on Install Minecraft and Features. Sidebar and Previous/Next labels now say Feet Nation.
+
 ## 26 Dec 2026
 
 - Docs: reworked the default **Win95 Blue** theme to match classic Windows 95: teal desktop, beveled gray windows, navy title bar with window controls, W95FA pixel font (SIL OFL, `docs/assets/fonts/w95fa-LICENSE.txt`), navy headings, sunken fields and tables, raised gray buttons and classic blue underlined links.

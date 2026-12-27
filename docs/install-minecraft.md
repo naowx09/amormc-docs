@@ -32,5 +32,5 @@ If you'd rather use your own Java, install Java 25 and point Prism to it.
 
 ## ❓ What's next?
 
-- **Just want boring old vanilla?** Open Minecraft, go to **Multiplayer**, add `feetnation.playit.ooo` and join. (See [AmorMC Server](README.md) if you get stuck.) If it says you're not whitelisted, ask `nicamoroh` to add your username.
+- **Just want boring old vanilla?** Open Minecraft, go to **Multiplayer**, add `feetnation.playit.ooo` and join. (See [Feet Nation](README.md) if you get stuck.) If it says you're not whitelisted, ask `nicamoroh` to add your username.
 - **Want our amazing awesome client pack?** Head to [Client Pack](client-pack.md) to download and import it into Prism.

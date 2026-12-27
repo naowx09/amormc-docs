@@ -1,6 +1,6 @@
 <p class="nav-label">Play</p>
 
-- [Start Here](README.md)
+- [Feet Nation](README.md)
 - [Install Minecraft](install-minecraft.md)
 - [Client Pack](client-pack.md)
 - [Commands](commands.md)

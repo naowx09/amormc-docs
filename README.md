@@ -10,7 +10,7 @@ Docs site for the AmorMC Minecraft server. It's built with Docsify and hosted on
 
 | File | Page |
 |---|---|
-| `docs/README.md` | Start Here. Join info, quick steps, rules. |
+| `docs/README.md` | Feet Nation. Home page with join info, quick steps, rules. |
 | `docs/install-minecraft.md` | Install Minecraft. Prism Launcher, Microsoft account, Java. |
 | `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ, pack contents (shaders, resource packs, mods). |
 | `docs/commands.md` | Commands. Copy-paste tables for players and the trusted role. |

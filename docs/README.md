@@ -1,6 +1,6 @@
-# 🏠 Start Here
+# 🏠 Feet Nation
 
-Welcome to AmorMC! This is our little survival server for our broke friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft or download our highly recommended [Client Pack](client-pack.md) especially if you want shaders, voice chat, emotes and a bunch of resourcepacks and qol mods.
+Welcome to Feet Nation! This is our little survival server for our broke friends, running Minecraft Java 26.4.1 on Paper. You can join with vanilla Minecraft or download our highly recommended [Client Pack](client-pack.md) especially if you want shaders, voice chat, emotes and a bunch of resourcepacks and qol mods.
 
 ## ❓ How to join the server
 
@@ -14,9 +14,9 @@ Welcome to AmorMC! This is our little survival server for our broke friends, run
 2. Ask `nicamoroh` to whitelist your Minecraft username (if you haven’t joined before). Server is set for whitelist only so you will need to own Minecraft Java.
 3. Open **Multiplayer**, add the server address above and join. The world is brand new, so go have a look around and build whatever 😍
 
-## 🦶 Dipping your toes
+## 🦶 Dipping your smelly toes
 
-At first spawn you might be lost, no worries! A few handy things to try to save yourself:
+At first spawn you might be lost, don’t cry! A few handy things to try to save yourself:
 
 - Set a home with `/sethome base`, then go back with `/home base`. `/spawn` brings you back to spawn.
 - Want to find your friends? `/tpa <name>` asks to teleport to them, and `/tpaccept` accepts their request.

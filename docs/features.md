@@ -26,7 +26,7 @@ The Waystones resource pack is already included in the client pack.
 | [Voice chat](https://modrinth.com/plugin/simple-voice-chat) | Proximity voice chat with [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat). You need the mod (it's in the pack). Press `V`. |
 | [Emotes](https://modrinth.com/plugin/emotecraft) | [Emotecraft](https://modrinth.com/plugin/emotecraft) dances and emotes. You need the mod. Press `J`. |
 | [Other datapack bits](https://vanillatweaks.net/picker/datapacks/) | Nether portal coords in chat, painting picker with a stonecutter, extra mob and player heads, dynamic lights, spawn animations, [Skinful](https://modrinth.com/project/skinful) to hide or change how armor looks, [Vanilla Refresh](https://modrinth.com/datapack/vanilla-refresh) tweaks. |
-| [Discord](https://modrinth.com/plugin/discordsrv) | Chat relay with `#feet-nation`, server start/stop updates in `#toe-bot`, and the console in `#mc-console`. See [AmorMC Server](README.md) for linking your account. |
+| [Discord](https://modrinth.com/plugin/discordsrv) | Chat relay with `#feet-nation`, server start/stop updates in `#toe-bot`, and the console in `#mc-console`. See [Feet Nation](README.md) for linking your account. |
 | Modpack extras | Xaero's map, Jade, AppleSkin, Zoomify, shader packs and visual/sound mods. |
 
 ## 🧙 Roles
