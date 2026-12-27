@@ -11,6 +11,7 @@ This file is for us, it's not part of the docs site.
 - Client pack v1.4.2: remapped Build Buddy keys to avoid clashes: `[` tool wheel, `;` show/hide ghosts, `,` / `.` undo and redo, `-` mirror, `=` paste, `\` smart pick, `F7` lessons, `F8` auto-place. Layers stay on Page Up / Page Down and remove on Delete.
 - Docs: linked every client pack mod on Features to its Modrinth or CurseForge page, linked KawaMood's Waystones and Waystones in Villages, and expanded the Pets section with how to get a pet, how to get a lead and managing pets.
 - Server: PatPat config `enabled-list` fixed from false to true so the entity list works as a pet whitelist instead of blocking the common pets. Backup saved as `config.yml.bak-20261227`.
+- Docs: put commands and keybinds on Features and Commands into tables. Kept Simple Voice Chat and Emotecraft only under What's on the server on Features, with both server plugin and client mod links, so they are not repeated under Client pack mods.
 - Docs: restructured Features into What's on the server (one section per plugin or feature, small extras grouped), Client pack mods (interactive mods get their own section, passive HUD/visual/sound mods grouped, performance and libraries grouped). Removed the old server feature and plugin tables. Added a full client mod guide and linked it from Client Pack.
 - Docs: reorganized Commands > Other things you can do into On the server and With the client pack groups. Removed the old `/trigger ch_toggle` and `/trigger ch_help` rows and updated the Home page coords note for My Action Bar.
 

@@ -187,24 +187,24 @@ Join our Discord here: [discord.gg/nwcshQEh9b](https://discord.gg/nwcshQEh9b). I
 
 ### 🎙️ Voice chat
 
-Proximity voice chat. You need the mod, which is in the client pack. People can hear you from about 48 blocks away, and you can make group chats too.
+Proximity voice chat. It needs the server plugin and the client mod, and the mod is in the client pack. People can hear you from about 48 blocks away, and you can make group chats too.
 
 | Action | Key |
 |---|---|
 | Open the voice chat menu | `V` |
 | Mute | `N` |
 
-[Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) 2.6.28
+[Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) 2.6.28 server plugin + [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) 2.6.28+26.4.1 client mod
 
 ### 🎭 Emotes
 
-Use the emote wheel to pick an emote. You need the mod, which is in the client pack.
+Use the emote wheel to pick an emote. It needs the server plugin and the client mod, and the mod is in the client pack.
 
 | Action | Key |
 |---|---|
 | Open the emote wheel | `J` |
 
-[Emotecraft](https://modrinth.com/plugin/emotecraft) 3.6.0-b182
+[Emotecraft](https://modrinth.com/plugin/emotecraft) 3.6.0-b182 server plugin + [Emotecraft](https://modrinth.com/mod/emotecraft) 3.6.0-b182 client mod
 
 ### ✨ Other server extras
 
@@ -221,7 +221,7 @@ Use the emote wheel to pick an emote. You need the mod, which is in the client p
 
 ## 🎒 Client pack mods
 
-Want to know what the client pack adds? Here's what each mod does and how to use it. Install steps and the full mod list are on the [Client Pack](client-pack.md) page.
+Want to know what the client pack adds? Here's what each mod does and how to use it. Install steps and the full mod list are on the [Client Pack](client-pack.md) page. Simple Voice Chat and Emotecraft are in the pack and need the server plugin too, so they're covered under Voice chat and Emotes above.
 
 ### 📊 My Action Bar: Enhanced
 
@@ -303,27 +303,6 @@ Hold `C` to zoom. Scroll while zoomed to change how far, and it works with the s
 | Zoom | Hold `C` (scroll while zoomed) |
 
 [Zoomify](https://modrinth.com/mod/zoomify) 2.17.2
-
-### 🎙️ Simple Voice Chat
-
-Proximity voice chat. You need the mod, which is in the pack.
-
-| Action | Key |
-|---|---|
-| Open the voice chat menu | `V` |
-| Mute | `N` |
-
-[Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) 2.6.28+26.4.1
-
-### 🕺 Emotecraft
-
-Pick an emote and dance. You need the mod, which is in the pack.
-
-| Action | Key |
-|---|---|
-| Open the emote wheel | `J` |
-
-[Emotecraft](https://modrinth.com/mod/emotecraft) 3.6.0-b182
 
 ### 👀 HUD info, visuals and ambience
 
