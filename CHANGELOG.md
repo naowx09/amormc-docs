@@ -4,6 +4,9 @@ This file is for us, it's not part of the docs site.
 
 ## 27 Dec 2026
 
+- Client pack v1.4.4: 52 mods, 26 resource packs, 3 shader packs. Added PatPat 1.3.3 by LopyMine (Fabric 26.4.1) for Shift + right-click pats, matching the server's PatPat plugin.
+- Server: replaced the standalone Jorget_ PatPat Plugin with LopyMine's PatPat Plugin 1.2.5 (packet relay; needs the PatPat client mod). Loads on Paper 26.4.1. Backups: `backups/PatPat-1.0.1.jar.bak-20261227`, `backups/PatPatPlugin-jorget-config-20261227/`. Plugin config is `plugins/PatPatPlugin/config.json`.
+- Server: SimpleCarryOn `entities.enabled` set to false (backup `plugins/SimpleCarryOn/config.yml.bak-20261227-entities`) so it only carries blocks and containers and does not clash with PatPat's Shift + right-click. Updated the Guide, Overview and Admin Runbook.
 - Discord: added `join` and `leave` channel mappings to `DiscordSRV/config.yml` pointing to `#toe-bot`, so player join/leave messages post there instead of `#feet-nation`. Backup saved as `plugins/DiscordSRV/config.yml.bak-20261227-joinleave`. Updated the docs and Admin Runbook.
 - Docs: added a playit restart section to the Admin Runbook explaining when and why to run `sudo systemctl restart playit` when the server is up locally but `feetnation.playit.ooo` times out.
 - Docs: added shutdown and power-on steps to the Admin Runbook Quick start (`mc stop`, then `sudo poweroff`, and press the power button to turn the PC back on).

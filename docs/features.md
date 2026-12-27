@@ -24,15 +24,15 @@ Right-click fully grown crops to harvest and replant them.
 
 ### 📦 Carrying things
 
-Pick up chests, furnaces and other blocks with their contents inside, plus animals and other players. See the [Guide](commands.md) for the controls and restrictions.
+Pick up chests, furnaces and other blocks with their contents inside. See the [Guide](commands.md) for the controls and restrictions.
 
 [SimpleCarryOn](https://modrinth.com/plugin/simplecarryon) 1.0.2
 
 ### 🐾 Pets
 
-EnhancedPets adds a pet GUI and pet commands. PatPat lets you pet creatures. See the [Guide](commands.md) for how to get a pet, how to get a lead and the pet commands.
+EnhancedPets adds a pet GUI and pet commands. PatPat lets you pat creatures when you have the PatPat client mod in the client pack. See the [Guide](commands.md) for how to get a pet, how to get a lead and the pet commands.
 
-[EnhancedPets](https://modrinth.com/plugin/enhancedpets) 1.4.1 + [PatPat](https://modrinth.com/plugin/patpat) 1.0.1
+[EnhancedPets](https://modrinth.com/plugin/enhancedpets) 1.4.1 + [PatPat](https://modrinth.com/plugin/patpat) 1.2.5 server plugin + [PatPat](https://modrinth.com/mod/patpat) 1.3.3 client mod
 
 ### 🏠 Homes, teleports and chat
 
@@ -136,6 +136,7 @@ What the client pack adds. Install steps and the full mod list are on the [Clien
 - [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered): echoes, muffling and reverb for sounds.
 - [3D Skin Layers](https://modrinth.com/mod/3dskinlayers): renders your outer skin layer in 3D.
 - [Not Enough Animations](https://modrinth.com/mod/not-enough-animations): improves first-person and third-person animations.
+- [PatPat](https://modrinth.com/mod/patpat): pat mobs and players with Shift + right-click, with custom animations and sounds.
 - [Shoulder Surfing Reloaded](https://modrinth.com/mod/shoulder-surfing-reloaded): over-the-shoulder third-person camera with free look and adjustable camera offsets.
 - [Armor Stand Arms](https://modrinth.com/mod/armor-stand-arms): gives armor stands arms.
 - [Chat Heads](https://modrinth.com/mod/chat-heads) and [Chat Animation](https://modrinth.com/mod/chatanimation): player heads and smooth chat animations.

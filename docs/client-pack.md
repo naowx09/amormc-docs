@@ -5,13 +5,13 @@ It's made for Prism Launcher, so if you haven't set that up yet go to [Install M
 
 Want to know what each mod does? See [Overview](features.md).
 
-Current version: **v1.4.3** (51 mods, 26 resource packs, 3 shader packs).
+Current version: **v1.4.4** (52 mods, 26 resource packs, 3 shader packs).
 
 ## 📥 Download and import the client pack
 
-1. Download `AmorMC-Client-Pack-1.4.3.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+1. Download `AmorMC-Client-Pack-1.4.4.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
-3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 51 mods (from Modrinth and CurseForge) for you.
+3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 52 mods (from Modrinth and CurseForge) for you.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. Just wait for it to load.
 
 ## 🪠 Join the server
@@ -30,6 +30,7 @@ Current version: **v1.4.3** (51 mods, 26 resource packs, 3 shader packs).
 | Build Buddy tool wheel / hide ghosts | `[` / `;` |
 | Build Buddy lessons / auto-place | `F7` / `F8` |
 | Sort inventory or container (Tidy Pockets) | Middle-click |
+| Pat a mob or player (PatPat) | Shift + right-click |
 | Shoulder Surfing third-person camera / switch shoulder / free look | `F5` / `O` / hold Left Alt |
 | Toggle shaders / pick a shader pack | `K` / `I` |
 | Hold to zoom | `C` |
@@ -56,7 +57,7 @@ When we update the pack, the new file shows up on the releases page and the list
 
 ## 📦 Pack contents
 
-Everything in the current release (v1.4.3). Want to know what each mod does? See [Overview](features.md).
+Everything in the current release (v1.4.4). Want to know what each mod does? See [Overview](features.md).
 
 ### Shader packs
 
@@ -99,9 +100,9 @@ These are in load order, top to bottom, same as the in-game Resource Packs scree
 26. Bare Bones 26.3
 ```
 
-### Mods (51)
+### Mods (52)
 
 - **Core stuff:** Fabric API 0.170.1+26.4.1, Mod Menu 22.0.0-rc.3, Cloth Config 26.4.173, YACL 3.9.12, Fabric Language Kotlin 1.14.4, Placeholder API 3.3.0, Respackopts 26.4.1, LibJF 26.4.3, Forge Config API Port 26.4.4
 - **Server features:** Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
 - **Performance and graphics:** Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
-- **Visuals and QoL:** My Action Bar: Enhanced 26.4.1.1, Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Shoulder Surfing Reloaded 5.4.1, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3, Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99, Having a Blast 1.0.0
+- **Visuals and QoL:** My Action Bar: Enhanced 26.4.1.1, Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, PatPat 1.3.3, Shoulder Surfing Reloaded 5.4.1, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3, Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99, Having a Blast 1.0.0

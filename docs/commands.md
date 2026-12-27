@@ -95,7 +95,6 @@ Use the emote wheel to pick an emote. It needs the server plugin and the client 
 | <code class="cmd-tip" data-tip="From EssentialsX">/burn &lt;player&gt; &lt;seconds&gt;</code> | Set a player on fire for a bit |
 | <code class="cmd-tip" data-tip="From EssentialsX">/kittycannon</code> | Launch an exploding kitten |
 | <code class="cmd-tip" data-tip="From EssentialsX">/beezooka</code> | Shoot an exploding bee |
-| <code class="cmd-tip" data-tip="From PatPat">/patpat</code> | Pet a mob or player |
 
 To stand up from sitting, laying or crawling, press sneak or run the command again.
 
@@ -126,7 +125,7 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 If a pet you tamed earlier is missing, click the Compass **Scan for My Pets** button in the pet GUI. Dead pets stay in the GUI and can be revived with a Nether Star in your main hand. Most other pet stuff can be controlled from the GUI: sit or stand, rename, favourite, pick a display icon and colour, set passive / neutral / aggressive mode, heal with XP and batch actions.
 
-PatPat lets you right-click creatures to pet them. Shift + right-click with empty hands is used by SimpleCarryOn to pick things up, so use a normal right-click to pet.
+PatPat lets you pat mobs and players with Shift + right-click. It needs the PatPat client mod in the client pack, and the server has the PatPat plugin to show pats to other players.
 
 **Pet commands**
 
@@ -143,15 +142,14 @@ PatPat lets you right-click creatures to pet them. Shift + right-click with empt
 
 ## 📦 Carrying things
 
-**Who can use these:** everyone. No role needed. SimpleCarryOn lets you pick up chests, furnaces and other blocks with their contents inside, plus animals and other players. You can also pick up other players, and they can hop off by sneaking.
+**Who can use these:** everyone. No role needed. SimpleCarryOn lets you pick up chests, furnaces and other blocks with their contents inside. Picking up mobs and players is turned off so it does not clash with PatPat.
 
 **How to carry things**
 
 | Action | How |
 |---|---|
-| Pick up a block or mob | Sneak + right-click with empty hands |
+| Pick up a block | Sneak + right-click with empty hands |
 | Put it down | Right-click |
-| Stack animals | Sneak + right-click another animal while carrying one |
 
 | Command | What it does |
 |---|---|
@@ -160,8 +158,8 @@ PatPat lets you right-click creatures to pet them. Shift + right-click with empt
 | <code class="cmd-tip" data-tip="From SimpleCarryOn, op only">/carryon reload</code> | Reload the SimpleCarryOn config (ops) |
 
 Chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, lecterns, campfires, jukeboxes, beehives, signs and banners keep their items, names and text.  
-Beds, doors, portals, command blocks and spawners can't be picked up. Hostile mobs are op only.  
-Carrying heavy things slows you down. If you die while carrying, the thing will be placed where you died.
+Beds, doors, portals, command blocks and spawners can't be picked up.  
+Carrying heavy blocks slows you down. If you die while carrying, the block will be placed where you died.
 
 ## 🧙 Trusted role
 
