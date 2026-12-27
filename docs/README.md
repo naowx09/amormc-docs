@@ -21,7 +21,7 @@ At first spawn you might be lost, don’t cry! A few handy things to try to save
 - Set a home with `/sethome base`, then go back with `/home base`. `/spawn` brings you back to spawn.
 - Want to find your friends? `/tpa <name>` asks to teleport to them, and `/tpaccept` accepts their request.
 - Press `T` and type `/help` for the command list, or check the [Commands](commands.md) page for everything.
-- Turn on the coordinates HUD with `/trigger ch_toggle`. Your XYZ and the time show above your health bar.
+- Your coordinates, facing, day count, time and weather show at the top right with My Action Bar (in the client pack).
 - Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
 - Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
 - Sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.

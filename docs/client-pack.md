@@ -1,15 +1,17 @@
 # 🎒 Client Pack
 
-The client pack is optional but highly recommended. It adds shaders, voice chat, emotes, a map and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1.  
+The client pack is optional but highly recommended. It adds shaders, voice chat, emotes, a map, a coordinate and day HUD, building and inventory tools and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1.  
 It's made for Prism Launcher, so if you haven't set that up yet go to [Install Minecraft](install-minecraft.md) first.
 
-Current version: **v1.3.0** (48 mods, 21 resource packs, 3 shader packs).
+Want to know what each mod does? See [Features](features.md).
+
+Current version: **v1.4.0** (49 mods, 21 resource packs, 3 shader packs).
 
 ## 📥 Download and import the client pack
 
-1. Download `AmorMC-Client-Pack-1.3.0.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+1. Download `AmorMC-Client-Pack-1.4.0.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
-3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 48 mods (from Modrinth and CurseForge) for you.
+3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 49 mods (from Modrinth and CurseForge) for you.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. Just wait for it to load.
 
 ## 🪠 Join the server
@@ -23,7 +25,10 @@ Current version: **v1.3.0** (48 mods, 21 resource packs, 3 shader packs).
 |---|---|
 | Voice chat menu / mute | `V` / `N` |
 | Emote menu | `J` |
-| World map / waypoint list / new waypoint | `M` / `U` / `B` |
+| World map / waypoint list / new waypoint / minimap settings | `M` / `U` / `B` / `Y` |
+| My Action Bar settings / hide or show | `'` / backtick key (left of `1`) |
+| Build Buddy tool wheel / hide ghosts | `V` / `H` |
+| Sort inventory or container (Tidy Pockets) | Middle-click |
 | Toggle shaders / pick a shader pack | `K` / `I` |
 | Hold to zoom | `C` |
 
@@ -49,7 +54,7 @@ When we update the pack, the new file shows up on the releases page and the list
 
 ## 📦 Pack contents
 
-Everything in the current release (v1.3.0).
+Everything in the current release (v1.4.0). Want to know what each mod does? See [Features](features.md).
 
 ### Shader packs
 
@@ -87,9 +92,9 @@ These are in load order, top to bottom, same as the in-game Resource Packs scree
 21. Bare Bones 26.3
 ```
 
-### Mods (48)
+### Mods (49)
 
 - **Core stuff:** Fabric API 0.170.1+26.4.1, Mod Menu 22.0.0-rc.3, Cloth Config 26.4.173, YACL 3.9.12, Fabric Language Kotlin 1.14.4, Placeholder API 3.3.0, Respackopts 26.4.1, LibJF 26.4.3
 - **Server features:** Simple Voice Chat 2.6.28+26.4.1, Emotecraft 3.6.0-b182, Player Animation Library 1.3.1
 - **Performance and graphics:** Sodium 0.9.4, Iris 1.12.5, Sodium Extra 0.9.10, Reese's Sodium Options 2.2.9, Lithium 0.27.1, FerriteCore 9.0.0, EntityCulling 1.12.3, ImmediatelyFast 1.18.1, BadOptimizations 3.0.2, Dynamic FPS 3.11.11, Distant Horizons 3.5.0
-- **Visuals and QoL:** Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3, Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99, Having a Blast 1.0.0
+- **Visuals and QoL:** My Action Bar: Enhanced 26.4.1.1, Xaero's Minimap 26.6.4, Xaero's World Map 1.47.5, Jade 26.4.3, AppleSkin 3.0.10, Zoomify 2.17.2, Mouse Tweaks 2.32, Continuity 3.0.1, Entity Model Features 3.3.16, Entity Texture Features 7.2.10, LambDynamicLights 4.14.1, Sound Physics Remastered 1.5.5, Presence Footsteps 1.15.0, Visuality 0.8.0, Particle Rain 4.0.5, Cool Rain 1.4.0, 3D Skin Layers 1.12.0, Not Enough Animations 1.12.8, Chat Heads 1.3.5, Chat Animation 1.3.7, Armor Stand Arms 2.7.3, Snappy Blocks 1.1.1, Tidy Pockets 1.4.2, Let it Snow! 0.1.7, Popping Leaves 0.2.1, Build Buddy 0.0.99, Having a Blast 1.0.0

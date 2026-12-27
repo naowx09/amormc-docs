@@ -348,7 +348,9 @@ Things that look wrong but are fine:
 - **Voice chat log** says `Incompatible version 26.4.1.build.90-beta ... falling back to Spigot API compatibility mode`. Voice still works on this beta Paper build.
 - **`mc status` journal warning:** already fixed by adding `amormc` to the `systemd-journal` group.
 - **First join with shaders** can take 30 to 60 seconds while chunks and shaders load. The timeout line in the log is normal.
-- **Xaero's minimap** uses `B` for a new waypoint. Emotecraft is on `J` in the client pack.
+- **Xaero's minimap** uses `B` for a new waypoint. Emotecraft is on `J` in the client pack, and My Action Bar settings are on `'`.
+- **Coordinates HUD datapack is disabled.** It wrote to the action bar every tick and hid the Vanilla Refresh day counter, Durability Ping and other action bar messages. Leave it disabled. The client pack shows coords, facing, day count, time and weather with My Action Bar instead.
+- **Build Buddy Help uses `J`**, which is also the emote wheel in the client pack. Use the Help button in the Build Buddy wheel or rebind it in Controls.
 - **Sleep** needs `function-permission-level=3` in `server.properties`. It's set.
 - **KawaMood's Waystones** needs `enable-command-block=true`. It's set.
 - **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. It just means BlueMap may download Mojang's client jar to draw the map.

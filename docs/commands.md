@@ -133,8 +133,6 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 | Command | What it does |
 |---|---|
-| <code class="cmd-tip" data-tip="From the Coordinates HUD datapack">/trigger ch_toggle</code> | Turn the coordinates HUD on or off |
-| <code class="cmd-tip" data-tip="From the Coordinates HUD datapack">/trigger ch_help</code> | Open the coordinates HUD options |
 | <code class="cmd-tip" data-tip="From the Durability Ping datapack">/trigger duraPing</code> | Open the durability warning settings |
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger hide_armor</code> | Hide your armor visually |
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger unhide_armor</code> | Show your armor again |
@@ -142,16 +140,25 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 ## 🧭 Other things you can do
 
-- **Waystones:** find one in a village, interact with it to activate it, then use it to travel to other waystones you've found. You can craft one too, see the recipe on the [Features](features.md) page.
+### 🌍 On the server
+
+- **Waystones:** walk up to one and interact to activate it, then use it to travel between waystones. You can craft your own too, see the recipe on the [Features](features.md) page.
 - **Graves:** when you die your items go into a grave. Go back and break it to get everything back.
 - **Crops:** right-click fully grown crops to harvest and replant them.
 - **Carrying things:** sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
-- **Sleep:** sleep in a bed to skip the night.
-- **Pets:** right-click creatures (or Shift + right click) to pet them. EnhancedPets adds extra pet features, see `/pets`.
-- **Voice chat:** press `V` to open the menu, `N` to mute. You need the mod (it's in the client pack). People can hear you from about 48 blocks away.
-- **Emotes:** press `J` to open the emote wheel. You need the mod.
-- **Map:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint.
-- **Shaders:** `K` toggles them, `I` picks a shader pack.
+- **Sleep:** sleep in a bed to skip the night. Only one player needs to sleep.
+- **Pets:** right-click creatures (or Shift + right-click) to pet them. Shift + double right-click your own pet or use `/pets` for the pet GUI.
+
+### 🎒 With the client pack
+
+- **My Action Bar:** your coordinates, facing, day count, time and weather show at the top right. Press `'` to open settings and the backtick key (left of `1`) to hide or show it.
+- **Map and waypoints:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint, and `Y` opens minimap settings.
+- **Build Buddy:** press `V` for the tool wheel, `H` to hide ghosts and `Ctrl+Z` to undo. See [Features](features.md) for more.
+- **Tidy Pockets and Mouse Tweaks:** drag and scroll items, middle-click to sort, `Z` to deposit matching items, Alt-click to lock a slot, and use the container buttons for deposit, restock and search. The hotbar also refills itself.
+- **Zoom:** hold `C` to zoom, and scroll while zoomed to change how far.
+- **Voice chat:** `V` opens the menu, `N` mutes, and you can make group chats.
+- **Emotes:** `J` opens the emote wheel.
+- **Shaders:** `K` toggles shaders and `I` picks a shader pack.
 
 ## 🛡️ Admin commands
 
