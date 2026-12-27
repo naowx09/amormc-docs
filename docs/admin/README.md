@@ -220,11 +220,37 @@ Don't guess. Check these in order:
 6. Check the playit tunnel: `systemctl status playit --no-pager | tail -15`.
 7. Try `mc restart`. If the problem comes back, it wasn't a random glitch.
 
+### If friends can't connect but you can (restart playit)
+
+Do this when the Minecraft server is working, but the public address `feetnation.playit.ooo` is not. Signs to look for:
+
+- `mc status` says `active (running)` and port `25565` is listening.
+- You can connect from home or the local network, but friends, or you through `feetnation.playit.ooo`, time out or get stuck on "Connecting".
+- `systemctl status playit` looks active, but connections still don't reach Minecraft. Voice chat can stop for remote players at the same time.
+
+That usually means the playit.gg agent is running, but its tunnel session has gone stale and is not forwarding traffic anymore. Restarting playit reconnects the agent and opens the tunnel again. It does not restart Minecraft, and it is separate from `mc restart`.
+
+In Tabby (or PowerShell with SSH):
+
+```bash
+sudo systemctl restart playit
+```
+
+Wait about 10 seconds, then check it:
+
+```bash
+systemctl status playit --no-pager | tail -15
+```
+
+You should see `active (running)` and the TUNNELS lines with `feetnation.playit.ooo` pointing to `127.0.0.1:25565` and the voice tunnel `listened-combustion.tun.ply.gg:15553`. Then try joining again. Players already connected through the public tunnel drop briefly while playit restarts; players on the local network are not affected.
+
+If it still fails after the restart, check the playit.gg dashboard under the `naowx09` account and check whether the playit agent has an update. This happened on 27 Dec 2026: Minecraft answered on `127.0.0.1:25565`, but `feetnation.playit.ooo` timed out until `playit` was restarted.
+
 **Common problems:**
 
 | Problem | What to try |
 |---|---|
-| Friends can't connect but you can | Check the playit tunnel with `systemctl status playit`. It should list `feetnation.playit.ooo ... => 127.0.0.1:25565`. Restart it with `sudo systemctl restart playit`, then check the playit.gg dashboard. |
+| Friends can't connect but you can | Check the playit tunnel with `systemctl status playit`. It should list `feetnation.playit.ooo ... => 127.0.0.1:25565`. Restart it with `sudo systemctl restart playit`, wait 10 seconds, then check the TUNNELS lines and try joining again. See "If friends can't connect but you can (restart playit)" above for when and why. |
 | "Not whitelisted" or "Failed to verify username" | Add them with `mc cmd "whitelist add <Name>"`. "Failed to verify" usually means they don't own Minecraft Java. |
 | Server won't start | Read `console.log` and `latest.log`, and run `systemctl status minecraft`. If it started right after adding a plugin, remove that jar and start again. |
 | Starts, then crashes a few seconds later | Read the crash log. Remove the newest plugin first. If the world seems corrupt, restore the last good backup. |
@@ -293,7 +319,7 @@ These two services give the server its public addresses. They run on their own a
 - Runs as `amormc` through `playit.service`. Its login is in `/home/amormc/.config/playit_gg/playit.toml`. Keep that file private.
 - Tunnels are managed at playit.gg under the `naowx09` account. The `mc server` tunnel is `feetnation.playit.ooo` sending to `127.0.0.1:25565`. The voice tunnel is `listened-combustion.tun.ply.gg:15553` sending to `127.0.0.1:15553` (UDP).
 - If you change the voice tunnel domain in playit, update `plugins/voicechat/voicechat-server.properties` (`port=15553` and `voice_host=<new host>:15553`), then run `mc restart`.
-- Restart the agent with `sudo systemctl restart playit`, then check the TUNNELS lines in `systemctl status playit`.
+- Restart the agent with `sudo systemctl restart playit`, then check the TUNNELS lines in `systemctl status playit`. Do this when the server is up and reachable locally, but the public address times out because the tunnel went stale. See "If friends can't connect but you can (restart playit)" under When something breaks for the full check.
 
 **BlueMap public link (Tailscale Funnel):**
 

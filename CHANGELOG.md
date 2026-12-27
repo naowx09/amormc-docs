@@ -4,6 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 27 Dec 2026
 
+- Docs: added a playit restart section to the Admin Runbook explaining when and why to run `sudo systemctl restart playit` when the server is up locally but `feetnation.playit.ooo` times out.
 - Client pack v1.4.3: 51 mods, 26 resource packs, 3 shader packs. Added Shoulder Surfing Reloaded 5.4.1 with Forge Config API Port 26.4.4, plus Fresh Animations: Player Extension 1.1, Bare Bones x Fresh Animations 1.10.4 and Patch 1.2, Bare Bones x FA+Player 1.0 and Bare Bones Eating Animations 2.1.1. Fixed the load order so Bare Bones x Fresh Animations sits below Fresh Animations Extensions, keeping the 64x64 spider, cow, pig and enderman textures intact. BSL and both Complementary packs now carry trailer-style settings, with BSL selected by default and vanilla clouds on.
 - Server: installed Chunky 1.5.123 and pre-generated the overworld with radius 3000 centered at -528, 144 (142,129 chunks, 17m 50s). Added Chunky commands to the Guide and Admin Runbook.
 - Server fix: disabled EssentialsX `/tp` and patched KawaMood's Waystones `group_tp.mcfunction` to use `minecraft:tp`, fixing waystone teleports. Backups saved for the Essentials config and datapack. Documented in the Admin Runbook.
