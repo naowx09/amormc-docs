@@ -133,9 +133,9 @@ PatPat lets you right-click creatures to pet them. Shift + right-click with empt
 | Command | What it does |
 |---|---|
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store an active pet |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store your active pet |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets withdraw</code> | Open the stored pets GUI to bring one back out |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius. They guard that spot and return to it |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets unstation</code> | Release all your pets from their stations |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets target &lt;player&gt;</code> | Send all your pets after a player |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets target mob</code> | Send all your pets after the mob you're looking at |
