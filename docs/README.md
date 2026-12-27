@@ -20,9 +20,9 @@ At first spawn you might be lost, don’t cry! A few handy things to try to save
 
 - Set a home with `/sethome base`, then go back with `/home base`. `/spawn` brings you back to spawn.
 - Want to find your friends? `/tpa <name>` asks to teleport to them, and `/tpaccept` accepts their request.
-- Press `T` and type `/help` for the command list, or check the [Commands](commands.md) page for everything.
+- Press `T` and type `/help` for the command list, or check the [Guide](commands.md) page for everything.
 - Your coordinates, facing, day count, time and weather show at the bottom above the hotbar with My Action Bar (in the client pack).
-- Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Features](features.md) page.
+- Keep an eye out for **Waystones** in villages and around the world. Interact with one to activate it, then teleport between the waystones you've found. You can craft your own too, the recipe is on the [Guide](commands.md) page.
 - Press `V` for voice chat (mod needed) and `J` for the emote wheel. Press `M` for the world map.
 - Sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
 
@@ -41,4 +41,4 @@ Join our Discord here: [discord.gg/nwcshQEh9b](https://discord.gg/nwcshQEh9b). I
 - Keep the address to yourself. If a friend wants to join, ask `nicamoroh` to add them.
 - If something breaks or you lose your stuff, let `nicamoroh` know and say what happened.
 
-Want to know what the server has? Check [Features](features.md) and [Resources](resources.md). Have fun 🍻
+Want to know what the server has? Check [Overview](features.md) and [Resources](resources.md). Have fun 🍻

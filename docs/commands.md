@@ -1,4 +1,4 @@
-# 📦 Commands
+# 📖 Guide
 
 Copy a command from the table and paste it in chat.  
 Press `T` to open chat. Replace anything in `<angle brackets>` with a name or number. Anything in `[square brackets]` is optional.
@@ -23,6 +23,18 @@ Nothing in the player sections needs op. The **Admin commands** section at the b
 | <code class="cmd-tip" data-tip="From EssentialsX">/tpaccept</code> | Accept a teleport request |
 | <code class="cmd-tip" data-tip="From EssentialsX">/tpdeny</code> | Decline a teleport request |
 
+### 🪵 Waystones
+
+There are [Waystones](https://modrinth.com/datapack/waystones-data-pack) scattered around the world and villages usually have one. Walk up to a Waystone (if you can find one) and interact with it to activate it. Once you've found a few, you can use them to teleport between each other.
+
+You can also craft your own Waystone. Here's the crafting recipe:
+
+![Waystone crafting recipe](assets/waystones-crafting.png)
+
+The Waystones resource pack is already included in the client pack.
+
+[KawaMood's Waystones](https://modrinth.com/datapack/waystones-data-pack) 3.6.2 + [Waystones in Villages](https://modrinth.com/datapack/waystones-in-villages) 3.0.1
+
 ## 💬 Chat
 
 **Who can use these:** everyone. No role needed.
@@ -36,6 +48,23 @@ Nothing in the player sections needs op. The **Admin commands** section at the b
 | <code class="cmd-tip" data-tip="From EssentialsX">/list</code> | See who's online |
 | <code class="cmd-tip" data-tip="From EssentialsX">/ignore &lt;player&gt;</code> | Ignore someone |
 | <code class="cmd-tip" data-tip="From EssentialsX">/help</code> | Show the command list |
+
+### 🎙️ Voice chat
+
+Proximity voice chat with Simple Voice Chat. It needs the server plugin and the client mod, and the mod is in the client pack. People can hear you from about 48 blocks away, and you can make group chats too.
+
+| Action | Key |
+|---|---|
+| Open the voice chat menu | `V` |
+| Mute | `N` |
+
+### 🕺 Emotes
+
+Use the emote wheel to pick an emote. It needs the server plugin and the client mod, and the mod is in the client pack.
+
+| Action | Key |
+|---|---|
+| Open the emote wheel | `J` |
 
 ## 💬 Discord
 
@@ -74,21 +103,55 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 **Who can use these:** everyone. No role needed. EnhancedPets adds a whole GUI for your vanilla pets (wolves, cats, parrots, horses and more). Shift + double right-click one of your own pets also opens the GUI.
 
+**How to get a pet**
+
+| Pet | How to get it |
+|---|---|
+| Wolf | Feed it bones until hearts appear |
+| Cat | Feed it raw cod or raw salmon. Cats spawn in villages and swamp huts. Ocelots do not turn into cats here |
+| Parrot | Feed it seeds. Parrots spawn in jungles |
+| Horse, donkey, mule or llama | Mount with an empty hand until hearts appear. Feeding them their favourite food speeds it up |
+| Happy Ghast | Place a Dried Ghast block and keep it waterlogged for about 20 minutes. The baby Happy Ghast joins your pets when it hatches. Feed it snowballs to grow it, then use a harness to ride it |
+| Other mobs | Put a lead on a mob that is not normally tameable, bring it near you and use the adoption offer in `/pets` |
+
+**How to get a lead**
+
+| Method | How |
+|---|---|
+| Craft | Put 5 string in a crafting table to make 2 leads |
+| Loot | Find leads in woodland mansion chests, ancient city chests or suspicious gravel at trail ruins |
+| Wandering trader | Take the leads off a wandering trader's trader llamas with shears, or put the llamas in a boat or minecart |
+
+**Managing pets**
+
+If a pet you tamed earlier is missing, click the Compass **Scan for My Pets** button in the pet GUI. Dead pets stay in the GUI and can be revived with a Nether Star in your main hand. Most other pet stuff can be controlled from the GUI: sit or stand, rename, favourite, pick a display icon and colour, set passive / neutral / aggressive mode, heal with XP and batch actions.
+
+PatPat lets you right-click creatures to pet them. Shift + right-click with empty hands is used by SimpleCarryOn to pick things up, so use a normal right-click to pet.
+
+**Pet commands**
+
 | Command | What it does |
 |---|---|
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store your active pet |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets withdraw</code> | Open the stored pets GUI to bring one back out |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius. They guard that spot and return to it |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets unstation</code> | Release all your pets from their stations |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets target &lt;player&#124;mob&gt;</code> | Send all your pets after a player, or use `mob` to target the mob you're looking at |
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets untarget</code> | Clear the target for all your pets |
+| `/pets` | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
+| `/pets store` | Open the GUI to store an active pet |
+| `/pets withdraw` | Open the stored pets GUI to bring one back out |
+| `/pets station [radius]` | Station all your pets where you're standing, with an optional guard radius |
+| `/pets unstation` | Release all your pets from their stations |
+| `/pets target <player>` | Send all your pets after a player |
+| `/pets target mob` | Send all your pets after the mob you're looking at |
+| `/pets untarget` | Clear the target for all your pets |
 
-Most other pet stuff can be controlled from the GUI: sit or stand, rename, favourite, pick a display icon and colour, set passive / neutral / aggressive mode, heal with XP. Revive a dead pet with a Nether Star. Batch actions when you have lots of pets.
+## 📦 Carrying things
 
-## 🎒 Carrying things
+**Who can use these:** everyone. No role needed. SimpleCarryOn lets you pick up chests, furnaces and other blocks with their contents inside, plus animals and other players. You can also pick up other players, and they can hop off by sneaking.
 
-**Who can use these:** everyone. No role needed. SimpleCarryOn lets you pick up chests, furnaces and other blocks with their contents inside, plus animals and other players. Sneak + right-click with empty hands to pick something up, right-click a block to put it down, and sneak + right-click another animal while carrying one to stack them. You can also pick up other players, and they can hop off by sneaking.
+**How to carry things**
+
+| Action | How |
+|---|---|
+| Pick up a block or mob | Sneak + right-click with empty hands |
+| Put it down | Right-click |
+| Stack animals | Sneak + right-click another animal while carrying one |
 
 | Command | What it does |
 |---|---|
@@ -130,6 +193,15 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 ## 👀 HUD and armor extras
 
+### 📊 My Action Bar
+
+Shows your coordinates, facing direction, day count, time and weather in one small bar. It sits at the bottom above the hotbar and fades out when the server shows action bar messages like the day counter or durability warnings.
+
+| Action | Key |
+|---|---|
+| Open settings | `'` or Mod Menu > My Action Bar |
+| Hide or show the bar | Backtick key (the key left of `1`) |
+
 **Who can use these:** everyone. No role needed.
 
 | Command | What it does |
@@ -139,43 +211,85 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger unhide_armor</code> | Show your armor again |
 | <code class="cmd-tip" data-tip="From the Skinful datapack">/trigger change_visual_armor</code> | Pick how each armor piece looks |
 
-## 🧭 Other things you can do
+## 🧱 Building and inventory
 
-### 🌍 On the server
+### 🧱 Build Buddy
 
-| Thing | How | More info |
-|---|---|---|
-| Waystones | Walk up to one and interact to activate it, then use it to travel between waystones | You can craft your own too, see the recipe on the [Features](features.md) page |
-| Graves | Break your grave to get your items back | Your items stay in a grave where you died |
-| Crops | Right-click fully grown crops to harvest and replant them | Automatic replant |
-| Carrying things | Sneak + right-click with empty hands to pick up, then right-click to put down | Shift + right-click another animal to stack them |
-| Sleep | Sleep in a bed to skip the night | Only one player needs to sleep |
-| Pets | Right-click creatures to pet them (PatPat) | Shift + right-click carries them with SimpleCarryOn. Shift + double right-click your own pet or use `/pets` for the pet GUI |
+Shows a blueprint as a ghost build in your world and guides you block by block. It runs on your client only. Auto-placing is off by default and asks first on a server.
 
-### 🎒 With the client pack
+| Action | Key |
+|---|---|
+| Open the tool wheel | `[` |
+| Show or hide ghosts | `;` |
+| Undo | `,` |
+| Redo | `.` |
+| Mirror the build | `-` |
+| Paste the build (creative) | `=` |
+| Smart pick | `\` |
+| Open the short lessons | `F7` |
+| Toggle auto-placing | `F8` |
+| Layer up or down | `Page Up` / `Page Down` |
+| Remove the placement | `Delete` |
 
-| Action | Keys | What it does |
-|---|---|---|
-| My Action Bar settings | `'` | Open the HUD settings |
-| My Action Bar hide or show | Backtick key (left of `1`) | Toggle the bar |
-| Map and waypoints | `M` / `U` / `B` | Open the world map, open the waypoint list, make a new waypoint |
-| Minimap settings | `Y` | Open the minimap settings |
-| Build Buddy tool wheel | `[` | Open the tool wheel |
-| Build Buddy ghosts | `;` | Show or hide ghosts |
-| Build Buddy undo | `,` | Undo the last build action |
-| Build Buddy lessons | `F7` | Open the short lessons |
-| Build Buddy auto-place | `F8` | Toggle auto-placing on or off |
-| Build Buddy other keys | `-` / `=` / `\` | Mirror the build, paste the build (creative), smart pick |
-| Tidy Pockets sort | Middle-click | Sort your inventory or a container |
-| Tidy Pockets quick stack | `Z` | Deposit matching items into nearby storage |
-| Tidy Pockets lock | Alt-click | Lock a slot so it stays put |
-| Mouse Tweaks | Drag and scroll | Move and split items with the mouse |
-| Zoom | Hold `C` | Zoom in, scroll while zoomed to change how far |
-| Voice chat menu | `V` | Open the Simple Voice Chat menu |
-| Voice chat mute | `N` | Mute or unmute your microphone |
-| Emote wheel | `J` | Open the emote wheel |
-| Toggle shaders | `K` | Turn shaders on or off |
-| Choose a shader pack | `I` | Open the shader pack selection |
+### 🧹 Tidy Pockets
+
+Sorts your inventory and containers, refills your hotbar, and adds container buttons for deposit, restock and search.
+
+| Action | Key |
+|---|---|
+| Sort your inventory or a container | Middle-click |
+| Deposit matching items into nearby storage | `Z` |
+| Lock a slot | Alt-click |
+
+### 🖱️ Mouse Tweaks
+
+Makes inventory work faster.
+
+| Action | Mouse |
+|---|---|
+| Move items | Drag stacks across slots |
+| Split items | Right-click drag |
+| Move one item at a time | Scroll over slots |
+| Move a whole row | Shift-drag |
+
+## 🗺️ Map and navigation
+
+### 🗺️ Xaero's Minimap
+
+Shows a small map in the corner with nearby players, mobs and waypoints.
+
+| Action | Key |
+|---|---|
+| Open minimap settings | `Y` |
+| Make a new waypoint | `B` |
+
+### 🌍 Xaero's World Map
+
+Full-screen map that fills in as you explore. Death points show on the map too.
+
+| Action | Key |
+|---|---|
+| Open the world map | `M` |
+| Open the waypoint list | `U` |
+
+## ✨ Visuals and shaders
+
+### 🔎 Zoomify
+
+Hold `C` to zoom. Scroll while zoomed to change how far, and it works with the spyglass too.
+
+| Action | Key |
+|---|---|
+| Zoom | Hold `C` (scroll while zoomed) |
+
+### ✨ Iris shaders
+
+Loads shader packs.
+
+| Action | Key |
+|---|---|
+| Toggle shaders | `K` |
+| Choose a shader pack | `I` |
 
 ## 🛡️ Admin commands
 

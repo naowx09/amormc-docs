@@ -3,11 +3,11 @@
 - [Feet Nation](README.md)
 - [Install Minecraft](install-minecraft.md)
 - [Client Pack](client-pack.md)
-- [Commands](commands.md)
+- [Guide](commands.md)
 
 <p class="nav-label">Server</p>
 
-- [Features](features.md)
+- [Overview](features.md)
 - [Resources](resources.md)
 
 <p class="nav-label">Admin</p>

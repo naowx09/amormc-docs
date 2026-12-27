@@ -109,7 +109,7 @@ These are for ops in game chat.
 - `/petadmin <player>` opens another player's pet GUI.
 - `/pets reload` reloads the EnhancedPets config.
 
-**Other admin commands:** `/op`, `/gamemode`, `/give`, `/anvil`, `/seed`, `/setspawn`, `/setworldspawn`, `/spawnpoint`, `/locate`, `/kill`, `/god`, `/function vanilla_refresh:_settings` and the invisible item frame command. The full copy-paste table is in the Admin commands section of the public [Commands page](https://naowx09.github.io/amormc-docs/#/commands).
+**Other admin commands:** `/op`, `/gamemode`, `/give`, `/anvil`, `/seed`, `/setspawn`, `/setworldspawn`, `/spawnpoint`, `/locate`, `/kill`, `/god`, `/function vanilla_refresh:_settings` and the invisible item frame command. The full copy-paste table is in the Admin commands section of the public [Guide page](https://naowx09.github.io/amormc-docs/#/commands).
 
 **Selectors and `minecraft:`:** plain `/give`, `/kill` and `/tp` go to EssentialsX, which wants player names. For `@p`, `@r`, `@a`, `@e` or `@s`, use the vanilla version with the `minecraft:` prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From SSH the console has no location, so use a name: `mc cmd "minecraft:give Steve diamond 1"`.
 

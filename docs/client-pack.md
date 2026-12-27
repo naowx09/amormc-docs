@@ -3,7 +3,7 @@
 The client pack is optional but highly recommended. It adds shaders, voice chat, emotes, a map, a coordinate and day HUD, building and inventory tools and a bunch of visual upgrades on top of vanilla Minecraft 26.4.1.  
 It's made for Prism Launcher, so if you haven't set that up yet go to [Install Minecraft](install-minecraft.md) first.
 
-Want to know what each mod does? See [Features](features.md).
+Want to know what each mod does? See [Overview](features.md).
 
 Current version: **v1.4.2** (49 mods, 21 resource packs, 3 shader packs).
 
@@ -55,7 +55,7 @@ When we update the pack, the new file shows up on the releases page and the list
 
 ## 📦 Pack contents
 
-Everything in the current release (v1.4.2). Want to know what each mod does? See [Features](features.md).
+Everything in the current release (v1.4.2). Want to know what each mod does? See [Overview](features.md).
 
 ### Shader packs
 

@@ -12,9 +12,9 @@ Docs site for the AmorMC Minecraft server. It's built with Docsify and hosted on
 |---|---|
 | `docs/README.md` | Feet Nation. Home page with join info, quick steps, rules. |
 | `docs/install-minecraft.md` | Install Minecraft. Prism Launcher, Microsoft account, Java. |
-| `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ, pack contents (shaders, resource packs, mods). Links to Features for mod descriptions. |
-| `docs/commands.md` | Commands. Copy-paste tables for players and the trusted role, plus the Other things you can do action guide. |
-| `docs/features.md` | Features. What's on the server (plugins and datapacks), roles, and client pack mods (interactive mods, passive HUD/visual/sound mods, performance and libraries). |
+| `docs/client-pack.md` | Client Pack. Download, import, controls, FAQ, pack contents (shaders, resource packs, mods). Links to Overview for mod descriptions. |
+| `docs/commands.md` | Guide. Copy-paste command tables, keybinds, Waystones recipe and pet guide. |
+| `docs/features.md` | Overview. Catalogue of server plugins and datapacks, roles, and client pack mods (interactive mods, passive HUD/visual/sound mods, performance and libraries). |
 | `docs/resources.md` | Resources. Useful links (map, building, commands, aesthetics). |
 | `docs/admin/README.md` | Admin Runbook. Separate page at `/admin/`, not linked from the main docs. |
 | `docs/admin/index.html` | Docsify config for the admin page |

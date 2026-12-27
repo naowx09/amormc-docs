@@ -16,7 +16,7 @@ Useful links you might find useful sometimes.
 
 - **Item IDs:** [Minecraft Item IDs](https://minecraftitemids.com/)
 - **Color codes:** [HTML Color Codes - Minecraft Color Codes](https://htmlcolorcodes.com/minecraft-color-codes/)
-- **EssentialsX commands:** [EssentialsX Info - Commands](https://essinfo.xeya.me/commands.html) (the full EssentialsX list; our [Commands](commands.md) page shows what's actually turned on here)
+- **EssentialsX commands:** [EssentialsX Info - Commands](https://essinfo.xeya.me/commands.html) (the full EssentialsX list; our [Guide](commands.md) page shows what's actually turned on here)
 - **UUID converter:** [Minecraft UUID](https://minecraftuuid.com/)
 
 ## ✨ Aesthetics
