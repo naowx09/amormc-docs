@@ -352,8 +352,8 @@ These two services give the server its public addresses. They run on their own a
 **Discord bridge (DiscordSRV):**
 
 - The Discord bot is **Allay**. Its token lives in `plugins/DiscordSRV/config.yml` (`BotToken`). Keep that file private and never commit it.
-- Channels are set in the same file: `Channels: {"global": "<#feet-nation id>", "status": "<#toe-bot id>"}` and `DiscordConsoleChannelId: "<#mc-console id>"`. The server ID is not needed in the config.
-- `#feet-nation` relays chat both ways. `#toe-bot` gets the server start/stop messages. `#mc-console` mirrors the console and runs console commands.
+- Channels are set in the same file: `Channels: {"global": "<#feet-nation id>", "status": "<#toe-bot id>", "join": "<#toe-bot id>", "leave": "<#toe-bot id>"}` and `DiscordConsoleChannelId: "<#mc-console id>"`. The server ID is not needed in the config.
+- `#feet-nation` relays chat both ways. `#toe-bot` gets the server start/stop, join and leave messages. `#mc-console` mirrors the console and runs console commands. The `join` and `leave` keys send those messages to the same channel without moving chat out of `#feet-nation`.
 - Keep `#mc-console` locked down. Anyone who can send messages there can run console commands as the server. Right now only administrators can send there; the `⛏️ Mine All Day` role can view it but not send.
 - To change the config: `mc stop`, edit `plugins/DiscordSRV/config.yml`, then `mc start` (some settings work with `/discord reload`, but token and channel changes are safest with a restart).
 - After a restart, check `mc log` for `[DiscordSRV] [JDA] Login Successful!`, `Connected to WebSocket`, and `Console forwarding assigned to channel ...`.

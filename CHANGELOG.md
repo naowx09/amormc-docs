@@ -4,6 +4,7 @@ This file is for us, it's not part of the docs site.
 
 ## 27 Dec 2026
 
+- Discord: added `join` and `leave` channel mappings to `DiscordSRV/config.yml` pointing to `#toe-bot`, so player join/leave messages post there instead of `#feet-nation`. Backup saved as `plugins/DiscordSRV/config.yml.bak-20261227-joinleave`. Updated the docs and Admin Runbook.
 - Docs: added a playit restart section to the Admin Runbook explaining when and why to run `sudo systemctl restart playit` when the server is up locally but `feetnation.playit.ooo` times out.
 - Docs: added shutdown and power-on steps to the Admin Runbook Quick start (`mc stop`, then `sudo poweroff`, and press the power button to turn the PC back on).
 - Client pack v1.4.3: 51 mods, 26 resource packs, 3 shader packs. Added Shoulder Surfing Reloaded 5.4.1 with Forge Config API Port 26.4.4, plus Fresh Animations: Player Extension 1.1, Bare Bones x Fresh Animations 1.10.4 and Patch 1.2, Bare Bones x FA+Player 1.0 and Bare Bones Eating Animations 2.1.1. Fixed the load order so Bare Bones x Fresh Animations sits below Fresh Animations Extensions, keeping the 64x64 spider, cow, pig and enderman textures intact. BSL and both Complementary packs now carry trailer-style settings, with BSL selected by default and vanilla clouds on.

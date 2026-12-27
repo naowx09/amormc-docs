@@ -31,7 +31,7 @@ At first spawn you might be lost, don’t cry! A few handy things to try to save
 Join our Discord here: [discord.gg/nwcshQEh9b](https://discord.gg/nwcshQEh9b). It's for chat, server status and console.
 
 - `#feet-nation` is linked to Minecraft chat, so messages go both ways.
-- `#toe-bot` posts when the server starts and stops.
+- `#toe-bot` posts when the server starts or stops and when players join or leave.
 - `#mc-console` shows the server console and lets admins run console commands.
 - To link your accounts, run `/discord link` in game and DM the 4-digit code to the **Allay** bot on Discord. Check it with `/discord linked` or remove it with `/discord unlink`.
 
