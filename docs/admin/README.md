@@ -350,7 +350,8 @@ Things that look wrong but are fine:
 - **First join with shaders** can take 30 to 60 seconds while chunks and shaders load. The timeout line in the log is normal.
 - **Xaero's minimap** uses `B` for a new waypoint. Emotecraft is on `J` in the client pack, and My Action Bar settings are on `'`.
 - **Coordinates HUD datapack is disabled.** It wrote to the action bar every tick and hid the Vanilla Refresh day counter, Durability Ping and other action bar messages. Leave it disabled. The client pack shows coords, facing, day count, time and weather with My Action Bar instead.
-- **Build Buddy Help uses `J`**, which is also the emote wheel in the client pack. Use the Help button in the Build Buddy wheel or rebind it in Controls.
+- **Build Buddy keys are remapped in the client pack** so they do not clash with voice chat, Emotecraft, Xaero or Tidy Pockets: `[` tool wheel, `;` show or hide ghosts, `,` / `.` undo and redo, `F7` lessons, `F8` auto-place. The pack stores these in `options.txt`.
+- **PatPat and SimpleCarryOn share right-click.** Normal right-click pets creatures with PatPat. Shift + right-click with empty hands is SimpleCarryOn carrying, so it pets and picks the mob up at the same time. PatPat's config needs `enabled-list: true`; the list is a whitelist when true and a blacklist when false. It is set to true.
 - **Sleep** needs `function-permission-level=3` in `server.properties`. It's set.
 - **KawaMood's Waystones** needs `enable-command-block=true`. It's set.
 - **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. It just means BlueMap may download Mojang's client jar to draw the map.

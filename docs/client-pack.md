@@ -5,11 +5,11 @@ It's made for Prism Launcher, so if you haven't set that up yet go to [Install M
 
 Want to know what each mod does? See [Features](features.md).
 
-Current version: **v1.4.1** (49 mods, 21 resource packs, 3 shader packs).
+Current version: **v1.4.2** (49 mods, 21 resource packs, 3 shader packs).
 
 ## 📥 Download and import the client pack
 
-1. Download `AmorMC-Client-Pack-1.4.1.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
+1. Download `AmorMC-Client-Pack-1.4.2.mrpack` from the [latest release](https://github.com/naowx09/amormc-docs/releases/latest).
 2. In Prism, click **Add Instance**, go to the **Import** tab, click **Browse** and pick the file.
 3. Give it a name (like `AmorMC`) and click **OK**. The pack contains the configs, resource packs, shader packs, settings and server address. Prism will also download the 49 mods (from Modrinth and CurseForge) for you.
 4. Click **Launch**. The first launch can take 30 to 60 seconds while shaders compile. Just wait for it to load.
@@ -27,7 +27,8 @@ Current version: **v1.4.1** (49 mods, 21 resource packs, 3 shader packs).
 | Emote menu | `J` |
 | World map / waypoint list / new waypoint / minimap settings | `M` / `U` / `B` / `Y` |
 | My Action Bar settings / hide or show | `'` / backtick key (left of `1`) |
-| Build Buddy tool wheel / hide ghosts | `V` / `H` |
+| Build Buddy tool wheel / hide ghosts | `[` / `;` |
+| Build Buddy lessons / auto-place | `F7` / `F8` |
 | Sort inventory or container (Tidy Pockets) | Middle-click |
 | Toggle shaders / pick a shader pack | `K` / `I` |
 | Hold to zoom | `C` |
@@ -54,7 +55,7 @@ When we update the pack, the new file shows up on the releases page and the list
 
 ## 📦 Pack contents
 
-Everything in the current release (v1.4.1). Want to know what each mod does? See [Features](features.md).
+Everything in the current release (v1.4.2). Want to know what each mod does? See [Features](features.md).
 
 ### Shader packs
 

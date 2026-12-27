@@ -147,13 +147,13 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 - **Crops:** right-click fully grown crops to harvest and replant them.
 - **Carrying things:** sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
 - **Sleep:** sleep in a bed to skip the night. Only one player needs to sleep.
-- **Pets:** right-click creatures (or Shift + right-click) to pet them. Shift + double right-click your own pet or use `/pets` for the pet GUI.
+- **Pets:** right-click creatures to pet them. Shift + right-click with empty hands picks them up with SimpleCarryOn. Shift + double right-click your own pet or use `/pets` for the pet GUI.
 
 ### 🎒 With the client pack
 
 - **My Action Bar:** your coordinates, facing, day count, time and weather show at the bottom above the hotbar. It fades for server messages. Press `'` to open settings and the backtick key (left of `1`) to hide or show it.
 - **Map and waypoints:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint, and `Y` opens minimap settings.
-- **Build Buddy:** press `V` for the tool wheel, `H` to hide ghosts and `Ctrl+Z` to undo. See [Features](features.md) for more.
+- **Build Buddy:** press `[` for the tool wheel, `;` to hide ghosts and `,` to undo. `F7` opens the lessons. See [Features](features.md) for the other keys.
 - **Tidy Pockets and Mouse Tweaks:** drag and scroll items, middle-click to sort, `Z` to deposit matching items, Alt-click to lock a slot, and use the container buttons for deposit, restock and search. The hotbar also refills itself.
 - **Zoom:** hold `C` to zoom, and scroll while zoomed to change how far.
 - **Voice chat:** `V` opens the menu, `N` mutes, and you can make group chats.
