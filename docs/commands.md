@@ -39,7 +39,7 @@ Nothing in the player sections needs op. The **Admin commands** section at the b
 
 ## 💬 Discord
 
-**Who can use these:** everyone for linking and checking your link; `/discord broadcast` is op only. These are in-game commands from DiscordSRV.
+**Who can use these:** everyone for linking and checking your link. The broadcast command is op only and is marked in the table. These are in-game commands from DiscordSRV.
 
 | Command | What it does |
 |---|---|
@@ -72,11 +72,11 @@ To stand up from sitting, laying or crawling, press sneak or run the command aga
 
 ## 🐾 Pets
 
-**Who can use these:** everyone. No role needed. EnhancedPets adds a whole GUI for your vanilla pets (wolves, cats, parrots, horses and more). Shift + double right-click one of your own pets to open its GUI, or use `/pets`. The aliases `/pet`, `/mypets` and `/ep` work too.
+**Who can use these:** everyone. No role needed. EnhancedPets adds a whole GUI for your vanilla pets (wolves, cats, parrots, horses and more). Shift + double right-click one of your own pets also opens the GUI.
 
 | Command | What it does |
 |---|---|
-| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store your active pet |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets withdraw</code> | Open the stored pets GUI to bring one back out |
 | <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius. They guard that spot and return to it |
@@ -102,7 +102,7 @@ Carrying heavy things slows you down. If you die while carrying, the thing will 
 
 ## 🧙 Trusted role
 
-**Who can use these:** only players with the **trusted** role. If a command here says you don't have permission, ask `nicamoroh` to give you the role with `/lp user <your name> parent add trusted`.
+**Who can use these:** only players with the **trusted** role. If a command here says you don't have permission, ask `nicamoroh` to give you the trusted role.
 
 | Command | What it does |
 |---|---|
@@ -110,10 +110,11 @@ Carrying heavy things slows you down. If you die while carrying, the thing will 
 | <code class="cmd-tip" data-tip="From EssentialsX">/tp &lt;player&gt;</code> | Teleport to a player |
 | <code class="cmd-tip" data-tip="From EssentialsX">/tphere &lt;player&gt;</code> | Bring a player to you |
 | <code class="cmd-tip" data-tip="From EssentialsX">/tppos &lt;x&gt; &lt;y&gt; &lt;z&gt;</code> | Teleport to coordinates |
+| <code class="cmd-tip" data-tip="From EssentialsX">/teleport &lt;player&gt;</code> | Same as `/tp`, teleport to a player |
 | <code class="cmd-tip" data-tip="From EssentialsX">/time set day</code> | Set time to day. Also `night`, `noon`, `midnight`, or a number from 0 to 24000 (0 is sunrise, 13000 is sunset) |
+| <code class="cmd-tip" data-tip="From EssentialsX">/time set &lt;value&gt;</code> | Same as `/time set day`. Accepts `day`, `night`, `noon`, `midnight` or a number from 0 to 24000 |
 | <code class="cmd-tip" data-tip="From EssentialsX">/weather clear</code> | Make it sunny. Also `rain` and `thunder` |
-
-EssentialsX also answers to `/teleport`, `/time` and `/weather`, so those names work the same way for trusted players.
+| <code class="cmd-tip" data-tip="From EssentialsX">/weather &lt;type&gt;</code> | Same as `/weather clear`. Accepts `clear`, `rain` or `thunder` |
 
 ## 🎨 Skins
 
@@ -142,23 +143,39 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 
 ### 🌍 On the server
 
-- **Waystones:** walk up to one and interact to activate it, then use it to travel between waystones. You can craft your own too, see the recipe on the [Features](features.md) page.
-- **Graves:** when you die your items go into a grave. Go back and break it to get everything back.
-- **Crops:** right-click fully grown crops to harvest and replant them.
-- **Carrying things:** sneak + right-click with empty hands to pick up a chest, furnace, animal or friend, then right-click to put it down.
-- **Sleep:** sleep in a bed to skip the night. Only one player needs to sleep.
-- **Pets:** right-click creatures to pet them. Shift + right-click with empty hands picks them up with SimpleCarryOn. Shift + double right-click your own pet or use `/pets` for the pet GUI.
+| Thing | How | More info |
+|---|---|---|
+| Waystones | Walk up to one and interact to activate it, then use it to travel between waystones | You can craft your own too, see the recipe on the [Features](features.md) page |
+| Graves | Break your grave to get your items back | Your items stay in a grave where you died |
+| Crops | Right-click fully grown crops to harvest and replant them | Automatic replant |
+| Carrying things | Sneak + right-click with empty hands to pick up, then right-click to put down | Shift + right-click another animal to stack them |
+| Sleep | Sleep in a bed to skip the night | Only one player needs to sleep |
+| Pets | Right-click creatures to pet them (PatPat) | Shift + right-click carries them with SimpleCarryOn. Shift + double right-click your own pet or use `/pets` for the pet GUI |
 
 ### 🎒 With the client pack
 
-- **My Action Bar:** your coordinates, facing, day count, time and weather show at the bottom above the hotbar. It fades for server messages. Press `'` to open settings and the backtick key (left of `1`) to hide or show it.
-- **Map and waypoints:** `M` opens the world map, `U` opens waypoints, `B` makes a new waypoint, and `Y` opens minimap settings.
-- **Build Buddy:** press `[` for the tool wheel, `;` to hide ghosts and `,` to undo. `F7` opens the lessons. See [Features](features.md) for the other keys.
-- **Tidy Pockets and Mouse Tweaks:** drag and scroll items, middle-click to sort, `Z` to deposit matching items, Alt-click to lock a slot, and use the container buttons for deposit, restock and search. The hotbar also refills itself.
-- **Zoom:** hold `C` to zoom, and scroll while zoomed to change how far.
-- **Voice chat:** `V` opens the menu, `N` mutes, and you can make group chats.
-- **Emotes:** `J` opens the emote wheel.
-- **Shaders:** `K` toggles shaders and `I` picks a shader pack.
+| Action | Keys | What it does |
+|---|---|---|
+| My Action Bar settings | `'` | Open the HUD settings |
+| My Action Bar hide or show | Backtick key (left of `1`) | Toggle the bar |
+| Map and waypoints | `M` / `U` / `B` | Open the world map, open the waypoint list, make a new waypoint |
+| Minimap settings | `Y` | Open the minimap settings |
+| Build Buddy tool wheel | `[` | Open the tool wheel |
+| Build Buddy ghosts | `;` | Show or hide ghosts |
+| Build Buddy undo | `,` | Undo the last build action |
+| Build Buddy lessons | `F7` | Open the short lessons |
+| Build Buddy auto-place | `F8` | Toggle auto-placing on or off |
+| Build Buddy other keys | `-` / `=` / `\` | Mirror the build, paste the build (creative), smart pick |
+| Tidy Pockets sort | Middle-click | Sort your inventory or a container |
+| Tidy Pockets quick stack | `Z` | Deposit matching items into nearby storage |
+| Tidy Pockets lock | Alt-click | Lock a slot so it stays put |
+| Mouse Tweaks | Drag and scroll | Move and split items with the mouse |
+| Zoom | Hold `C` | Zoom in, scroll while zoomed to change how far |
+| Voice chat menu | `V` | Open the Simple Voice Chat menu |
+| Voice chat mute | `N` | Mute or unmute your microphone |
+| Emote wheel | `J` | Open the emote wheel |
+| Toggle shaders | `K` | Turn shaders on or off |
+| Choose a shader pack | `I` | Open the shader pack selection |
 
 ## 🛡️ Admin commands
 
@@ -184,6 +201,7 @@ You can also change your skin the normal way on [minecraft.net](https://www.mine
 | <code class="cmd-tip" data-tip="From vanilla Minecraft">/tag &lt;player&gt; add pk.waystones.manager</code> | Give someone the waystone manager role |
 | <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/give/waystone/&lt;type&gt;</code> | Give yourself a waystone. Types: `andesite`, `copper`, `deepslate`, `mossy`, `nether`, `prismarine`, `quartz`, `red_sand`, `sand`, `tuff` |
 | <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}</code> | Reorder the waystones in the teleport menu. Put the waystone IDs in the order you want, like `{ids:[4,2,1,3]}` puts those first and leaves the rest after |
+| <code class="cmd-tip" data-tip="From LuckPerms, op only">/lp user &lt;player&gt; parent add trusted</code> | Give a player the trusted role |
 
 ### 🎯 Target selectors
 
@@ -197,7 +215,7 @@ These are **vanilla Minecraft** shortcuts. You put them after a command instead 
 | `@e` | All entities in the world |
 | `@s` | Yourself |
 
-Plain `/give`, `/kill` and `/tp` are handled by EssentialsX, which expects player names rather than selectors. Ops need the `minecraft:` prefix for the vanilla versions.
+EssentialsX commands below take player names, not selectors. Ops need the `minecraft:` versions for selector commands.
 
 | Command | What it does |
 |---|---|
