@@ -33,6 +33,24 @@ You can also run `mc` commands straight from PowerShell, for example `ssh amormc
 
 Start, stop and restart use `sudo` behind the scenes. `amormc` can use sudo without a password because of `/etc/sudoers.d/90-amormc-setup`. Delete that file if you'd rather type your password, but then `mc start` and `mc stop` will ask for it.
 
+### Turn the server PC off and on
+
+Use this when you want to shut down the whole PC, not just Minecraft. From Tabby or PowerShell over SSH:
+
+```bash
+mc stop
+```
+
+Wait for it to finish saving and stopping the server, then run:
+
+```bash
+sudo poweroff
+```
+
+Your SSH session closes as the PC powers off. That is normal. Running `mc stop` first saves the world cleanly; `mc backup` before it is optional if you want a fresh backup.
+
+To turn the PC back on, press the power button on the server PC. It cannot be started remotely unless Wake-on-LAN or a smart plug is set up. If you only want to restart Minecraft and leave the PC running, use `mc restart` instead.
+
 ## Connecting to the server
 
 - **Tabby (easiest):** open the `AmorMC server` profile. It uses the key at `C:\Users\nicho\.ssh\id_ed25519`. Right-click the tab and pick WinSCP when you want to move files.
