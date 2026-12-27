@@ -284,12 +284,24 @@ Hold `C` to zoom. Scroll while zoomed to change how far, and it works with the s
 
 ### ✨ Iris shaders
 
-Loads shader packs.
+Loads shader packs. BSL, Complementary Reimagined and Complementary Unbound all come with trailer-style settings already saved.
 
 | Action | Key |
 |---|---|
 | Toggle shaders | `K` |
 | Choose a shader pack | `I` |
+
+### 🎥 Shoulder Surfing Reloaded
+
+Over-the-shoulder third-person camera.
+
+| Action | Key |
+|---|---|
+| Switch shoulder | `O` |
+| Free look | Hold Left Alt |
+| Move camera | Arrow keys, Page Up / Page Down |
+
+Press `F5` to cycle first-person and third-person views. More camera settings and keybinds are in **Controls → Key Binds → Shoulder Surfing** and **Mod Menu**.
 
 ## 🛡️ Admin commands
 
@@ -317,6 +329,21 @@ Loads shader packs.
 | <code class="cmd-tip" data-tip="From the KawaMood's Waystones datapack">/function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}</code> | Reorder the waystones in the teleport menu. Put the waystone IDs in the order you want, like `{ids:[4,2,1,3]}` puts those first and leaves the rest after |
 | <code class="cmd-tip" data-tip="From LuckPerms, op only">/lp user &lt;player&gt; parent add trusted</code> | Give a player the trusted role |
 
+### ⛏️ Chunk pre-generation (Chunky)
+
+Chunky pre-generates chunks so exploring is smoother. It does not keep chunks loaded after everyone leaves an area.
+
+| Command | What it does |
+|---|---|
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky world &lt;world&gt;</code> | Pick the world to generate, like `world`, `world_nether` or `world_the_end` |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky center &lt;x&gt; &lt;z&gt;</code> | Set the center of the area |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky radius &lt;blocks&gt;</code> | Set the radius in blocks |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky start</code> | Start generating |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky pause</code> | Pause the current task |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky continue</code> | Resume the paused task |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky cancel</code> | Cancel the current task |
+| <code class="cmd-tip" data-tip="From the Chunky plugin">/chunky progress</code> | Show progress, rate and ETA |
+
 ### 🎯 Target selectors
 
 These are **vanilla Minecraft** shortcuts. You put them after a command instead of typing a name.
@@ -329,11 +356,11 @@ These are **vanilla Minecraft** shortcuts. You put them after a command instead 
 | `@e` | All entities in the world |
 | `@s` | Yourself |
 
-EssentialsX commands below take player names, not selectors. Ops need the `minecraft:` versions for selector commands.
+EssentialsX commands below take player names, not selectors. For `/give` and `/kill`, ops need the `minecraft:` versions to use selectors. `/tp` is vanilla now and works with selectors too.
 
 | Command | What it does |
 |---|---|
 | <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:give @p minecraft:diamond 1</code> | Give the nearest player a diamond |
 | <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:give @r minecraft:apple 1</code> | Give a random player an apple |
-| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:tp @s 100 64 100</code> | Teleport yourself to those coordinates |
+| <code class="cmd-tip" data-tip="From Vanilla Minecraft, op or trusted">/tp @s 100 64 100</code> | Teleport yourself to those coordinates |
 | <code class="cmd-tip" data-tip="From Vanilla Minecraft, op only">/minecraft:kill @e[type=minecraft:creeper]</code> | Kill all loaded creepers (use carefully!) |

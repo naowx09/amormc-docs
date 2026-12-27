@@ -98,6 +98,7 @@ Dance and emote with Emotecraft. It needs the server plugin and the client mod. 
 - **Skinful 2.1:** hide or change how armor looks.
 - **Spawn Animations 1.11.7:** mobs play a spawn animation.
 - **Dynamic Lights 1.4.7:** held light sources light up the area around you.
+- **Chunky 1.5.123:** pre-generates chunks in the background so exploring is smoother. See the [Guide](commands.md) for the admin commands.
 
 ## 🎒 Client pack mods
 
@@ -135,6 +136,7 @@ What the client pack adds. Install steps and the full mod list are on the [Clien
 - [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered): echoes, muffling and reverb for sounds.
 - [3D Skin Layers](https://modrinth.com/mod/3dskinlayers): renders your outer skin layer in 3D.
 - [Not Enough Animations](https://modrinth.com/mod/not-enough-animations): improves first-person and third-person animations.
+- [Shoulder Surfing Reloaded](https://modrinth.com/mod/shoulder-surfing-reloaded): over-the-shoulder third-person camera with free look and adjustable camera offsets.
 - [Armor Stand Arms](https://modrinth.com/mod/armor-stand-arms): gives armor stands arms.
 - [Chat Heads](https://modrinth.com/mod/chat-heads) and [Chat Animation](https://modrinth.com/mod/chatanimation): player heads and smooth chat animations.
 - [Respackopts](https://modrinth.com/mod/respackopts): settings buttons for resource packs like Icons and the Fresh packs.
@@ -154,6 +156,7 @@ What the client pack adds. Install steps and the full mod list are on the [Clien
 - [Fabric API](https://modrinth.com/mod/fabric-api): the base library most Fabric mods need.
 - [Cloth Config](https://modrinth.com/mod/cloth-config) and [YACL](https://modrinth.com/mod/yacl): config screens used by other mods.
 - [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin): Kotlin runtime used by Emotecraft.
+- [Forge Config API Port](https://modrinth.com/mod/forge-config-api-port): config library used by Shoulder Surfing Reloaded.
 - [Placeholder API](https://modrinth.com/mod/placeholder-api): placeholder support for server mods.
 - [LibJF](https://modrinth.com/mod/libjf): shared library used by several Profet mods.
 - [Mod Menu](https://modrinth.com/mod/modmenu): the mod list and config buttons in game.

@@ -103,15 +103,24 @@ These are for ops in game chat.
 - Reorder the waystone menu: `/function pk_waystones:cmd/database/waystones/reorder {ids:[4,2,1,3]}`
 
   That example puts waystones 4, 2, 1 and 3 first and leaves the rest after.
+- Waystones teleport with `minecraft:tp` inside the datapack because Paper's plain `/tp` loses `@s` inside functions. The patched line is in `blocks/waystone/use/gui/triggers/tp/group_tp.mcfunction`. If you update KawaMood's Waystones, reapply that one-line change (`run tp @s` to `run minecraft:tp @s`) to the new zip or teleporting breaks again. Backups: `backups/pk_waystones_V.3.6.2_mc_26.3.zip.bak-20261227-minecrafttp` and `plugins/Essentials/config.yml.bak-20261227-tp`.
+- EssentialsX's `tp` command is disabled in `plugins/Essentials/config.yml` (`disabled-commands: - tp`) so it does not take over `/tp`.
 
 **Pets:**
 
 - `/petadmin <player>` opens another player's pet GUI.
 - `/pets reload` reloads the EnhancedPets config.
 
+**Chunky (chunk pre-generation):**
+
+- `/chunky world <world>` picks the world (`world`, `world_nether` or `world_the_end`).
+- `/chunky center <x> <z>` sets the center point, `/chunky radius <blocks>` sets the radius, then `/chunky start` begins.
+- `/chunky pause` and `/chunky continue` pause or resume, `/chunky cancel` stops, and `/chunky progress` shows progress, rate and ETA.
+- Chunky only generates chunks. It does not keep chunks loaded after players leave an area.
+
 **Other admin commands:** `/op`, `/gamemode`, `/give`, `/anvil`, `/seed`, `/setspawn`, `/setworldspawn`, `/spawnpoint`, `/locate`, `/kill`, `/god`, `/function vanilla_refresh:_settings` and the invisible item frame command. The full copy-paste table is in the Admin commands section of the public [Guide page](https://naowx09.github.io/amormc-docs/#/commands).
 
-**Selectors and `minecraft:`:** plain `/give`, `/kill` and `/tp` go to EssentialsX, which wants player names. For `@p`, `@r`, `@a`, `@e` or `@s`, use the vanilla version with the `minecraft:` prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From SSH the console has no location, so use a name: `mc cmd "minecraft:give Steve diamond 1"`.
+**Selectors and `minecraft:`:** plain `/give` and `/kill` go to EssentialsX, which wants player names. For `@p`, `@r`, `@a`, `@e` or `@s`, use the vanilla version with the `minecraft:` prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. `/tp` is vanilla now and works with selectors too. From SSH the console has no location, so use a name: `mc cmd "minecraft:give Steve diamond 1"`.
 
 ## Where the files are
 
@@ -222,7 +231,7 @@ Don't guess. Check these in order:
 | Server is laggy | Check `mc log` for "Can't keep up", and check `free -h` and `df -h`. Run `top` to see what's hogging the CPU. Lower `view-distance` or `simulation-distance` in `server.properties` if needed. |
 | Voice chat not working | The log should say `Successfully connected to voice chat` when someone joins. Check `systemctl status playit` lists the UDP 15553 tunnel. Check `plugins/voicechat/voicechat-server.properties` has `port=15553` and `voice_host=listened-combustion.tun.ply.gg:15553`. The client mod must be 2.6.28. |
 | Emotes won't open | The player needs Emotecraft and Player Animation Library. In our pack the emote key is `J`, because `B` is Xaero's waypoint key. |
-| Waystones missing or erroring | Make sure `enable-command-block=true` in `server.properties`. Both `pk_waystones` and `waystones_in_villages` must be in `world/datapacks/`. Old villages won't get new waystones. |
+| Waystones missing or erroring | Make sure `enable-command-block=true` in `server.properties`. Both `pk_waystones` and `waystones_in_villages` must be in `world/datapacks/`. Old villages won't get new waystones. If teleporting says `No entity was found` after updating KawaMood's Waystones, reapply the `minecraft:tp` patch to `group_tp.mcfunction`. |
 | BlueMap isn't working | Check `accept-download: true` in `plugins/BlueMap/core.conf`. The log should say `WebServer bound ... 8100`. At home try `http://192.168.68.60:8100`. For the public link check `sudo tailscale funnel status` and `systemctl status tailscaled`. |
 | Datapack error on startup | The log names the broken function. Remove that zip and update it. |
 | Permission denied when editing files | The file is owned by root. Run `sudo chown -R amormc:amormc /home/amormc/minecraft`. |
@@ -353,7 +362,7 @@ Things that look wrong but are fine:
 - **Build Buddy keys are remapped in the client pack** so they do not clash with voice chat, Emotecraft, Xaero or Tidy Pockets: `[` tool wheel, `;` show or hide ghosts, `,` / `.` undo and redo, `F7` lessons, `F8` auto-place. The pack stores these in `options.txt`.
 - **PatPat and SimpleCarryOn share right-click.** Normal right-click pets creatures with PatPat. Shift + right-click with empty hands is SimpleCarryOn carrying, so it pets and picks the mob up at the same time. PatPat's config needs `enabled-list: true`; the list is a whitelist when true and a blacklist when false. It is set to true.
 - **Sleep** needs `function-permission-level=3` in `server.properties`. It's set.
-- **KawaMood's Waystones** needs `enable-command-block=true`. It's set.
+- **KawaMood's Waystones** needs `enable-command-block=true`. It's set. Its teleport function is patched to use `minecraft:tp` so Paper's `/tp` wrapper does not drop `@s`; keep that patch when updating the datapack.
 - **BlueMap** needs `accept-download: true` in `plugins/BlueMap/core.conf`. It's set. It just means BlueMap may download Mojang's client jar to draw the map.
 - **The old 1 TB HDD is gone.** It was failing (bad sectors and read errors). Don't put data back on it. The 128 GB SSD is healthy.
 
@@ -421,7 +430,7 @@ In game chat as an op, the same commands work with a leading slash (`/lp ...`).
 
 If a command says "You do not have permission", run `mc cmd "lp verbose on"`, try the command in game, read what LuckPerms prints in the log, then run `mc cmd "lp verbose off"`.
 
-**Why some commands need `minecraft:`:** EssentialsX takes over `/give`, `/kill`, `/tp`, `/time` and `/weather`. Those versions expect player names, not `@p`, `@r`, `@a`, `@e` or `@s`. For selectors, ops use the vanilla versions with the prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. From SSH, use a player name: `mc cmd "minecraft:give Steve diamond 1"`. Trusted players only have `minecraft.command.teleport` and `minecraft.command.time` from vanilla, so `/minecraft:teleport` and `/minecraft:time` work for them, but `/minecraft:give` and `/minecraft:kill` are op only.
+**Why some commands need `minecraft:`:** EssentialsX takes over `/give`, `/kill`, `/time` and `/weather`. Those versions expect player names, not `@p`, `@r`, `@a`, `@e` or `@s`. For selectors, ops use the vanilla versions with the prefix, like `/minecraft:give @p minecraft:diamond 1` or `/minecraft:kill @e[type=minecraft:creeper]`. `/tp` is vanilla now because EssentialsX's `tp` is disabled, so `/tp @s` works directly. From SSH, use a player name: `mc cmd "minecraft:give Steve diamond 1"`. Trusted players only have `minecraft.command.teleport` and `minecraft.command.time` from vanilla, so `/tp` and `/minecraft:time` work for them, but `/minecraft:give` and `/minecraft:kill` are op only.
 
 **Skins:** skins come from Mojang automatically because the server is in online-mode. SkinsRestorer 15.12.7 is also installed so players can change their skin in game with `/skin`, `/skins` and `/skin url <url>`.
 

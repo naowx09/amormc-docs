@@ -4,6 +4,10 @@ This file is for us, it's not part of the docs site.
 
 ## 27 Dec 2026
 
+- Client pack v1.4.3: 51 mods, 26 resource packs, 3 shader packs. Added Shoulder Surfing Reloaded 5.4.1 with Forge Config API Port 26.4.4, plus Fresh Animations: Player Extension 1.1, Bare Bones x Fresh Animations 1.10.4 and Patch 1.2, Bare Bones x FA+Player 1.0 and Bare Bones Eating Animations 2.1.1. Fixed the load order so Bare Bones x Fresh Animations sits below Fresh Animations Extensions, keeping the 64x64 spider, cow, pig and enderman textures intact. BSL and both Complementary packs now carry trailer-style settings, with BSL selected by default and vanilla clouds on.
+- Server: installed Chunky 1.5.123 and pre-generated the overworld with radius 3000 centered at -528, 144 (142,129 chunks, 17m 50s). Added Chunky commands to the Guide and Admin Runbook.
+- Server fix: disabled EssentialsX `/tp` and patched KawaMood's Waystones `group_tp.mcfunction` to use `minecraft:tp`, fixing waystone teleports. Backups saved for the Essentials config and datapack. Documented in the Admin Runbook.
+- Docs: added Shoulder Surfing Reloaded, Forge Config API Port, the new resource packs, the trailer shader settings and Chunky to Client Pack, Overview, Guide and the Admin Runbook. Mirrored the changes to Notion.
 - Docs: synced the latest Notion wording. Home page title is now Feet Nation (was Start Here), with the new welcome line, "Dipping your smelly toes" heading and intro, and the Feet Nation link labels on Install Minecraft and Features. Sidebar and Previous/Next labels now say Feet Nation.
 - Docs: added an Admin link to the Admin Runbook in the public sidebar, under a new Admin section below Server.
 - Client pack v1.4.0: added My Action Bar: Enhanced 26.4.1.1 (49 mods) to replace the Coordinates HUD datapack. The bar shows coordinates, facing, day count, time and weather. Disabled the Coordinates HUD datapack on the server so the action bar is free for Vanilla Refresh day counter, Durability Ping and other action bar messages.
