@@ -24,7 +24,7 @@ Docs site for the AmorMC Minecraft server. It's built with Docsify and hosted on
 | `docs/assets/theme.css` | Shared retro themes |
 | `docs/assets/server-icon.png` | Site icon |
 
-The admin page is unlisted, not locked. Anyone who guesses `/admin/` or looks at the repo can read it. Don't put secrets in it.
+The admin page is linked from the public sidebar, but not locked. Anyone who opens `/admin/` or looks at the repo can read it. Don't put secrets in it.
 
 `CHANGELOG.md` at the repo root is for us only. It's not served on the docs site.
 

@@ -9,3 +9,7 @@
 
 - [Features](features.md)
 - [Resources](resources.md)
+
+<p class="nav-label">Admin</p>
+
+- [Admin Runbook](https://naowx09.github.io/amormc-docs/admin/)

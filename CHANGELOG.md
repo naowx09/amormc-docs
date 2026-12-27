@@ -5,6 +5,7 @@ This file is for us, it's not part of the docs site.
 ## 27 Dec 2026
 
 - Docs: synced the latest Notion wording. Home page title is now Feet Nation (was Start Here), with the new welcome line, "Dipping your smelly toes" heading and intro, and the Feet Nation link labels on Install Minecraft and Features. Sidebar and Previous/Next labels now say Feet Nation.
+- Docs: added an Admin link to the Admin Runbook in the public sidebar, under a new Admin section below Server.
 
 ## 26 Dec 2026
 

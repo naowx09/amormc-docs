@@ -1,6 +1,6 @@
 # Admin Runbook
 
-This is the private admin page for AmorMC. It isn't linked from the public docs. Open it directly at `https://naowx09.github.io/amormc-docs/admin/`.
+This is the private admin page for AmorMC. It's linked from the public docs sidebar, but not locked. Open it directly at `https://naowx09.github.io/amormc-docs/admin/`.
 
 You don't need to know Linux to use this page. Most jobs are one command you can copy and paste. Keep passwords, SSH keys and the playit secret out of this page and out of the repo.
 
