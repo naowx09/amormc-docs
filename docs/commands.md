@@ -132,14 +132,14 @@ PatPat lets you right-click creatures to pet them. Shift + right-click with empt
 
 | Command | What it does |
 |---|---|
-| `/pets` | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
-| `/pets store` | Open the GUI to store an active pet |
-| `/pets withdraw` | Open the stored pets GUI to bring one back out |
-| `/pets station [radius]` | Station all your pets where you're standing, with an optional guard radius |
-| `/pets unstation` | Release all your pets from their stations |
-| `/pets target <player>` | Send all your pets after a player |
-| `/pets target mob` | Send all your pets after the mob you're looking at |
-| `/pets untarget` | Clear the target for all your pets |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets</code> | Open the EnhancedPets GUI. Aliases: `/pet`, `/mypets` and `/ep` |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets store</code> | Open the GUI to store an active pet |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets withdraw</code> | Open the stored pets GUI to bring one back out |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets station [radius]</code> | Station all your pets where you're standing, with an optional guard radius |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets unstation</code> | Release all your pets from their stations |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets target &lt;player&gt;</code> | Send all your pets after a player |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets target mob</code> | Send all your pets after the mob you're looking at |
+| <code class="cmd-tip" data-tip="From EnhancedPets">/pets untarget</code> | Clear the target for all your pets |
 
 ## 📦 Carrying things
 
